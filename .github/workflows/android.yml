@@ -1,9 +1,7 @@
 name: Android APK
 
+# Manual only: run from the Actions tab when an APK is wanted.
 on:
-  push:
-    branches: [main]
-    paths: ["android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
