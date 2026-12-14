@@ -1,7 +1,7 @@
 """The search: hard filters, then cost, then ranking. Deterministic end to end.
 
 Checks run cheapest first so paid searches are spent only on destinations still in:
-re-entry, entry rules, passport validity, direct route, season (tables) -> fares (search) -> hotels (search) -> budget.
+re-entry, direct route, entry rules, passport validity, season (tables) -> fares (search) -> hotels (search) -> budget.
 MVP: direct flights only, from BLR, BOM, HYD or DEL. Connections are out until transit rules are verified.
 Each excluded destination gets one primary reason: the first check it failed.
 """
@@ -69,22 +69,22 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         def exclude(check: Check) -> None:
             out.append(Exclusion(destination_id=d["id"], name=d["name"], check=check.name, reason=check.reason))
 
-        # 1. entry rule per passport group
+        # 1. direct route from the origin (table, free; the most common reason a place drops out)
+        route, airport = C.check_direct_route(data.routes, req.origin_airport, d, req.depart)
+        if route.status != "pass":
+            exclude(route)
+            continue
+        # 2. entry rule per passport group
         entry = [(g.count, C.check_entry(data.visa_rules, g.passport, d["country"], req, today)) for g in req.travellers]
         bad = next((c for _, c in entry if c.status != "pass"), None)
         if bad:
             exclude(bad)
             continue
-        # 2. passport validity per group
+        # 3. passport validity per group
         pp = [C.check_passport_validity(data.passport_rules, d["country"], g.passport_expiry, req) for g in req.travellers]
         bad = next((c for c in pp if c.status != "pass"), None)
         if bad:
             exclude(bad)
-            continue
-        # 3. direct route (table, free)
-        route, airport = C.check_direct_route(data.routes, req.origin_airport, d, req.depart)
-        if route.status != "pass":
-            exclude(route)
             continue
         # 4. season
         season_check, season = C.check_season(data.seasons, d["id"], req)
