@@ -107,6 +107,27 @@ def check_reentry(req: TripRequest) -> Check:
 
 # ---------- route ----------
 
+def check_direct_route(routes: dict, origin: str, place: dict, depart) -> tuple[Check, str | None]:
+    """MVP: a place passes only if one of its airports has an active direct route from the origin
+    on the departure date. Seasonal or unconfirmed routes count as unknown. Free: no search spent."""
+    o = routes.get(origin)
+    if not o:
+        return Check(name="route", status="unknown", reason=f"No route data for {origin}."), None
+    rows = [r for r in o["routes"] if r["iata"] in place["airports"]]
+    if not rows:
+        return Check(name="route", status="fail", reason=f"No direct flight from {o['name']}."), None
+    dep = depart.isoformat()
+    live = [r for r in rows if r["status"] == "active" and (not r.get("valid_from") or r["valid_from"] <= dep)]
+    if live:
+        r = live[0]
+        return Check(name="route", status="pass", reason=f"Direct from {o['name']} ({', '.join(r['airlines'][:3])}).",
+                     detail={"airport": r["iata"], "airlines": r["airlines"]}), r["iata"]
+    later = [r for r in rows if r["status"] == "active" and r.get("valid_from")]
+    if later:
+        return Check(name="route", status="fail", reason=f"Direct flights from {o['name']} start on {later[0]['valid_from']}."), None
+    return Check(name="route", status="unknown", reason=f"Direct flight from {o['name']} is {rows[0]['status']}; not verified for your dates."), None
+
+
 def check_route(hubs: dict, fare: FareOffer, passports: list[str]) -> Check:
     if fare.stops == 0:
         return Check(name="route", status="pass", reason="Direct flight.")

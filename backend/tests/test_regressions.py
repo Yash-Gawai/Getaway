@@ -23,9 +23,9 @@ def rule(passport, country, type_, **kw):
 
 def make_data(**override) -> Data:
     dests = [
-        {"id": "dad", "name": "Da Nang", "country": "VN", "country_name": "Vietnam", "airport": "DAD", "hotel_query": "Da Nang", "moods": ["beach"]},
-        {"id": "hkt", "name": "Phuket", "country": "TH", "country_name": "Thailand", "airport": "HKT", "hotel_query": "Phuket", "moods": ["beach"]},
-        {"id": "lgk", "name": "Langkawi", "country": "MY", "country_name": "Malaysia", "airport": "LGK", "hotel_query": "Langkawi", "moods": ["beach"]},
+        {"id": "dad", "name": "Da Nang", "country": "VN", "country_name": "Vietnam", "airport": "DAD", "airports": ["DAD"], "hotel_query": "Da Nang", "moods": ["beach"]},
+        {"id": "hkt", "name": "Phuket", "country": "TH", "country_name": "Thailand", "airport": "HKT", "airports": ["HKT"], "hotel_query": "Phuket", "moods": ["beach"]},
+        {"id": "lgk", "name": "Langkawi", "country": "MY", "country_name": "Malaysia", "airport": "LGK", "airports": ["LGK"], "hotel_query": "Langkawi", "moods": ["beach"]},
     ]
     rules = [
         rule("IN", "VN", "evisa", days=30, fee=2100), rule("GB", "VN", "free"), rule("SG", "VN", "free"),
@@ -37,7 +37,9 @@ def make_data(**override) -> Data:
     d = Data(destinations=dests, visa_rules=rules, passport_rules={"default_months_after_return": 6, "rules": []}, seasons=seasons,
              hubs={"BKK": {"last_verified": VERIFIED, "airside_transit_ok": ["IN", "GB", "SG"]}},
              local_costs={"costs": costs, "forex_markup_max": 0.04},
-             fx={"usd_inr": 90.0, "as_of": "2026-12-04", "source": "https://example.com/fx"})
+             fx={"usd_inr": 90.0, "as_of": "2026-12-04", "source": "https://example.com/fx"},
+             routes={"HYD": {"name": "Hyderabad", "routes": [
+                 {"iata": c, "city": c, "airlines": ["Test Air"], "status": "active"} for c in ("DAD", "HKT", "LGK")]}})
     for k, v in override.items():
         setattr(d, k, v)
     return d
@@ -138,17 +140,101 @@ def test_passport_expiring_4_months_after_return_excluded():
 
 # ---------- route ----------
 
-def test_self_transfer_skipped_for_verified_option():
-    fares = Fares(default=[FareOffer(price_inr=15000, stops=1, via=["KUL"], single_ticket=False, seen_at=NOW),
-                           FareOffer(price_inr=19000, stops=1, via=["BKK"], seen_at=NOW)])
-    resp = search(req(), make_data(), fares, Hotels(), NOW)
-    assert resp.trips and all(t.fare.price_inr == 19000 for t in resp.trips)
+def route_data(*rows):
+    return make_data(routes={"HYD": {"name": "Hyderabad", "routes": list(rows)}})
 
 
-def test_only_unverified_connections_excluded():
-    fares = Fares(default=[FareOffer(price_inr=15000, stops=1, via=["XYZ"], seen_at=NOW)])
+def r(iata, status="active", **kw):
+    return {"iata": iata, "city": iata, "airlines": ["Test Air"], "status": status, **kw}
+
+
+def test_no_direct_route_excluded_before_any_search():
+    fares, hotels = Fares(), Hotels()
+    resp = search(req(), route_data(r("HKT")), fares, hotels, NOW)
+    e = excluded(resp, "dad")
+    assert e and e.check == "route" and "No direct flight from Hyderabad" in e.reason
+    assert [t.destination_id for t in resp.trips] == ["hkt"] and fares.calls == 1
+
+
+def test_seasonal_route_counts_as_unknown():
+    resp = search(req(), route_data(r("HKT", "seasonal")), Fares(), Hotels(), NOW)
+    e = excluded(resp, "hkt")
+    assert e and e.check == "route" and "not verified" in e.reason and not resp.trips
+
+
+def test_route_starting_after_departure_excluded():
+    resp = search(req(), route_data(r("HKT", valid_from="2027-04-01")), Fares(), Hotels(), NOW)
+    e = excluded(resp, "hkt")
+    assert e and "start on 2027-04-01" in e.reason
+
+
+def test_route_started_before_departure_passes():
+    resp = search(req(), route_data(r("HKT", valid_from="2027-03-01")), Fares(), Hotels(), NOW)
+    assert [t.destination_id for t in resp.trips] == ["hkt"]
+
+
+def test_connecting_fares_are_ignored_in_mvp():
+    fares = Fares(default=[FareOffer(price_inr=15000, stops=1, via=["BKK"], seen_at=NOW),
+                           FareOffer(price_inr=21000, stops=0, seen_at=NOW)])
     resp = search(req(), make_data(), fares, Hotels(), NOW)
-    assert not resp.trips and all(e.check == "route" for e in resp.exclusions if e.destination_id != "lgk")
+    assert resp.trips and all(t.fare.price_inr == 21000 for t in resp.trips)
+
+
+def test_only_connecting_fares_excluded():
+    fares = Fares(default=[FareOffer(price_inr=15000, stops=1, via=["BKK"], seen_at=NOW)])
+    resp = search(req(), make_data(), fares, Hotels(), NOW)
+    assert not resp.trips and any(e.check == "fares" and "nonstop" in e.reason for e in resp.exclusions)
+
+
+def test_origin_must_be_one_of_four():
+    import pytest
+    from pydantic import ValidationError
+    for code in ("BLR", "BOM", "HYD", "DEL"):
+        req(origin_airport=code)
+    with pytest.raises(ValidationError):
+        req(origin_airport="MAA")
+
+
+def test_origin_without_route_data_is_unknown():
+    resp = search(req(origin_airport="BLR"), make_data(), Fares(), Hotels(), NOW)
+    assert not resp.trips and all(e.check in ("route", "entry") for e in resp.exclusions)
+
+
+# ---------- real catalog and routes ----------
+
+def test_catalog_covers_every_passport_country():
+    data = data_loader.load()
+    import json
+    codes = {c["code"] for c in json.loads((data_loader.DATA_DIR / "countries.json").read_text(encoding="utf-8"))["countries"]}
+    by_country = {}
+    for p in data.destinations:
+        by_country.setdefault(p["country"], []).append(p)
+    assert codes <= set(by_country)
+    tiny = {"NR", "TV"}  # one inhabited place each
+    assert all(len(v) >= 2 for k, v in by_country.items() if k not in tiny)
+
+
+def test_every_direct_route_lands_on_a_catalog_place():
+    data = data_loader.load()
+    airports = {a for p in data.destinations for a in p["airports"]}
+    assert set(data.routes) == {"BLR", "BOM", "HYD", "DEL"}
+    for o in data.routes.values():
+        assert all(rt["iata"] in airports for rt in o["routes"])
+
+
+def test_mumbai_bali_only_from_march_2027():
+    data = data_loader.load()
+    bali = next(p for p in data.destinations if p["id"] == "bali-id")
+    before, _ = C.check_direct_route(data.routes, "BOM", bali, date(2027, 2, 20))
+    after, ap = C.check_direct_route(data.routes, "BOM", bali, date(2027, 3, 6))
+    assert before.status == "fail" and after.status == "pass" and ap == "DPS"
+
+
+def test_hyderabad_has_no_direct_bali():
+    data = data_loader.load()
+    bali = next(p for p in data.destinations if p["id"] == "bali-id")
+    c, _ = C.check_direct_route(data.routes, "HYD", bali, date(2027, 3, 6))
+    assert c.status == "fail"
 
 
 # ---------- hotels ----------

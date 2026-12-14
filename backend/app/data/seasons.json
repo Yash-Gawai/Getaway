@@ -1,7 +1,7 @@
 {
   "_note": "SAMPLE values for layout. Replace with the prepared monthly table. hard_warning removes the destination for that month.",
   "seasons": {
-    "dad": {
+    "da-nang-vn": {
       "1": {
         "season": "shoulder"
       },
@@ -16,7 +16,7 @@
         "season": "low"
       }
     },
-    "hkt": {
+    "phuket-th": {
       "1": {
         "season": "peak"
       },
@@ -27,7 +27,7 @@
         "season": "peak"
       }
     },
-    "dps": {
+    "bali-id": {
       "1": {
         "season": "low"
       },
@@ -38,7 +38,7 @@
         "season": "low"
       }
     },
-    "lgk": {
+    "langkawi-my": {
       "1": {
         "season": "peak"
       },
@@ -49,7 +49,7 @@
         "season": "peak"
       }
     },
-    "pkr": {
+    "pokhara-np": {
       "1": {
         "season": "shoulder"
       },

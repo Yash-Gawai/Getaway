@@ -1,0 +1,1772 @@
+{
+ "_about": "Direct (nonstop) international routes from the four MVP origins. Read from each airport's Wikipedia \"Airlines and destinations\" table. status: active counts; seasonal and unconfirmed (flagged citation needed / better source needed on Wikipedia) fail the route check until verified. valid_from: route starts or resumes on that date. Re-verify against airline schedules before launch.",
+ "origins": {
+  "BLR": {
+   "name": "Bengaluru",
+   "source": "https://en.wikipedia.org/wiki/Kempegowda_International_Airport",
+   "retrieved": "2026-12-07",
+   "routes": [
+    {
+     "iata": "AUH",
+     "city": "Abu Dhabi",
+     "airlines": [
+      "Air India Express",
+      "Akasa Air",
+      "Etihad Airways",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ADD",
+     "city": "Addis Ababa",
+     "airlines": [
+      "Ethiopian Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AMS",
+     "city": "Amsterdam",
+     "airlines": [
+      "KLM"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BAH",
+     "city": "Bahrain",
+     "airlines": [
+      "Gulf Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMK",
+     "city": "Bangkok",
+     "airlines": [
+      "Thai AirAsia",
+      "Thai Lion Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BKK",
+     "city": "Bangkok",
+     "airlines": [
+      "Air India Express",
+      "IndiGo",
+      "Thai Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CMB",
+     "city": "Colombo",
+     "airlines": [
+      "IndiGo",
+      "SriLankan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMM",
+     "city": "Dammam",
+     "airlines": [
+      "Air India Express"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DPS",
+     "city": "Bali",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DOH",
+     "city": "Doha",
+     "airlines": [
+      "Air India Express",
+      "IndiGo",
+      "Qatar Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DXB",
+     "city": "Dubai",
+     "airlines": [
+      "Air India Express",
+      "Emirates",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FRA",
+     "city": "Frankfurt",
+     "airlines": [
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HAN",
+     "city": "Hanoi",
+     "airlines": [
+      "Vietnam Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SGN",
+     "city": "Ho Chi Minh City",
+     "airlines": [
+      "VietJet Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKG",
+     "city": "Hong Kong",
+     "airlines": [
+      "Cathay Pacific"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "JED",
+     "city": "Jeddah",
+     "airlines": [
+      "Air India Express",
+      "Akasa Air",
+      "IndiGo",
+      "Saudia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KTM",
+     "city": "Kathmandu",
+     "airlines": [
+      "Air India Express",
+      "Nepal Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KUL",
+     "city": "Kuala Lumpur",
+     "airlines": [
+      "AirAsia",
+      "Batik Air Malaysia",
+      "IndiGo",
+      "Malaysia Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KWI",
+     "city": "Kuwait City",
+     "airlines": [
+      "Air India Express",
+      "Jazeera Airways",
+      "Kuwait Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "LGK",
+     "city": "Langkawi",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "LHR",
+     "city": "London",
+     "airlines": [
+      "Air India",
+      "British Airways",
+      "Virgin Atlantic"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MLE",
+     "city": "Malé",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MRU",
+     "city": "Mauritius",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MUC",
+     "city": "Munich",
+     "airlines": [
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MCT",
+     "city": "Muscat",
+     "airlines": [
+      "Oman Air",
+      "SalamAir"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CDG",
+     "city": "Paris",
+     "airlines": [
+      "Air France"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKT",
+     "city": "Phuket",
+     "airlines": [
+      "Air India Express",
+      "Akasa Air",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RUH",
+     "city": "Riyadh",
+     "airlines": [
+      "Air India Express"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SHJ",
+     "city": "Sharjah",
+     "airlines": [
+      "Air Arabia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SIN",
+     "city": "Singapore",
+     "airlines": [
+      "IndiGo",
+      "Singapore Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SYD",
+     "city": "Sydney",
+     "airlines": [
+      "Qantas"
+     ],
+     "status": "active",
+     "valid_from": "2026-10-25"
+    },
+    {
+     "iata": "NRT",
+     "city": "Tokyo",
+     "airlines": [
+      "Japan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ZRH",
+     "city": "Zürich",
+     "airlines": [
+      "Swiss"
+     ],
+     "status": "active",
+     "valid_from": "2026-10-25"
+    }
+   ]
+  },
+  "BOM": {
+   "name": "Mumbai",
+   "source": "https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_Maharaj_International_Airport",
+   "retrieved": "2026-12-07",
+   "routes": [
+    {
+     "iata": "AUH",
+     "city": "Abu Dhabi",
+     "airlines": [
+      "Air Arabia Abu Dhabi",
+      "Air India Express",
+      "Etihad Airways",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ADD",
+     "city": "Addis Ababa",
+     "airlines": [
+      "Ethiopian Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ADE",
+     "city": "Aden",
+     "airlines": [
+      "Yemenia"
+     ],
+     "status": "seasonal"
+    },
+    {
+     "iata": "ALA",
+     "city": "Almaty",
+     "airlines": [
+      "Air Astana",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AMM",
+     "city": "Amman",
+     "airlines": [
+      "Royal Jordanian"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AMS",
+     "city": "Amsterdam",
+     "airlines": [
+      "IndiGo",
+      "KLM"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ATH",
+     "city": "Athens",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BGW",
+     "city": "Baghdad",
+     "airlines": [
+      "Iraqi Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BAH",
+     "city": "Bahrain",
+     "airlines": [
+      "Gulf Air",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "GYD",
+     "city": "Baku",
+     "airlines": [
+      "Azerbaijan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMK",
+     "city": "Bangkok",
+     "airlines": [
+      "Thai Lion Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BKK",
+     "city": "Bangkok",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "Thai Airways",
+      "Thai VietJet Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CAI",
+     "city": "Cairo",
+     "airlines": [
+      "Egyptair"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CMB",
+     "city": "Colombo",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "SriLankan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CPH",
+     "city": "Copenhagen",
+     "airlines": [
+      "SAS"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMM",
+     "city": "Dammam",
+     "airlines": [
+      "Air India",
+      "Air India Express",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DAR",
+     "city": "Dar es Salaam",
+     "airlines": [
+      "Air Tanzania",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DPS",
+     "city": "Bali",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active",
+     "valid_from": "2027-03-01"
+    },
+    {
+     "iata": "DAC",
+     "city": "Dhaka",
+     "airlines": [
+      "Air India",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DOH",
+     "city": "Doha",
+     "airlines": [
+      "Akasa Air",
+      "Air India",
+      "IndiGo",
+      "Qatar Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DXB",
+     "city": "Dubai",
+     "airlines": [
+      "Air India",
+      "Air India Express",
+      "Emirates",
+      "flydubai",
+      "IndiGo",
+      "SpiceJet"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "EBB",
+     "city": "Entebbe",
+     "airlines": [
+      "Uganda Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FJR",
+     "city": "Fujairah",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FRA",
+     "city": "Frankfurt",
+     "airlines": [
+      "Air India",
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HAN",
+     "city": "Hanoi",
+     "airlines": [
+      "Akasa Air",
+      "IndiGo",
+      "Vietnam Airlines",
+      "VietJet Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SGN",
+     "city": "Ho Chi Minh City",
+     "airlines": [
+      "VietJet Air",
+      "Vietnam Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKG",
+     "city": "Hong Kong",
+     "airlines": [
+      "Cathay Pacific"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "IST",
+     "city": "Istanbul",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CGK",
+     "city": "Jakarta",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "JED",
+     "city": "Jeddah",
+     "airlines": [
+      "Air India",
+      "Air India Express",
+      "Akasa Air",
+      "flynas",
+      "IndiGo",
+      "Saudia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KTM",
+     "city": "Kathmandu",
+     "airlines": [
+      "IndiGo",
+      "Nepal Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KUL",
+     "city": "Kuala Lumpur",
+     "airlines": [
+      "Batik Air Malaysia",
+      "Malaysia Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KWI",
+     "city": "Kuwait City",
+     "airlines": [
+      "Air India Express",
+      "Akasa Air",
+      "IndiGo",
+      "Jazeera Airways",
+      "Kuwait Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "LHR",
+     "city": "London",
+     "airlines": [
+      "Air India",
+      "British Airways",
+      "Virgin Atlantic"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SEZ",
+     "city": "Mahé",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MLE",
+     "city": "Malé",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MNL",
+     "city": "Manila",
+     "airlines": [
+      "Philippine Airlines"
+     ],
+     "status": "active",
+     "valid_from": "2026-12-16"
+    },
+    {
+     "iata": "MRU",
+     "city": "Mauritius",
+     "airlines": [
+      "Air Mauritius",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MED",
+     "city": "Medina",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MUC",
+     "city": "Munich",
+     "airlines": [
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MCT",
+     "city": "Muscat",
+     "airlines": [
+      "Air India Express",
+      "IndiGo",
+      "Oman Air",
+      "SalamAir"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "NBO",
+     "city": "Nairobi",
+     "airlines": [
+      "IndiGo",
+      "Kenya Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "JFK",
+     "city": "New York",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "EWR",
+     "city": "New York",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CDG",
+     "city": "Paris",
+     "airlines": [
+      "Air France"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "PBH",
+     "city": "Paro",
+     "airlines": [
+      "Bhutan Airlines"
+     ],
+     "status": "seasonal"
+    },
+    {
+     "iata": "HKT",
+     "city": "Phuket",
+     "airlines": [
+      "Akasa Air",
+      "IndiGo",
+      "SpiceJet",
+      "Thai VietJet Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RKT",
+     "city": "Ras Al Khaimah",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RUH",
+     "city": "Riyadh",
+     "airlines": [
+      "Air India",
+      "Air India Express",
+      "Akasa Air",
+      "flyadeal",
+      "flynas",
+      "IndiGo",
+      "Riyadh Air",
+      "Saudia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SAH",
+     "city": "Sana'a",
+     "airlines": [
+      "Yemenia"
+     ],
+     "status": "seasonal"
+    },
+    {
+     "iata": "SHJ",
+     "city": "Sharjah",
+     "airlines": [
+      "Air Arabia",
+      "Air India Express",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SIN",
+     "city": "Singapore",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "Singapore Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "TAS",
+     "city": "Tashkent",
+     "airlines": [
+      "IndiGo",
+      "Uzbekistan Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "TBS",
+     "city": "Tbilisi",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HND",
+     "city": "Tokyo",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "NRT",
+     "city": "Tokyo",
+     "airlines": [
+      "ANA"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "YYZ",
+     "city": "Toronto",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "seasonal"
+    },
+    {
+     "iata": "ZRH",
+     "city": "Zürich",
+     "airlines": [
+      "Swiss"
+     ],
+     "status": "active"
+    }
+   ]
+  },
+  "HYD": {
+   "name": "Hyderabad",
+   "source": "https://en.wikipedia.org/wiki/Rajiv_Gandhi_International_Airport",
+   "retrieved": "2026-12-14",
+   "routes": [
+    {
+     "iata": "SHJ",
+     "city": "Sharjah",
+     "airlines": [
+      "Air Arabia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AUH",
+     "city": "Abu Dhabi",
+     "airlines": [
+      "Air India Express",
+      "Etihad Airways",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DXB",
+     "city": "Dubai",
+     "airlines": [
+      "Air India Express",
+      "Emirates",
+      "flydubai",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "JED",
+     "city": "Jeddah",
+     "airlines": [
+      "Air India Express",
+      "IndiGo",
+      "Saudia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKT",
+     "city": "Phuket",
+     "airlines": [
+      "Air India Express"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KUL",
+     "city": "Kuala Lumpur",
+     "airlines": [
+      "AirAsia",
+      "Malaysia Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "LHR",
+     "city": "London",
+     "airlines": [
+      "British Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKG",
+     "city": "Hong Kong",
+     "airlines": [
+      "Cathay Pacific"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "TAS",
+     "city": "Tashkent",
+     "airlines": [
+      "Centrum Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ADD",
+     "city": "Addis Ababa",
+     "airlines": [
+      "Ethiopian Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RUH",
+     "city": "Riyadh",
+     "airlines": [
+      "flyadeal",
+      "flynas",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BAH",
+     "city": "Bahrain",
+     "airlines": [
+      "Gulf Air",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BKK",
+     "city": "Bangkok",
+     "airlines": [
+      "IndiGo",
+      "Thai Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMK",
+     "city": "Bangkok",
+     "airlines": [
+      "Nok Air",
+      "Thai AirAsia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CMB",
+     "city": "Colombo",
+     "airlines": [
+      "IndiGo",
+      "SriLankan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMM",
+     "city": "Dammam",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DAC",
+     "city": "Dhaka",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DOH",
+     "city": "Doha",
+     "airlines": [
+      "IndiGo",
+      "Qatar Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KWI",
+     "city": "Kuwait City",
+     "airlines": [
+      "IndiGo",
+      "Jazeera Airways",
+      "Kuwait Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MED",
+     "city": "Medina",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MCT",
+     "city": "Muscat",
+     "airlines": [
+      "IndiGo",
+      "Oman Air",
+      "SalamAir"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RKT",
+     "city": "Ras Al Khaimah",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SIN",
+     "city": "Singapore",
+     "airlines": [
+      "IndiGo",
+      "Singapore Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AMS",
+     "city": "Amsterdam",
+     "airlines": [
+      "KLM"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FRA",
+     "city": "Frankfurt",
+     "airlines": [
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SGN",
+     "city": "Ho Chi Minh City",
+     "airlines": [
+      "VietJet Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HAN",
+     "city": "Hanoi",
+     "airlines": [
+      "Vietnam Airlines"
+     ],
+     "status": "active"
+    }
+   ]
+  },
+  "DEL": {
+   "name": "Delhi",
+   "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport",
+   "retrieved": "2026-12-14",
+   "routes": [
+    {
+     "iata": "AMS",
+     "city": "Amsterdam",
+     "airlines": [
+      "Air India",
+      "KLM"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BKK",
+     "city": "Bangkok",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "Thai Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMK",
+     "city": "Bangkok",
+     "airlines": [
+      "Thai AirAsia X",
+      "Thai Lion Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BHX",
+     "city": "Birmingham",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ORD",
+     "city": "Chicago",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CMB",
+     "city": "Colombo",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "SriLankan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CPH",
+     "city": "Copenhagen",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DPS",
+     "city": "Bali",
+     "airlines": [
+      "Air India",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DAC",
+     "city": "Dhaka",
+     "airlines": [
+      "IndiGo",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DOH",
+     "city": "Doha",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "Qatar Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DXB",
+     "city": "Dubai",
+     "airlines": [
+      "Emirates",
+      "flydubai",
+      "IndiGo",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FRA",
+     "city": "Frankfurt",
+     "airlines": [
+      "Air India",
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HAN",
+     "city": "Hanoi",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "VietJet Air",
+      "Vietnam Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SGN",
+     "city": "Ho Chi Minh City",
+     "airlines": [
+      "Air India",
+      "VietJet Air",
+      "Vietnam Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKG",
+     "city": "Hong Kong",
+     "airlines": [
+      "Air India",
+      "Cathay Pacific",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "JED",
+     "city": "Jeddah",
+     "airlines": [
+      "Saudia",
+      "IndiGo",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KTM",
+     "city": "Kathmandu",
+     "airlines": [
+      "Air India",
+      "IndiGo",
+      "Nepal Airlines",
+      "Bhutan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KUL",
+     "city": "Kuala Lumpur",
+     "airlines": [
+      "Air India",
+      "AirAsia X",
+      "Batik Air Malaysia",
+      "Malaysia Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "LHR",
+     "city": "London",
+     "airlines": [
+      "Air India",
+      "British Airways",
+      "IndiGo",
+      "Virgin Atlantic"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MLE",
+     "city": "Malé",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MNL",
+     "city": "Manila",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MEL",
+     "city": "Melbourne",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MXP",
+     "city": "Milan",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "EWR",
+     "city": "New York",
+     "airlines": [
+      "Air India",
+      "United Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "JFK",
+     "city": "New York",
+     "airlines": [
+      "Air India",
+      "American Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CDG",
+     "city": "Paris",
+     "airlines": [
+      "Air India",
+      "Air France"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RUH",
+     "city": "Riyadh",
+     "airlines": [
+      "Flynas",
+      "Saudia",
+      "IndiGo",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FCO",
+     "city": "Rome",
+     "airlines": [
+      "Air India",
+      "ITA Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SFO",
+     "city": "San Francisco",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ICN",
+     "city": "Seoul",
+     "airlines": [
+      "Air India",
+      "Korean Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "PVG",
+     "city": "Shanghai",
+     "airlines": [
+      "Air India",
+      "China Eastern"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SIN",
+     "city": "Singapore",
+     "airlines": [
+      "Singapore Airlines",
+      "IndiGo",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SYD",
+     "city": "Sydney",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "unconfirmed"
+    },
+    {
+     "iata": "TLV",
+     "city": "Tel Aviv",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HND",
+     "city": "Tokyo",
+     "airlines": [
+      "Air India",
+      "ANA",
+      "Japan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "NRT",
+     "city": "Tokyo",
+     "airlines": [
+      "Japan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "YYZ",
+     "city": "Toronto",
+     "airlines": [
+      "Air India",
+      "Air Canada"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "YVR",
+     "city": "Vancouver",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "VIE",
+     "city": "Vienna",
+     "airlines": [
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "RGN",
+     "city": "Yangon",
+     "airlines": [
+      "Myanmar Airways International",
+      "Air India"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ZRH",
+     "city": "Zürich",
+     "airlines": [
+      "Air India",
+      "Swiss"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AUH",
+     "city": "Abu Dhabi",
+     "airlines": [
+      "Etihad Airways",
+      "Air India Express"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "DMM",
+     "city": "Dammam",
+     "airlines": [
+      "Air India Express",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KWI",
+     "city": "Kuwait City",
+     "airlines": [
+      "Air India Express",
+      "IndiGo",
+      "Jazeera Airways",
+      "Kuwait Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SHJ",
+     "city": "Sharjah",
+     "airlines": [
+      "Air India Express",
+      "Air Arabia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "FRU",
+     "city": "Bishkek",
+     "airlines": [
+      "Aero Nomad Airlines",
+      "TezJet"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "SVO",
+     "city": "Moscow",
+     "airlines": [
+      "Aeroflot"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ALG",
+     "city": "Algiers",
+     "airlines": [
+      "Air Algérie"
+     ],
+     "status": "active",
+     "valid_from": "2026-10-26"
+    },
+    {
+     "iata": "ALA",
+     "city": "Almaty",
+     "airlines": [
+      "Air Astana"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "PNH",
+     "city": "Phnom Penh",
+     "airlines": [
+      "Air Cambodia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "YUL",
+     "city": "Montréal",
+     "airlines": [
+      "Air Canada"
+     ],
+     "status": "seasonal"
+    },
+    {
+     "iata": "PEK",
+     "city": "Beijing",
+     "airlines": [
+      "Air China"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MRU",
+     "city": "Mauritius",
+     "airlines": [
+      "Air Mauritius"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KBL",
+     "city": "Kabul",
+     "airlines": [
+      "Ariana Afghan Airlines",
+      "Kam Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "GYD",
+     "city": "Baku",
+     "airlines": [
+      "Azerbaijan Airlines",
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MSQ",
+     "city": "Minsk",
+     "airlines": [
+      "Belavia"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "TAS",
+     "city": "Tashkent",
+     "airlines": [
+      "Centrum Air",
+      "Uzbekistan Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "PBH",
+     "city": "Paro",
+     "airlines": [
+      "Drukair"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CAI",
+     "city": "Cairo",
+     "airlines": [
+      "Egyptair"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ADD",
+     "city": "Addis Ababa",
+     "airlines": [
+      "Ethiopian Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HEL",
+     "city": "Helsinki",
+     "airlines": [
+      "Finnair"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BAH",
+     "city": "Bahrain",
+     "airlines": [
+      "Gulf Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ATH",
+     "city": "Athens",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "CAN",
+     "city": "Guangzhou",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "IST",
+     "city": "Istanbul",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "KBV",
+     "city": "Krabi",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MAN",
+     "city": "Manchester",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "HKT",
+     "city": "Phuket",
+     "airlines": [
+      "IndiGo"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BGW",
+     "city": "Baghdad",
+     "airlines": [
+      "Iraqi Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "BSR",
+     "city": "Basra",
+     "airlines": [
+      "Iraqi Airways"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "WAW",
+     "city": "Warsaw",
+     "airlines": [
+      "LOT"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MUC",
+     "city": "Munich",
+     "airlines": [
+      "Lufthansa"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "IKA",
+     "city": "Tehran",
+     "airlines": [
+      "Mahan Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "MCT",
+     "city": "Muscat",
+     "airlines": [
+      "Oman Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "AMM",
+     "city": "Amman",
+     "airlines": [
+      "Royal Jordanian"
+     ],
+     "status": "active",
+     "valid_from": "2026-09-17"
+    },
+    {
+     "iata": "DYU",
+     "city": "Dushanbe",
+     "airlines": [
+      "Somon Air"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "ASB",
+     "city": "Ashgabat",
+     "airlines": [
+      "Turkmenistan Airlines"
+     ],
+     "status": "active"
+    },
+    {
+     "iata": "NMA",
+     "city": "Namangan",
+     "airlines": [
+      "Uzbekistan Airways"
+     ],
+     "status": "unconfirmed"
+    }
+   ]
+  }
+ }
+}

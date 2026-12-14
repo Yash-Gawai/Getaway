@@ -1,7 +1,8 @@
 """The search: hard filters, then cost, then ranking. Deterministic end to end.
 
 Checks run cheapest first so paid searches are spent only on destinations still in:
-entry rules, passport validity, re-entry, season (tables) -> fares (search) -> hotels (search) -> budget.
+re-entry, entry rules, passport validity, direct route, season (tables) -> fares (search) -> hotels (search) -> budget.
+MVP: direct flights only, from BLR, BOM, HYD or DEL. Connections are out until transit rules are verified.
 Each excluded destination gets one primary reason: the first check it failed.
 """
 from __future__ import annotations
@@ -60,7 +61,6 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
     if reentry.status != "pass":
         return SearchResponse(currency=req.currency, fx=fx, trips=[], exclusions=[], checked_at=now, notes=[reentry.reason])
 
-    passports = sorted({g.passport for g in req.travellers})
 
     for d in data.destinations:
         if req.mood != "any" and req.mood not in d["moods"]:
@@ -81,23 +81,28 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         if bad:
             exclude(bad)
             continue
-        # 3. season
+        # 3. direct route (table, free)
+        route, airport = C.check_direct_route(data.routes, req.origin_airport, d, req.depart)
+        if route.status != "pass":
+            exclude(route)
+            continue
+        # 4. season
         season_check, season = C.check_season(data.seasons, d["id"], req)
         if season_check.status != "pass":
             exclude(season_check)
             continue
-        # 4. fares + route (search)
-        offers = sorted(fares.search(req.origin_airport, d["airport"], req.depart, req.return_date, req.people), key=lambda f: f.price_inr)
-        fare, route = None, Check(name="route", status="fail", reason="No fares found for these dates.")
-        for f in offers:
-            route = C.check_route(data.hubs, f, passports)
-            if route.status == "pass":
-                fare = f
-                break
-        if fare is None:
-            exclude(route)
+        lc = data.local_costs["costs"].get(d["id"])
+        if lc is None:
+            exclude(Check(name="costs", status="unknown", reason="No local cost data yet."))
             continue
-        # 5. hotels (search)
+        # 5. fares (search): nonstop only in the MVP
+        offers = sorted((f for f in fares.search(req.origin_airport, airport, req.depart, req.return_date, req.people) if f.stops == 0),
+                        key=lambda f: f.price_inr)
+        if not offers:
+            exclude(Check(name="fares", status="fail", reason="No nonstop fares found for these dates."))
+            continue
+        fare = offers[0]
+        # 6. hotels (search)
         rooms = C.rooms_needed(req.people)
         picks = C.qualifying_hotels(hotels.search(d["hotel_query"], req.depart, req.return_date, adults=req.people, rooms=rooms,
                                                   min_rating=req.min_hotel_rating), req)
@@ -105,9 +110,8 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         if hotel_check.status != "pass":
             exclude(hotel_check)
             continue
-        # 6. cost and budget
+        # 7. cost and budget
         badge, fee_lo, fee_hi = _visa_badge(entry, req.people)
-        lc = data.local_costs["costs"][d["id"]]
         stay_lo, stay_hi = C.hotel_share_range(picks, req)
         if not req.checked_bag or fare.bag_included:
             bag, bag_src = 0, "included" if req.checked_bag else "not added"

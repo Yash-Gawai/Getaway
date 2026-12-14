@@ -1,0 +1,534 @@
+# Getaway places catalog, hand-curated. One place per line:
+# country ISO2 | place | airport IATA codes (space-separated; first is main) | moods (b beach, c city, m mountains, f food, u culture)
+# 2–3 places per country; more where several cities have direct flights from BLR/BOM/HYD/DEL.
+# Places with no airport of their own, or one without scheduled flights, list the nearest one used to reach them.
+# Ukraine: airports listed but closed to civil flights; the route check fails them until flights resume.
+# Bishkek: the airport appears as BSZ in OurAirports; FRU kept as the code airlines and Wikipedia use.
+# Phnom Penh: Techo International (KTI) replaced PNH for passenger flights; PNH kept as an alias.
+AD|Andorra la Vella|BCN|m
+AD|Soldeu|BCN|m
+AE|Dubai|DXB|c f b
+AE|Abu Dhabi|AUH|c u
+AE|Sharjah|SHJ|c u
+AE|Ras Al Khaimah|RKT|b m
+AE|Fujairah|FJR|b m
+AF|Kabul|KBL|c u
+AF|Herat|HEA|u
+AF|Mazar-i-Sharif|MZR|u
+AG|St John's|ANU|b
+AG|Barbuda|ANU|b
+AL|Tirana|TIA|c f
+AL|Sarandë|TIA|b
+AL|Berat|TIA|u
+AM|Yerevan|EVN|c u f
+AM|Dilijan|EVN|m
+AM|Gyumri|LWN|u
+AO|Luanda|NBJ|c b
+AO|Benguela|CBT|b
+AO|Lubango|SDD|m
+AR|Buenos Aires|EZE AEP|c f u
+AR|Bariloche|BRC|m
+AR|Mendoza|MDZ|f m
+AT|Vienna|VIE|c u f
+AT|Salzburg|SZG|u m
+AT|Innsbruck|INN|m
+AU|Sydney|SYD|c b
+AU|Melbourne|MEL|c f
+AU|Cairns|CNS|b
+AZ|Baku|GYD|c u f
+AZ|Gabala|GBB|m
+AZ|Sheki|GYD|u m
+BA|Sarajevo|SJJ|u f
+BA|Mostar|OMO|u
+BA|Banja Luka|BNX|c
+BB|Bridgetown|BGI|b f
+BB|Holetown|BGI|b
+BD|Dhaka|DAC|c f
+BD|Cox's Bazar|CXB|b
+BD|Sylhet|ZYL|m
+BE|Brussels|BRU|c f
+BE|Bruges|BRU|u
+BE|Antwerp|BRU|c u
+BF|Ouagadougou|OUA|c u
+BF|Bobo-Dioulasso|BOY|u
+BG|Sofia|SOF|c u
+BG|Varna|VAR|b
+BG|Plovdiv|SOF|u
+BH|Manama|BAH|c f
+BH|Muharraq|BAH|u
+BI|Bujumbura|BJM|b
+BI|Gitega|BJM|u
+BJ|Cotonou|COO|c b
+BJ|Ouidah|COO|u b
+BN|Bandar Seri Begawan|BWN|u c
+BN|Temburong|BWN|m
+BO|La Paz|LPB|m u
+BO|Uyuni|UYU|m
+BO|Santa Cruz|VVI|c
+BR|Rio de Janeiro|GIG|b c
+BR|São Paulo|GRU|c f
+BR|Salvador|SSA|b u
+BS|Nassau|NAS|b
+BS|Exuma|GGT|b
+BT|Paro|PBH|m u
+BT|Thimphu|PBH|m u
+BT|Punakha|PBH|u m
+BW|Gaborone|GBE|c
+BW|Maun|MUB|u
+BW|Kasane|BBK|u
+BY|Minsk|MSQ|c u
+BY|Brest|BQT|u
+BZ|Belize City|BZE|c b
+BZ|San Pedro|SPR|b
+BZ|San Ignacio|BZE|u
+CA|Toronto|YYZ|c f
+CA|Vancouver|YVR|c m
+CA|Montréal|YUL|c f u
+CD|Kinshasa|FIH|c
+CD|Goma|GOM|m
+CD|Lubumbashi|FBM|c
+CF|Bangui|BGF|c
+CF|Bangui riverside|BGF|u
+CG|Brazzaville|BZV|c
+CG|Pointe-Noire|PNR|b
+CH|Zürich|ZRH|c
+CH|Geneva|GVA|c m
+CH|Lucerne|ZRH|m
+CI|Abidjan|ABJ|c b
+CI|Grand-Bassam|ABJ|b u
+CI|Yamoussoukro|ABJ|u
+CL|Santiago|SCL|c f
+CL|Valparaíso|SCL|b u
+CL|San Pedro de Atacama|CJC|m
+CM|Douala|DLA|c
+CM|Yaoundé|NSI|c
+CM|Kribi|DLA|b
+CN|Beijing|PEK PKX|c u
+CN|Shanghai|PVG SHA|c f
+CN|Guangzhou|CAN|c f
+CO|Bogotá|BOG|c u
+CO|Cartagena|CTG|b u
+CO|Medellín|MDE|c m
+CR|San José|SJO|c
+CR|La Fortuna|SJO|m
+CR|Tamarindo|LIR|b
+CU|Havana|HAV|u c
+CU|Varadero|VRA|b
+CU|Trinidad|HAV|u
+CV|Praia|RAI|c b
+CV|Sal|SID|b
+CV|Boa Vista|BVC|b
+CY|Larnaca|LCA|b
+CY|Paphos|PFO|b u
+CY|Limassol|LCA|b c
+CZ|Prague|PRG|c u f
+CZ|Český Krumlov|PRG|u
+CZ|Brno|BRQ|c
+DE|Frankfurt|FRA|c
+DE|Munich|MUC|c f u
+DE|Berlin|BER|c u
+DJ|Djibouti City|JIB|c b
+DJ|Lake Assal|JIB|m
+DK|Copenhagen|CPH|c f
+DK|Aarhus|AAR|c u
+DK|Billund|BLL|u
+DM|Roseau|DOM|m
+DM|Portsmouth|DOM|b
+DO|Punta Cana|PUJ|b
+DO|Santo Domingo|SDQ|c u
+DO|Puerto Plata|POP|b
+DZ|Algiers|ALG|c u
+DZ|Oran|ORN|b c
+DZ|Constantine|CZL|u
+EC|Quito|UIO|c m u
+EC|Guayaquil|GYE|c
+EC|Galápagos|GPS|b
+EE|Tallinn|TLL|c u
+EE|Tartu|TAY|u
+EE|Pärnu|TLL|b
+EG|Cairo|CAI|u c
+EG|Luxor|LXR|u
+EG|Hurghada|HRG|b
+ER|Asmara|ASM|u
+ER|Massawa|ASM|b
+ES|Barcelona|BCN|c b f
+ES|Madrid|MAD|c f u
+ES|Seville|SVQ|u f
+ET|Addis Ababa|ADD|c f
+ET|Lalibela|ADD|u
+ET|Gondar|GDQ|u
+FI|Helsinki|HEL|c
+FI|Rovaniemi|RVN|m
+FI|Turku|TKU|u
+FJ|Nadi|NAN|b
+FJ|Suva|SUV|c
+FJ|Denarau|NAN|b
+FM|Pohnpei|PNI|b
+FM|Chuuk|TKK|b
+FR|Paris|CDG ORY|c f u
+FR|Nice|NCE|b
+FR|Lyon|LYS|f
+GA|Libreville|LBV|c b
+GA|Port-Gentil|POG|b
+GB|London|LHR LGW|c u f
+GB|Manchester|MAN|c
+GB|Birmingham|BHX|c
+GD|St George's|GND|b
+GD|Grand Anse|GND|b
+GE|Tbilisi|TBS|c f u
+GE|Batumi|BUS|b
+GE|Kazbegi|TBS|m
+GH|Accra|ACC|c b
+GH|Cape Coast|ACC|u b
+GH|Kumasi|KMS|u
+GM|Banjul|BJL|c
+GM|Kololi|BJL|b
+GN|Conakry|CKY|c b
+GN|Îles de Los|CKY|b
+GQ|Malabo|SSG|c
+GQ|Bata|BSG|b
+GR|Athens|ATH|u c f
+GR|Santorini|JTR|b
+GR|Crete (Heraklion)|HER|b u
+GT|Antigua Guatemala|GUA|u
+GT|Guatemala City|GUA|c
+GT|Flores (Tikal)|FRS|u
+GW|Bissau|OXB|c
+GW|Bijagós|OXB|b
+GY|Georgetown|GEO|c
+GY|Kaieteur|GEO|m
+HN|Roatán|RTB|b
+HN|Tegucigalpa|TGU|c
+HN|Copán|SAP|u
+HR|Dubrovnik|DBV|b u
+HR|Split|SPU|b
+HR|Zagreb|ZAG|c
+HT|Port-au-Prince|PAP|c
+HT|Cap-Haïtien|CAP|u b
+HU|Budapest|BUD|c u f
+HU|Lake Balaton|BUD|b
+HU|Debrecen|DEB|u
+ID|Bali|DPS|b u
+ID|Jakarta|CGK|c f
+ID|Yogyakarta|YIA|u
+IE|Dublin|DUB|c
+IE|Galway|SNN|u
+IE|Cork|ORK|f
+IL|Tel Aviv|TLV|c b
+IL|Jerusalem|TLV|u
+IL|Eilat|ETM|b
+IN|Goa|GOI GOX|b
+IN|Leh|IXL|m
+IN|Port Blair|IXZ|b
+IQ|Baghdad|BGW|u
+IQ|Basra|BSR|c
+IQ|Erbil|EBL|u
+IR|Tehran|IKA|c u
+IR|Isfahan|IFN|u
+IR|Shiraz|SYZ|u
+IS|Reykjavík|KEF|c
+IS|Vík|KEF|m
+IS|Akureyri|AEY|m
+IT|Rome|FCO|u f
+IT|Milan|MXP LIN|c f
+IT|Venice|VCE|u
+JM|Montego Bay|MBJ|b
+JM|Kingston|KIN|c
+JM|Negril|MBJ|b
+JO|Amman|AMM|c u
+JO|Petra|AMM|u
+JO|Aqaba|AQJ|b
+JP|Tokyo|NRT HND|c f u
+JP|Kyoto|KIX|u
+JP|Osaka|KIX|f c
+KE|Nairobi|NBO|c
+KE|Mombasa|MBA|b
+KE|Maasai Mara|NBO|u
+KG|Bishkek|BSZ FRU|c
+KG|Issyk-Kul|BSZ FRU|m
+KG|Osh|OSS|u
+KH|Phnom Penh|KTI PNH|c u
+KH|Siem Reap|SAI|u
+KH|Sihanoukville|KOS|b
+KI|Tarawa|TRW|b
+KI|Kiritimati|CXI|b
+KM|Moroni|HAH|b
+KM|Anjouan|AJN|b
+KN|Basseterre|SKB|b
+KN|Nevis|NEV|b
+KP|Pyongyang|FNJ|c
+KP|Kaesong|FNJ|u
+KR|Seoul|ICN GMP|c f u
+KR|Busan|PUS|b f
+KR|Jeju|CJU|b
+KW|Kuwait City|KWI|c f
+KW|Failaka Island|KWI|b
+KZ|Almaty|ALA|c m
+KZ|Astana|NQZ|c
+KZ|Shymkent|CIT|u
+LA|Luang Prabang|LPQ|u
+LA|Vientiane|VTE|c
+LA|Vang Vieng|VTE|m
+LB|Beirut|BEY|c f
+LB|Byblos|BEY|u b
+LB|Baalbek|BEY|u
+LC|Castries|UVF SLU|b
+LC|Soufrière|UVF|b m
+LI|Vaduz|ZRH|m
+LI|Malbun|ZRH|m
+LK|Colombo|CMB|c f
+LK|Galle|CMB|b u
+LK|Kandy|CMB|u m
+LR|Monrovia|ROB|c b
+LR|Robertsport|ROB|b
+LS|Maseru|MSU|c
+LS|Semonkong|MSU|m
+LT|Vilnius|VNO|c u
+LT|Kaunas|KUN|c
+LT|Klaipėda|PLQ|b
+LU|Luxembourg City|LUX|c
+LU|Vianden|LUX|u
+LV|Riga|RIX|c u
+LV|Jūrmala|RIX|b
+LY|Tripoli|MJI|c
+LY|Benghazi|BEN|c
+LY|Leptis Magna|MJI|u
+MA|Marrakech|RAK|u f
+MA|Casablanca|CMN|c
+MA|Fes|FEZ|u
+MC|Monaco|NCE|c b
+MC|Monte Carlo|NCE|c
+MD|Chișinău|RMO|c f
+MD|Orheiul Vechi|RMO|u
+ME|Kotor|TIV|b u
+ME|Budva|TIV|b
+ME|Podgorica|TGD|c
+MG|Antananarivo|TNR|c
+MG|Nosy Be|NOS|b
+MG|Morondava|MOQ|u
+MH|Majuro|MAJ|b
+MH|Kwajalein|KWA|b
+MK|Skopje|SKP|c
+MK|Ohrid|OHD|u b
+ML|Bamako|BKO|c
+ML|Djenné|BKO|u
+MM|Yangon|RGN|c u
+MM|Bagan|NYU|u
+MM|Mandalay|MDL|u
+MN|Ulaanbaatar|UBN|c
+MN|Gobi (Dalanzadgad)|DLZ|m
+MN|Kharkhorin|UBN|u
+MR|Nouakchott|NKC|c b
+MR|Chinguetti|NKC|u
+MT|Valletta|MLA|u b
+MT|Mdina|MLA|u
+MT|Gozo|MLA|b
+MU|Mauritius|MRU|b
+MU|Port Louis|MRU|c f
+MU|Grand Baie|MRU|b
+MV|Malé|MLE|b c
+MV|Maafushi|MLE|b
+MV|Addu|GAN|b
+MW|Lilongwe|LLW|c
+MW|Lake Malawi (Monkey Bay)|LLW|b
+MW|Blantyre|BLZ|c
+MX|Mexico City|MEX|c f u
+MX|Cancún|CUN|b
+MX|Oaxaca|OAX|f u
+MY|Kuala Lumpur|KUL|c f
+MY|Langkawi|LGK|b
+MY|Penang|PEN|f b
+MZ|Maputo|MPM|c b
+MZ|Vilankulo|VNX|b
+MZ|Pemba|POL|b
+NA|Windhoek|WDH|c
+NA|Swakopmund|WVB|b m
+NA|Etosha|WDH|u
+NE|Niamey|NIM|c
+NE|Agadez|NIM|u
+NG|Lagos|LOS|c f
+NG|Abuja|ABV|c
+NG|Calabar|CBQ|b
+NI|Granada|MGA|u
+NI|León|MGA|u
+NI|San Juan del Sur|MGA|b
+NL|Amsterdam|AMS|c u
+NL|Rotterdam|RTM|c
+NL|Utrecht|AMS|u
+NO|Oslo|OSL|c
+NO|Bergen|BGO|m
+NO|Tromsø|TOS|m
+NP|Kathmandu|KTM|u m
+NP|Pokhara|PKR|m
+NP|Chitwan|BHR|u
+NR|Yaren|INU|b
+NZ|Auckland|AKL|c b
+NZ|Queenstown|ZQN|m
+NZ|Christchurch|CHC|c m
+OM|Muscat|MCT|c b u
+OM|Salalah|SLL|b m
+OM|Nizwa|MCT|u
+PA|Panama City|PTY|c
+PA|Bocas del Toro|BOC|b
+PA|Boquete|DAV|m
+PE|Lima|LIM|c f
+PE|Cusco|CUZ|u m
+PE|Arequipa|AQP|u
+PG|Port Moresby|POM|c
+PG|Madang|MAG|b
+PH|Manila|MNL|c f
+PH|Cebu|CEB|b
+PH|Palawan (El Nido)|ENI PPS|b
+PK|Lahore|LHE|u f
+PK|Islamabad|ISB|c m
+PK|Karachi|KHI|c b
+PL|Warsaw|WAW|c u
+PL|Kraków|KRK|u f
+PL|Gdańsk|GDN|b u
+PS|Bethlehem|AMM|u
+PS|Jericho|AMM|u
+PT|Lisbon|LIS|c f
+PT|Porto|OPO|f u
+PT|Faro (Algarve)|FAO|b
+PW|Koror|ROR|b
+PW|Rock Islands|ROR|b
+PY|Asunción|ASU|c
+PY|Encarnación|ENO|u
+QA|Doha|DOH|c f
+QA|Al Wakrah|DOH|b
+QA|Al Zubarah|DOH|u
+RO|Bucharest|OTP|c
+RO|Brașov|OTP|m u
+RO|Cluj-Napoca|CLJ|c
+RS|Belgrade|BEG|c f
+RS|Novi Sad|BEG|u
+RS|Niš|INI|u
+RU|Moscow|SVO DME|c u
+RU|St Petersburg|LED|u c
+RU|Kazan|KZN|u
+RW|Kigali|KGL|c
+RW|Musanze|KGL|m
+RW|Lake Kivu (Gisenyi)|KGL|b
+SA|Riyadh|RUH|c
+SA|Jeddah|JED|c u b
+SA|Medina|MED|u
+SA|Dammam|DMM|c b
+SA|AlUla|ULH|u m
+SB|Honiara|HIR|b
+SB|Gizo|GZO|b
+SC|Mahé|SEZ|b
+SC|Praslin|PRI|b
+SC|La Digue|SEZ|b
+SD|Khartoum|KRT|c
+SD|Port Sudan|PZU|b
+SE|Stockholm|ARN|c
+SE|Gothenburg|GOT|c f
+SE|Kiruna|KRN|m
+SG|Singapore|SIN|c f
+SG|Sentosa|SIN|b
+SI|Ljubljana|LJU|c
+SI|Lake Bled|LJU|m
+SI|Piran|LJU|b
+SK|Bratislava|BTS|c
+SK|High Tatras|TAT|m
+SL|Freetown|FNA|c b
+SL|Banana Islands|FNA|b
+SM|San Marino|RMI BLQ|u m
+SM|Borgo Maggiore|RMI|u
+SN|Dakar|DSS|c b
+SN|Saint-Louis|DSS|u
+SN|Saly|DSS|b
+SO|Mogadishu|MGQ|c b
+SO|Hargeisa|HGA|u
+SR|Paramaribo|PBM|c u
+SR|Brownsberg|PBM|m
+SS|Juba|JUB|c
+SS|Nimule|JUB|u
+ST|São Tomé|TMS|b
+ST|Príncipe|PCP|b
+SV|San Salvador|SAL|c
+SV|El Tunco|SAL|b
+SV|Suchitoto|SAL|u
+SY|Damascus|DAM|u c
+SY|Aleppo|ALP|u
+SY|Latakia|DAM|b
+SZ|Mbabane|SHO|c
+SZ|Ezulwini|SHO|m
+TD|N'Djamena|NDJ|c
+TD|Zakouma|NDJ|u
+TG|Lomé|LFW|c b
+TG|Kpalimé|LFW|m
+TH|Bangkok|BKK DMK|c f u
+TH|Phuket|HKT|b
+TH|Krabi|KBV|b
+TH|Chiang Mai|CNX|m u
+TJ|Dushanbe|DYU|c
+TJ|Khujand|LBD|u
+TJ|Iskanderkul|DYU|m
+TL|Dili|DIL|b c
+TL|Atauro|DIL|b
+TM|Ashgabat|ASB|c
+TM|Mary (Merv)|MYP|u
+TN|Tunis|TUN|c u
+TN|Djerba|DJE|b
+TN|Sousse|MIR NBE|b
+TO|Nuku'alofa|TBU|b
+TO|Vava'u|VAV|b
+TR|Istanbul|IST SAW|c f u
+TR|Antalya|AYT|b
+TR|Cappadocia|NAV ASR|u m
+TT|Port of Spain|POS|c f
+TT|Tobago|TAB|b
+TV|Funafuti|FUN|b
+TW|Taipei|TPE|c f
+TW|Kaohsiung|KHH|c
+TW|Hualien|HUN|m
+TZ|Zanzibar|ZNZ|b u
+TZ|Dar es Salaam|DAR|c b
+TZ|Arusha (Serengeti)|JRO|u m
+UA|Kyiv|KBP|c u
+UA|Lviv|LWO|u
+UA|Odesa|ODS|b
+UG|Kampala|EBB|c
+UG|Entebbe|EBB|b
+UG|Jinja|EBB|u
+US|New York|JFK EWR|c f u
+US|San Francisco|SFO|c f
+US|Chicago|ORD|c f
+UY|Montevideo|MVD|c
+UY|Punta del Este|PDP|b
+UY|Colonia del Sacramento|MVD|u
+UZ|Tashkent|TAS|c
+UZ|Samarkand|SKD|u
+UZ|Bukhara|BHK|u
+UZ|Namangan|NMA|u
+VA|Vatican City|FCO|u
+VA|Castel Gandolfo|FCO|u
+VC|Kingstown|SVD|b
+VC|Bequia|BQU|b
+VE|Caracas|CCS|c
+VE|Isla Margarita|PMV|b
+VE|Mérida|CCS|m
+VN|Hanoi|HAN|c f u
+VN|Ho Chi Minh City|SGN|c f
+VN|Da Nang|DAD|b f
+VU|Port Vila|VLI|b
+VU|Espiritu Santo|SON|b
+WS|Apia|APW|b
+WS|Savai'i|APW|b
+XK|Pristina|PRN|c
+XK|Prizren|PRN|u
+YE|Aden|ADE|b c
+YE|Sana'a|SAH|u
+YE|Socotra|SCT|b m
+ZA|Cape Town|CPT|c b f
+ZA|Johannesburg|JNB|c
+ZA|Durban|DUR|b
+ZM|Lusaka|LUN|c
+ZM|Livingstone|LVI|u m
+ZM|South Luangwa|MFU|u
+ZW|Victoria Falls|VFA|u
+ZW|Harare|HRE|c
+ZW|Bulawayo|BUQ|u
+HK|Hong Kong|HKG|c f
+HK|Lantau|HKG|m b

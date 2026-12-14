@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -35,6 +35,7 @@ class Data:
     hubs: dict
     local_costs: dict
     fx: dict
+    routes: dict = field(default_factory=dict)
 
     @property
     def known_passports(self) -> set[str]:
@@ -66,11 +67,12 @@ def dataset_rules(base: Path = DATA_DIR) -> list[dict]:
 
 def load(base: Path = DATA_DIR) -> Data:
     return Data(
-        destinations=_read("destinations.json", base)["destinations"],
+        destinations=_read("places.json", base)["places"],
         visa_rules=RuleIndex(_read("visa_rules.json", base)["rules"] + dataset_rules(base)),
         passport_rules=_read("passport_rules.json", base),
         seasons=_read("seasons.json", base)["seasons"],
         hubs=_read("hubs.json", base)["hubs"],
         local_costs=_read("local_costs.json", base),
         fx=_read("fx.json", base),
+        routes=_read("direct_routes.json", base)["origins"],
     )

@@ -30,10 +30,10 @@ QUESTIONS = [
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--origin", default="HYD")
+    ap.add_argument("--origin", default="HYD", choices=["BLR", "BOM", "HYD", "DEL"])
     ap.add_argument("--depart", type=date.fromisoformat, required=True)
     ap.add_argument("--return", dest="ret", type=date.fromisoformat, required=True)
-    ap.add_argument("--only", nargs="*", help="destination ids, e.g. dad hkt")
+    ap.add_argument("--only", nargs="*", help="place ids, e.g. phuket-th bali-id. Default: places with sample cost data")
     args = ap.parse_args()
 
     out = Path("spike_out")
@@ -41,9 +41,17 @@ def main() -> None:
     client = SerpApiClient(cache=FileCache(".cache"))
     summary = {"questions": QUESTIONS, "destinations": {}}
 
-    for d in data_loader.load().destinations:
-        if args.only and d["id"] not in args.only:
+    data = data_loader.load()
+    wanted = set(args.only or data.local_costs["costs"])  # never loop over the whole catalog: each place costs 2 searches
+    from app.engine.checks import check_direct_route
+    for d in data.destinations:
+        if d["id"] not in wanted:
             continue
+        route, airport = check_direct_route(data.routes, args.origin, d, args.depart)
+        if route.status != "pass":
+            print(d["id"], "skipped:", route.reason)
+            continue
+        d = {**d, "airport": airport}
         flights = client.get({"engine": "google_flights", "departure_id": args.origin, "arrival_id": d["airport"],
                               "outbound_date": str(args.depart), "return_date": str(args.ret), "type": 1, "adults": 1,
                               "currency": "INR", "gl": "in", "hl": "en"})

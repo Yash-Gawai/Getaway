@@ -18,6 +18,9 @@ Currency = Literal["INR", "USD"]
 
 
 MAX_GROUP = 5
+# MVP origins. Direct flights only from these airports.
+Origin = Literal["BLR", "BOM", "HYD", "DEL"]
+ORIGINS: dict[str, str] = {"BLR": "Bengaluru", "BOM": "Mumbai", "HYD": "Hyderabad", "DEL": "Delhi"}
 
 
 class TravellerGroup(BaseModel):
@@ -33,7 +36,7 @@ class TravellerGroup(BaseModel):
 
 
 class TripRequest(BaseModel):
-    origin_airport: str = "HYD"
+    origin_airport: Origin = "HYD"
     origin_country: str = "IN"
     depart: date
     return_date: date

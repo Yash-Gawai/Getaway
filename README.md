@@ -16,7 +16,7 @@ Getaway never prioritises an attractive recommendation over a trustworthy one. W
 | Folder | What |
 | --- | --- |
 | `backend/` | Python (FastAPI) feasibility engine and API. Holds all third-party keys. |
-| `backend/app/data/` | Prepared tables: destinations, hand-checked visa rules with effective dates, the visa dataset for every passport, passport validity, seasons, verified hubs, local costs. Versioned so every rule change is reviewed. |
+| `backend/app/data/` | Prepared tables: the places catalog (527 places, 2–3 per country for all 197 passport countries plus Hong Kong), direct routes from BLR/BOM/HYD/DEL, hand-checked visa rules with effective dates, the visa dataset for every passport, passport validity, seasons, local costs. Versioned so every change is reviewed. |
 | `backend/tests/` | Regression cases from the PRD. They must always pass. |
 | `backend/scripts/spike.py` | Live data spike against SerpApi. |
 | `android/` | Kotlin + Jetpack Compose app, running on sample data. See `android/README.md`. |
@@ -31,7 +31,7 @@ Phase 2 of the PRD, **data feasibility**: the engine, tests and spike are built;
 
 1. Run the spike for 2–3 date windows and answer the questions in `spike_out/summary.json`.
 2. Verify entry rules on official sites for the first 10–15 destinations and add them to `visa_rules.json` with a `last_verified` date. The dataset layer (`visa_dataset.json`) supplies the starting point but is mostly unverified, so on its own it excludes trips by design.
-3. Verify transit hubs (`hubs.json`) or ship v1 with direct flights only.
+3. MVP ships with direct flights only, from Bengaluru, Mumbai, Hyderabad or Delhi. `direct_routes.json` comes from each airport's Wikipedia airline table (read 7–14 Dec 2026): about 114 of the 527 places have a direct flight from at least one origin. Re-check it against airline schedules before launch; seasonal and unsourced rows already count as unknown. The catalog is edited in `places_src.txt` and rebuilt with `python scripts/build_places.py airports.csv` (OurAirports), which checks every airport code.
 4. Replace the sample `seasons.json` and `local_costs.json`, and feed `fx.json` from a daily USD/INR rate (budgets can be in INR or USD; the engine works in INR).
 5. Then start the Android app against `POST /v1/search`.
 

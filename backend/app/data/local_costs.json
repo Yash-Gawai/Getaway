@@ -1,31 +1,31 @@
 {
   "_note": "SAMPLE per-person estimates for 5 nights. daily_inr is per day.",
   "costs": {
-    "dad": {
+    "da-nang-vn": {
       "daily_inr": 2000,
       "transfers_inr": 1200,
       "insurance_inr": 600,
       "bag_estimate_inr": 3200
     },
-    "hkt": {
+    "phuket-th": {
       "daily_inr": 2400,
       "transfers_inr": 1500,
       "insurance_inr": 600,
       "bag_estimate_inr": 2800
     },
-    "dps": {
+    "bali-id": {
       "daily_inr": 2000,
       "transfers_inr": 1400,
       "insurance_inr": 600,
       "bag_estimate_inr": 3000
     },
-    "lgk": {
+    "langkawi-my": {
       "daily_inr": 2200,
       "transfers_inr": 1200,
       "insurance_inr": 600,
       "bag_estimate_inr": 2800
     },
-    "pkr": {
+    "pokhara-np": {
       "daily_inr": 1600,
       "transfers_inr": 900,
       "insurance_inr": 600,

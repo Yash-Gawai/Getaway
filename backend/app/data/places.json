@@ -1,0 +1,7611 @@
+{
+ "_about": "Places catalog: 2–3 places for each of the 197 passport countries, plus Hong Kong. Built from places_src.txt by scripts/build_places.py. Airport codes checked against OurAirports.",
+ "places": [
+  {
+   "id": "andorra-la-vella-ad",
+   "name": "Andorra la Vella",
+   "country": "AD",
+   "country_name": "Andorra",
+   "airports": [
+    "BCN"
+   ],
+   "airport": "BCN",
+   "hotel_query": "Andorra la Vella, Andorra",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "soldeu-ad",
+   "name": "Soldeu",
+   "country": "AD",
+   "country_name": "Andorra",
+   "airports": [
+    "BCN"
+   ],
+   "airport": "BCN",
+   "hotel_query": "Soldeu, Andorra",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "dubai-ae",
+   "name": "Dubai",
+   "country": "AE",
+   "country_name": "United Arab Emirates",
+   "airports": [
+    "DXB"
+   ],
+   "airport": "DXB",
+   "hotel_query": "Dubai, United Arab Emirates",
+   "moods": [
+    "city",
+    "food",
+    "beach"
+   ]
+  },
+  {
+   "id": "abu-dhabi-ae",
+   "name": "Abu Dhabi",
+   "country": "AE",
+   "country_name": "United Arab Emirates",
+   "airports": [
+    "AUH"
+   ],
+   "airport": "AUH",
+   "hotel_query": "Abu Dhabi, United Arab Emirates",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "sharjah-ae",
+   "name": "Sharjah",
+   "country": "AE",
+   "country_name": "United Arab Emirates",
+   "airports": [
+    "SHJ"
+   ],
+   "airport": "SHJ",
+   "hotel_query": "Sharjah, United Arab Emirates",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "ras-al-khaimah-ae",
+   "name": "Ras Al Khaimah",
+   "country": "AE",
+   "country_name": "United Arab Emirates",
+   "airports": [
+    "RKT"
+   ],
+   "airport": "RKT",
+   "hotel_query": "Ras Al Khaimah, United Arab Emirates",
+   "moods": [
+    "beach",
+    "mountains"
+   ]
+  },
+  {
+   "id": "fujairah-ae",
+   "name": "Fujairah",
+   "country": "AE",
+   "country_name": "United Arab Emirates",
+   "airports": [
+    "FJR"
+   ],
+   "airport": "FJR",
+   "hotel_query": "Fujairah, United Arab Emirates",
+   "moods": [
+    "beach",
+    "mountains"
+   ]
+  },
+  {
+   "id": "kabul-af",
+   "name": "Kabul",
+   "country": "AF",
+   "country_name": "Afghanistan",
+   "airports": [
+    "KBL"
+   ],
+   "airport": "KBL",
+   "hotel_query": "Kabul, Afghanistan",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "herat-af",
+   "name": "Herat",
+   "country": "AF",
+   "country_name": "Afghanistan",
+   "airports": [
+    "HEA"
+   ],
+   "airport": "HEA",
+   "hotel_query": "Herat, Afghanistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "mazar-i-sharif-af",
+   "name": "Mazar-i-Sharif",
+   "country": "AF",
+   "country_name": "Afghanistan",
+   "airports": [
+    "MZR"
+   ],
+   "airport": "MZR",
+   "hotel_query": "Mazar-i-Sharif, Afghanistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "st-john-s-ag",
+   "name": "St John's",
+   "country": "AG",
+   "country_name": "Antigua and Barbuda",
+   "airports": [
+    "ANU"
+   ],
+   "airport": "ANU",
+   "hotel_query": "St John's, Antigua and Barbuda",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "barbuda-ag",
+   "name": "Barbuda",
+   "country": "AG",
+   "country_name": "Antigua and Barbuda",
+   "airports": [
+    "ANU"
+   ],
+   "airport": "ANU",
+   "hotel_query": "Barbuda, Antigua and Barbuda",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tirana-al",
+   "name": "Tirana",
+   "country": "AL",
+   "country_name": "Albania",
+   "airports": [
+    "TIA"
+   ],
+   "airport": "TIA",
+   "hotel_query": "Tirana, Albania",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "sarande-al",
+   "name": "Sarandë",
+   "country": "AL",
+   "country_name": "Albania",
+   "airports": [
+    "TIA"
+   ],
+   "airport": "TIA",
+   "hotel_query": "Sarandë, Albania",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "berat-al",
+   "name": "Berat",
+   "country": "AL",
+   "country_name": "Albania",
+   "airports": [
+    "TIA"
+   ],
+   "airport": "TIA",
+   "hotel_query": "Berat, Albania",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "yerevan-am",
+   "name": "Yerevan",
+   "country": "AM",
+   "country_name": "Armenia",
+   "airports": [
+    "EVN"
+   ],
+   "airport": "EVN",
+   "hotel_query": "Yerevan, Armenia",
+   "moods": [
+    "city",
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "dilijan-am",
+   "name": "Dilijan",
+   "country": "AM",
+   "country_name": "Armenia",
+   "airports": [
+    "EVN"
+   ],
+   "airport": "EVN",
+   "hotel_query": "Dilijan, Armenia",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "gyumri-am",
+   "name": "Gyumri",
+   "country": "AM",
+   "country_name": "Armenia",
+   "airports": [
+    "LWN"
+   ],
+   "airport": "LWN",
+   "hotel_query": "Gyumri, Armenia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "luanda-ao",
+   "name": "Luanda",
+   "country": "AO",
+   "country_name": "Angola",
+   "airports": [
+    "NBJ"
+   ],
+   "airport": "NBJ",
+   "hotel_query": "Luanda, Angola",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "benguela-ao",
+   "name": "Benguela",
+   "country": "AO",
+   "country_name": "Angola",
+   "airports": [
+    "CBT"
+   ],
+   "airport": "CBT",
+   "hotel_query": "Benguela, Angola",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "lubango-ao",
+   "name": "Lubango",
+   "country": "AO",
+   "country_name": "Angola",
+   "airports": [
+    "SDD"
+   ],
+   "airport": "SDD",
+   "hotel_query": "Lubango, Angola",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "buenos-aires-ar",
+   "name": "Buenos Aires",
+   "country": "AR",
+   "country_name": "Argentina",
+   "airports": [
+    "EZE",
+    "AEP"
+   ],
+   "airport": "EZE",
+   "hotel_query": "Buenos Aires, Argentina",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "bariloche-ar",
+   "name": "Bariloche",
+   "country": "AR",
+   "country_name": "Argentina",
+   "airports": [
+    "BRC"
+   ],
+   "airport": "BRC",
+   "hotel_query": "Bariloche, Argentina",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "mendoza-ar",
+   "name": "Mendoza",
+   "country": "AR",
+   "country_name": "Argentina",
+   "airports": [
+    "MDZ"
+   ],
+   "airport": "MDZ",
+   "hotel_query": "Mendoza, Argentina",
+   "moods": [
+    "food",
+    "mountains"
+   ]
+  },
+  {
+   "id": "vienna-at",
+   "name": "Vienna",
+   "country": "AT",
+   "country_name": "Austria",
+   "airports": [
+    "VIE"
+   ],
+   "airport": "VIE",
+   "hotel_query": "Vienna, Austria",
+   "moods": [
+    "city",
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "salzburg-at",
+   "name": "Salzburg",
+   "country": "AT",
+   "country_name": "Austria",
+   "airports": [
+    "SZG"
+   ],
+   "airport": "SZG",
+   "hotel_query": "Salzburg, Austria",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "innsbruck-at",
+   "name": "Innsbruck",
+   "country": "AT",
+   "country_name": "Austria",
+   "airports": [
+    "INN"
+   ],
+   "airport": "INN",
+   "hotel_query": "Innsbruck, Austria",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "sydney-au",
+   "name": "Sydney",
+   "country": "AU",
+   "country_name": "Australia",
+   "airports": [
+    "SYD"
+   ],
+   "airport": "SYD",
+   "hotel_query": "Sydney, Australia",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "melbourne-au",
+   "name": "Melbourne",
+   "country": "AU",
+   "country_name": "Australia",
+   "airports": [
+    "MEL"
+   ],
+   "airport": "MEL",
+   "hotel_query": "Melbourne, Australia",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "cairns-au",
+   "name": "Cairns",
+   "country": "AU",
+   "country_name": "Australia",
+   "airports": [
+    "CNS"
+   ],
+   "airport": "CNS",
+   "hotel_query": "Cairns, Australia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "baku-az",
+   "name": "Baku",
+   "country": "AZ",
+   "country_name": "Azerbaijan",
+   "airports": [
+    "GYD"
+   ],
+   "airport": "GYD",
+   "hotel_query": "Baku, Azerbaijan",
+   "moods": [
+    "city",
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "gabala-az",
+   "name": "Gabala",
+   "country": "AZ",
+   "country_name": "Azerbaijan",
+   "airports": [
+    "GBB"
+   ],
+   "airport": "GBB",
+   "hotel_query": "Gabala, Azerbaijan",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "sheki-az",
+   "name": "Sheki",
+   "country": "AZ",
+   "country_name": "Azerbaijan",
+   "airports": [
+    "GYD"
+   ],
+   "airport": "GYD",
+   "hotel_query": "Sheki, Azerbaijan",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "sarajevo-ba",
+   "name": "Sarajevo",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "airports": [
+    "SJJ"
+   ],
+   "airport": "SJJ",
+   "hotel_query": "Sarajevo, Bosnia and Herzegovina",
+   "moods": [
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "mostar-ba",
+   "name": "Mostar",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "airports": [
+    "OMO"
+   ],
+   "airport": "OMO",
+   "hotel_query": "Mostar, Bosnia and Herzegovina",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "banja-luka-ba",
+   "name": "Banja Luka",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "airports": [
+    "BNX"
+   ],
+   "airport": "BNX",
+   "hotel_query": "Banja Luka, Bosnia and Herzegovina",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bridgetown-bb",
+   "name": "Bridgetown",
+   "country": "BB",
+   "country_name": "Barbados",
+   "airports": [
+    "BGI"
+   ],
+   "airport": "BGI",
+   "hotel_query": "Bridgetown, Barbados",
+   "moods": [
+    "beach",
+    "food"
+   ]
+  },
+  {
+   "id": "holetown-bb",
+   "name": "Holetown",
+   "country": "BB",
+   "country_name": "Barbados",
+   "airports": [
+    "BGI"
+   ],
+   "airport": "BGI",
+   "hotel_query": "Holetown, Barbados",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "dhaka-bd",
+   "name": "Dhaka",
+   "country": "BD",
+   "country_name": "Bangladesh",
+   "airports": [
+    "DAC"
+   ],
+   "airport": "DAC",
+   "hotel_query": "Dhaka, Bangladesh",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "cox-s-bazar-bd",
+   "name": "Cox's Bazar",
+   "country": "BD",
+   "country_name": "Bangladesh",
+   "airports": [
+    "CXB"
+   ],
+   "airport": "CXB",
+   "hotel_query": "Cox's Bazar, Bangladesh",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "sylhet-bd",
+   "name": "Sylhet",
+   "country": "BD",
+   "country_name": "Bangladesh",
+   "airports": [
+    "ZYL"
+   ],
+   "airport": "ZYL",
+   "hotel_query": "Sylhet, Bangladesh",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "brussels-be",
+   "name": "Brussels",
+   "country": "BE",
+   "country_name": "Belgium",
+   "airports": [
+    "BRU"
+   ],
+   "airport": "BRU",
+   "hotel_query": "Brussels, Belgium",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "bruges-be",
+   "name": "Bruges",
+   "country": "BE",
+   "country_name": "Belgium",
+   "airports": [
+    "BRU"
+   ],
+   "airport": "BRU",
+   "hotel_query": "Bruges, Belgium",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "antwerp-be",
+   "name": "Antwerp",
+   "country": "BE",
+   "country_name": "Belgium",
+   "airports": [
+    "BRU"
+   ],
+   "airport": "BRU",
+   "hotel_query": "Antwerp, Belgium",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "ouagadougou-bf",
+   "name": "Ouagadougou",
+   "country": "BF",
+   "country_name": "Burkina Faso",
+   "airports": [
+    "OUA"
+   ],
+   "airport": "OUA",
+   "hotel_query": "Ouagadougou, Burkina Faso",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "bobo-dioulasso-bf",
+   "name": "Bobo-Dioulasso",
+   "country": "BF",
+   "country_name": "Burkina Faso",
+   "airports": [
+    "BOY"
+   ],
+   "airport": "BOY",
+   "hotel_query": "Bobo-Dioulasso, Burkina Faso",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "sofia-bg",
+   "name": "Sofia",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "airports": [
+    "SOF"
+   ],
+   "airport": "SOF",
+   "hotel_query": "Sofia, Bulgaria",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "varna-bg",
+   "name": "Varna",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "airports": [
+    "VAR"
+   ],
+   "airport": "VAR",
+   "hotel_query": "Varna, Bulgaria",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "plovdiv-bg",
+   "name": "Plovdiv",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "airports": [
+    "SOF"
+   ],
+   "airport": "SOF",
+   "hotel_query": "Plovdiv, Bulgaria",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "manama-bh",
+   "name": "Manama",
+   "country": "BH",
+   "country_name": "Bahrain",
+   "airports": [
+    "BAH"
+   ],
+   "airport": "BAH",
+   "hotel_query": "Manama, Bahrain",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "muharraq-bh",
+   "name": "Muharraq",
+   "country": "BH",
+   "country_name": "Bahrain",
+   "airports": [
+    "BAH"
+   ],
+   "airport": "BAH",
+   "hotel_query": "Muharraq, Bahrain",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "bujumbura-bi",
+   "name": "Bujumbura",
+   "country": "BI",
+   "country_name": "Burundi",
+   "airports": [
+    "BJM"
+   ],
+   "airport": "BJM",
+   "hotel_query": "Bujumbura, Burundi",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "gitega-bi",
+   "name": "Gitega",
+   "country": "BI",
+   "country_name": "Burundi",
+   "airports": [
+    "BJM"
+   ],
+   "airport": "BJM",
+   "hotel_query": "Gitega, Burundi",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "cotonou-bj",
+   "name": "Cotonou",
+   "country": "BJ",
+   "country_name": "Benin",
+   "airports": [
+    "COO"
+   ],
+   "airport": "COO",
+   "hotel_query": "Cotonou, Benin",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "ouidah-bj",
+   "name": "Ouidah",
+   "country": "BJ",
+   "country_name": "Benin",
+   "airports": [
+    "COO"
+   ],
+   "airport": "COO",
+   "hotel_query": "Ouidah, Benin",
+   "moods": [
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "bandar-seri-begawan-bn",
+   "name": "Bandar Seri Begawan",
+   "country": "BN",
+   "country_name": "Brunei",
+   "airports": [
+    "BWN"
+   ],
+   "airport": "BWN",
+   "hotel_query": "Bandar Seri Begawan, Brunei",
+   "moods": [
+    "culture",
+    "city"
+   ]
+  },
+  {
+   "id": "temburong-bn",
+   "name": "Temburong",
+   "country": "BN",
+   "country_name": "Brunei",
+   "airports": [
+    "BWN"
+   ],
+   "airport": "BWN",
+   "hotel_query": "Temburong, Brunei",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "la-paz-bo",
+   "name": "La Paz",
+   "country": "BO",
+   "country_name": "Bolivia",
+   "airports": [
+    "LPB"
+   ],
+   "airport": "LPB",
+   "hotel_query": "La Paz, Bolivia",
+   "moods": [
+    "mountains",
+    "culture"
+   ]
+  },
+  {
+   "id": "uyuni-bo",
+   "name": "Uyuni",
+   "country": "BO",
+   "country_name": "Bolivia",
+   "airports": [
+    "UYU"
+   ],
+   "airport": "UYU",
+   "hotel_query": "Uyuni, Bolivia",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "santa-cruz-bo",
+   "name": "Santa Cruz",
+   "country": "BO",
+   "country_name": "Bolivia",
+   "airports": [
+    "VVI"
+   ],
+   "airport": "VVI",
+   "hotel_query": "Santa Cruz, Bolivia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "rio-de-janeiro-br",
+   "name": "Rio de Janeiro",
+   "country": "BR",
+   "country_name": "Brazil",
+   "airports": [
+    "GIG"
+   ],
+   "airport": "GIG",
+   "hotel_query": "Rio de Janeiro, Brazil",
+   "moods": [
+    "beach",
+    "city"
+   ]
+  },
+  {
+   "id": "sao-paulo-br",
+   "name": "São Paulo",
+   "country": "BR",
+   "country_name": "Brazil",
+   "airports": [
+    "GRU"
+   ],
+   "airport": "GRU",
+   "hotel_query": "São Paulo, Brazil",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "salvador-br",
+   "name": "Salvador",
+   "country": "BR",
+   "country_name": "Brazil",
+   "airports": [
+    "SSA"
+   ],
+   "airport": "SSA",
+   "hotel_query": "Salvador, Brazil",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "nassau-bs",
+   "name": "Nassau",
+   "country": "BS",
+   "country_name": "Bahamas",
+   "airports": [
+    "NAS"
+   ],
+   "airport": "NAS",
+   "hotel_query": "Nassau, Bahamas",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "exuma-bs",
+   "name": "Exuma",
+   "country": "BS",
+   "country_name": "Bahamas",
+   "airports": [
+    "GGT"
+   ],
+   "airport": "GGT",
+   "hotel_query": "Exuma, Bahamas",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "paro-bt",
+   "name": "Paro",
+   "country": "BT",
+   "country_name": "Bhutan",
+   "airports": [
+    "PBH"
+   ],
+   "airport": "PBH",
+   "hotel_query": "Paro, Bhutan",
+   "moods": [
+    "mountains",
+    "culture"
+   ]
+  },
+  {
+   "id": "thimphu-bt",
+   "name": "Thimphu",
+   "country": "BT",
+   "country_name": "Bhutan",
+   "airports": [
+    "PBH"
+   ],
+   "airport": "PBH",
+   "hotel_query": "Thimphu, Bhutan",
+   "moods": [
+    "mountains",
+    "culture"
+   ]
+  },
+  {
+   "id": "punakha-bt",
+   "name": "Punakha",
+   "country": "BT",
+   "country_name": "Bhutan",
+   "airports": [
+    "PBH"
+   ],
+   "airport": "PBH",
+   "hotel_query": "Punakha, Bhutan",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "gaborone-bw",
+   "name": "Gaborone",
+   "country": "BW",
+   "country_name": "Botswana",
+   "airports": [
+    "GBE"
+   ],
+   "airport": "GBE",
+   "hotel_query": "Gaborone, Botswana",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "maun-bw",
+   "name": "Maun",
+   "country": "BW",
+   "country_name": "Botswana",
+   "airports": [
+    "MUB"
+   ],
+   "airport": "MUB",
+   "hotel_query": "Maun, Botswana",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "kasane-bw",
+   "name": "Kasane",
+   "country": "BW",
+   "country_name": "Botswana",
+   "airports": [
+    "BBK"
+   ],
+   "airport": "BBK",
+   "hotel_query": "Kasane, Botswana",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "minsk-by",
+   "name": "Minsk",
+   "country": "BY",
+   "country_name": "Belarus",
+   "airports": [
+    "MSQ"
+   ],
+   "airport": "MSQ",
+   "hotel_query": "Minsk, Belarus",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "brest-by",
+   "name": "Brest",
+   "country": "BY",
+   "country_name": "Belarus",
+   "airports": [
+    "BQT"
+   ],
+   "airport": "BQT",
+   "hotel_query": "Brest, Belarus",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "belize-city-bz",
+   "name": "Belize City",
+   "country": "BZ",
+   "country_name": "Belize",
+   "airports": [
+    "BZE"
+   ],
+   "airport": "BZE",
+   "hotel_query": "Belize City, Belize",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "san-pedro-bz",
+   "name": "San Pedro",
+   "country": "BZ",
+   "country_name": "Belize",
+   "airports": [
+    "SPR"
+   ],
+   "airport": "SPR",
+   "hotel_query": "San Pedro, Belize",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "san-ignacio-bz",
+   "name": "San Ignacio",
+   "country": "BZ",
+   "country_name": "Belize",
+   "airports": [
+    "BZE"
+   ],
+   "airport": "BZE",
+   "hotel_query": "San Ignacio, Belize",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "toronto-ca",
+   "name": "Toronto",
+   "country": "CA",
+   "country_name": "Canada",
+   "airports": [
+    "YYZ"
+   ],
+   "airport": "YYZ",
+   "hotel_query": "Toronto, Canada",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "vancouver-ca",
+   "name": "Vancouver",
+   "country": "CA",
+   "country_name": "Canada",
+   "airports": [
+    "YVR"
+   ],
+   "airport": "YVR",
+   "hotel_query": "Vancouver, Canada",
+   "moods": [
+    "city",
+    "mountains"
+   ]
+  },
+  {
+   "id": "montreal-ca",
+   "name": "Montréal",
+   "country": "CA",
+   "country_name": "Canada",
+   "airports": [
+    "YUL"
+   ],
+   "airport": "YUL",
+   "hotel_query": "Montréal, Canada",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "kinshasa-cd",
+   "name": "Kinshasa",
+   "country": "CD",
+   "country_name": "DR Congo",
+   "airports": [
+    "FIH"
+   ],
+   "airport": "FIH",
+   "hotel_query": "Kinshasa, DR Congo",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "goma-cd",
+   "name": "Goma",
+   "country": "CD",
+   "country_name": "DR Congo",
+   "airports": [
+    "GOM"
+   ],
+   "airport": "GOM",
+   "hotel_query": "Goma, DR Congo",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "lubumbashi-cd",
+   "name": "Lubumbashi",
+   "country": "CD",
+   "country_name": "DR Congo",
+   "airports": [
+    "FBM"
+   ],
+   "airport": "FBM",
+   "hotel_query": "Lubumbashi, DR Congo",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bangui-cf",
+   "name": "Bangui",
+   "country": "CF",
+   "country_name": "Central African Republic",
+   "airports": [
+    "BGF"
+   ],
+   "airport": "BGF",
+   "hotel_query": "Bangui, Central African Republic",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bangui-riverside-cf",
+   "name": "Bangui riverside",
+   "country": "CF",
+   "country_name": "Central African Republic",
+   "airports": [
+    "BGF"
+   ],
+   "airport": "BGF",
+   "hotel_query": "Bangui riverside, Central African Republic",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "brazzaville-cg",
+   "name": "Brazzaville",
+   "country": "CG",
+   "country_name": "Congo",
+   "airports": [
+    "BZV"
+   ],
+   "airport": "BZV",
+   "hotel_query": "Brazzaville, Congo",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "pointe-noire-cg",
+   "name": "Pointe-Noire",
+   "country": "CG",
+   "country_name": "Congo",
+   "airports": [
+    "PNR"
+   ],
+   "airport": "PNR",
+   "hotel_query": "Pointe-Noire, Congo",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "zurich-ch",
+   "name": "Zürich",
+   "country": "CH",
+   "country_name": "Switzerland",
+   "airports": [
+    "ZRH"
+   ],
+   "airport": "ZRH",
+   "hotel_query": "Zürich, Switzerland",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "geneva-ch",
+   "name": "Geneva",
+   "country": "CH",
+   "country_name": "Switzerland",
+   "airports": [
+    "GVA"
+   ],
+   "airport": "GVA",
+   "hotel_query": "Geneva, Switzerland",
+   "moods": [
+    "city",
+    "mountains"
+   ]
+  },
+  {
+   "id": "lucerne-ch",
+   "name": "Lucerne",
+   "country": "CH",
+   "country_name": "Switzerland",
+   "airports": [
+    "ZRH"
+   ],
+   "airport": "ZRH",
+   "hotel_query": "Lucerne, Switzerland",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "abidjan-ci",
+   "name": "Abidjan",
+   "country": "CI",
+   "country_name": "Côte d'Ivoire",
+   "airports": [
+    "ABJ"
+   ],
+   "airport": "ABJ",
+   "hotel_query": "Abidjan, Côte d'Ivoire",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "grand-bassam-ci",
+   "name": "Grand-Bassam",
+   "country": "CI",
+   "country_name": "Côte d'Ivoire",
+   "airports": [
+    "ABJ"
+   ],
+   "airport": "ABJ",
+   "hotel_query": "Grand-Bassam, Côte d'Ivoire",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "yamoussoukro-ci",
+   "name": "Yamoussoukro",
+   "country": "CI",
+   "country_name": "Côte d'Ivoire",
+   "airports": [
+    "ABJ"
+   ],
+   "airport": "ABJ",
+   "hotel_query": "Yamoussoukro, Côte d'Ivoire",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "santiago-cl",
+   "name": "Santiago",
+   "country": "CL",
+   "country_name": "Chile",
+   "airports": [
+    "SCL"
+   ],
+   "airport": "SCL",
+   "hotel_query": "Santiago, Chile",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "valparaiso-cl",
+   "name": "Valparaíso",
+   "country": "CL",
+   "country_name": "Chile",
+   "airports": [
+    "SCL"
+   ],
+   "airport": "SCL",
+   "hotel_query": "Valparaíso, Chile",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "san-pedro-de-atacama-cl",
+   "name": "San Pedro de Atacama",
+   "country": "CL",
+   "country_name": "Chile",
+   "airports": [
+    "CJC"
+   ],
+   "airport": "CJC",
+   "hotel_query": "San Pedro de Atacama, Chile",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "douala-cm",
+   "name": "Douala",
+   "country": "CM",
+   "country_name": "Cameroon",
+   "airports": [
+    "DLA"
+   ],
+   "airport": "DLA",
+   "hotel_query": "Douala, Cameroon",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "yaounde-cm",
+   "name": "Yaoundé",
+   "country": "CM",
+   "country_name": "Cameroon",
+   "airports": [
+    "NSI"
+   ],
+   "airport": "NSI",
+   "hotel_query": "Yaoundé, Cameroon",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "kribi-cm",
+   "name": "Kribi",
+   "country": "CM",
+   "country_name": "Cameroon",
+   "airports": [
+    "DLA"
+   ],
+   "airport": "DLA",
+   "hotel_query": "Kribi, Cameroon",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "beijing-cn",
+   "name": "Beijing",
+   "country": "CN",
+   "country_name": "China",
+   "airports": [
+    "PEK",
+    "PKX"
+   ],
+   "airport": "PEK",
+   "hotel_query": "Beijing, China",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "shanghai-cn",
+   "name": "Shanghai",
+   "country": "CN",
+   "country_name": "China",
+   "airports": [
+    "PVG",
+    "SHA"
+   ],
+   "airport": "PVG",
+   "hotel_query": "Shanghai, China",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "guangzhou-cn",
+   "name": "Guangzhou",
+   "country": "CN",
+   "country_name": "China",
+   "airports": [
+    "CAN"
+   ],
+   "airport": "CAN",
+   "hotel_query": "Guangzhou, China",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "bogota-co",
+   "name": "Bogotá",
+   "country": "CO",
+   "country_name": "Colombia",
+   "airports": [
+    "BOG"
+   ],
+   "airport": "BOG",
+   "hotel_query": "Bogotá, Colombia",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "cartagena-co",
+   "name": "Cartagena",
+   "country": "CO",
+   "country_name": "Colombia",
+   "airports": [
+    "CTG"
+   ],
+   "airport": "CTG",
+   "hotel_query": "Cartagena, Colombia",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "medellin-co",
+   "name": "Medellín",
+   "country": "CO",
+   "country_name": "Colombia",
+   "airports": [
+    "MDE"
+   ],
+   "airport": "MDE",
+   "hotel_query": "Medellín, Colombia",
+   "moods": [
+    "city",
+    "mountains"
+   ]
+  },
+  {
+   "id": "san-jose-cr",
+   "name": "San José",
+   "country": "CR",
+   "country_name": "Costa Rica",
+   "airports": [
+    "SJO"
+   ],
+   "airport": "SJO",
+   "hotel_query": "San José, Costa Rica",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "la-fortuna-cr",
+   "name": "La Fortuna",
+   "country": "CR",
+   "country_name": "Costa Rica",
+   "airports": [
+    "SJO"
+   ],
+   "airport": "SJO",
+   "hotel_query": "La Fortuna, Costa Rica",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "tamarindo-cr",
+   "name": "Tamarindo",
+   "country": "CR",
+   "country_name": "Costa Rica",
+   "airports": [
+    "LIR"
+   ],
+   "airport": "LIR",
+   "hotel_query": "Tamarindo, Costa Rica",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "havana-cu",
+   "name": "Havana",
+   "country": "CU",
+   "country_name": "Cuba",
+   "airports": [
+    "HAV"
+   ],
+   "airport": "HAV",
+   "hotel_query": "Havana, Cuba",
+   "moods": [
+    "culture",
+    "city"
+   ]
+  },
+  {
+   "id": "varadero-cu",
+   "name": "Varadero",
+   "country": "CU",
+   "country_name": "Cuba",
+   "airports": [
+    "VRA"
+   ],
+   "airport": "VRA",
+   "hotel_query": "Varadero, Cuba",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "trinidad-cu",
+   "name": "Trinidad",
+   "country": "CU",
+   "country_name": "Cuba",
+   "airports": [
+    "HAV"
+   ],
+   "airport": "HAV",
+   "hotel_query": "Trinidad, Cuba",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "praia-cv",
+   "name": "Praia",
+   "country": "CV",
+   "country_name": "Cabo Verde",
+   "airports": [
+    "RAI"
+   ],
+   "airport": "RAI",
+   "hotel_query": "Praia, Cabo Verde",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "sal-cv",
+   "name": "Sal",
+   "country": "CV",
+   "country_name": "Cabo Verde",
+   "airports": [
+    "SID"
+   ],
+   "airport": "SID",
+   "hotel_query": "Sal, Cabo Verde",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "boa-vista-cv",
+   "name": "Boa Vista",
+   "country": "CV",
+   "country_name": "Cabo Verde",
+   "airports": [
+    "BVC"
+   ],
+   "airport": "BVC",
+   "hotel_query": "Boa Vista, Cabo Verde",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "larnaca-cy",
+   "name": "Larnaca",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "airports": [
+    "LCA"
+   ],
+   "airport": "LCA",
+   "hotel_query": "Larnaca, Cyprus",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "paphos-cy",
+   "name": "Paphos",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "airports": [
+    "PFO"
+   ],
+   "airport": "PFO",
+   "hotel_query": "Paphos, Cyprus",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "limassol-cy",
+   "name": "Limassol",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "airports": [
+    "LCA"
+   ],
+   "airport": "LCA",
+   "hotel_query": "Limassol, Cyprus",
+   "moods": [
+    "beach",
+    "city"
+   ]
+  },
+  {
+   "id": "prague-cz",
+   "name": "Prague",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "airports": [
+    "PRG"
+   ],
+   "airport": "PRG",
+   "hotel_query": "Prague, Czechia",
+   "moods": [
+    "city",
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "cesky-krumlov-cz",
+   "name": "Český Krumlov",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "airports": [
+    "PRG"
+   ],
+   "airport": "PRG",
+   "hotel_query": "Český Krumlov, Czechia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "brno-cz",
+   "name": "Brno",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "airports": [
+    "BRQ"
+   ],
+   "airport": "BRQ",
+   "hotel_query": "Brno, Czechia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "frankfurt-de",
+   "name": "Frankfurt",
+   "country": "DE",
+   "country_name": "Germany",
+   "airports": [
+    "FRA"
+   ],
+   "airport": "FRA",
+   "hotel_query": "Frankfurt, Germany",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "munich-de",
+   "name": "Munich",
+   "country": "DE",
+   "country_name": "Germany",
+   "airports": [
+    "MUC"
+   ],
+   "airport": "MUC",
+   "hotel_query": "Munich, Germany",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "berlin-de",
+   "name": "Berlin",
+   "country": "DE",
+   "country_name": "Germany",
+   "airports": [
+    "BER"
+   ],
+   "airport": "BER",
+   "hotel_query": "Berlin, Germany",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "djibouti-city-dj",
+   "name": "Djibouti City",
+   "country": "DJ",
+   "country_name": "Djibouti",
+   "airports": [
+    "JIB"
+   ],
+   "airport": "JIB",
+   "hotel_query": "Djibouti City, Djibouti",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "lake-assal-dj",
+   "name": "Lake Assal",
+   "country": "DJ",
+   "country_name": "Djibouti",
+   "airports": [
+    "JIB"
+   ],
+   "airport": "JIB",
+   "hotel_query": "Lake Assal, Djibouti",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "copenhagen-dk",
+   "name": "Copenhagen",
+   "country": "DK",
+   "country_name": "Denmark",
+   "airports": [
+    "CPH"
+   ],
+   "airport": "CPH",
+   "hotel_query": "Copenhagen, Denmark",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "aarhus-dk",
+   "name": "Aarhus",
+   "country": "DK",
+   "country_name": "Denmark",
+   "airports": [
+    "AAR"
+   ],
+   "airport": "AAR",
+   "hotel_query": "Aarhus, Denmark",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "billund-dk",
+   "name": "Billund",
+   "country": "DK",
+   "country_name": "Denmark",
+   "airports": [
+    "BLL"
+   ],
+   "airport": "BLL",
+   "hotel_query": "Billund, Denmark",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "roseau-dm",
+   "name": "Roseau",
+   "country": "DM",
+   "country_name": "Dominica",
+   "airports": [
+    "DOM"
+   ],
+   "airport": "DOM",
+   "hotel_query": "Roseau, Dominica",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "portsmouth-dm",
+   "name": "Portsmouth",
+   "country": "DM",
+   "country_name": "Dominica",
+   "airports": [
+    "DOM"
+   ],
+   "airport": "DOM",
+   "hotel_query": "Portsmouth, Dominica",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "punta-cana-do",
+   "name": "Punta Cana",
+   "country": "DO",
+   "country_name": "Dominican Republic",
+   "airports": [
+    "PUJ"
+   ],
+   "airport": "PUJ",
+   "hotel_query": "Punta Cana, Dominican Republic",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "santo-domingo-do",
+   "name": "Santo Domingo",
+   "country": "DO",
+   "country_name": "Dominican Republic",
+   "airports": [
+    "SDQ"
+   ],
+   "airport": "SDQ",
+   "hotel_query": "Santo Domingo, Dominican Republic",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "puerto-plata-do",
+   "name": "Puerto Plata",
+   "country": "DO",
+   "country_name": "Dominican Republic",
+   "airports": [
+    "POP"
+   ],
+   "airport": "POP",
+   "hotel_query": "Puerto Plata, Dominican Republic",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "algiers-dz",
+   "name": "Algiers",
+   "country": "DZ",
+   "country_name": "Algeria",
+   "airports": [
+    "ALG"
+   ],
+   "airport": "ALG",
+   "hotel_query": "Algiers, Algeria",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "oran-dz",
+   "name": "Oran",
+   "country": "DZ",
+   "country_name": "Algeria",
+   "airports": [
+    "ORN"
+   ],
+   "airport": "ORN",
+   "hotel_query": "Oran, Algeria",
+   "moods": [
+    "beach",
+    "city"
+   ]
+  },
+  {
+   "id": "constantine-dz",
+   "name": "Constantine",
+   "country": "DZ",
+   "country_name": "Algeria",
+   "airports": [
+    "CZL"
+   ],
+   "airport": "CZL",
+   "hotel_query": "Constantine, Algeria",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "quito-ec",
+   "name": "Quito",
+   "country": "EC",
+   "country_name": "Ecuador",
+   "airports": [
+    "UIO"
+   ],
+   "airport": "UIO",
+   "hotel_query": "Quito, Ecuador",
+   "moods": [
+    "city",
+    "mountains",
+    "culture"
+   ]
+  },
+  {
+   "id": "guayaquil-ec",
+   "name": "Guayaquil",
+   "country": "EC",
+   "country_name": "Ecuador",
+   "airports": [
+    "GYE"
+   ],
+   "airport": "GYE",
+   "hotel_query": "Guayaquil, Ecuador",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "galapagos-ec",
+   "name": "Galápagos",
+   "country": "EC",
+   "country_name": "Ecuador",
+   "airports": [
+    "GPS"
+   ],
+   "airport": "GPS",
+   "hotel_query": "Galápagos, Ecuador",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tallinn-ee",
+   "name": "Tallinn",
+   "country": "EE",
+   "country_name": "Estonia",
+   "airports": [
+    "TLL"
+   ],
+   "airport": "TLL",
+   "hotel_query": "Tallinn, Estonia",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "tartu-ee",
+   "name": "Tartu",
+   "country": "EE",
+   "country_name": "Estonia",
+   "airports": [
+    "TAY"
+   ],
+   "airport": "TAY",
+   "hotel_query": "Tartu, Estonia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "parnu-ee",
+   "name": "Pärnu",
+   "country": "EE",
+   "country_name": "Estonia",
+   "airports": [
+    "TLL"
+   ],
+   "airport": "TLL",
+   "hotel_query": "Pärnu, Estonia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "cairo-eg",
+   "name": "Cairo",
+   "country": "EG",
+   "country_name": "Egypt",
+   "airports": [
+    "CAI"
+   ],
+   "airport": "CAI",
+   "hotel_query": "Cairo, Egypt",
+   "moods": [
+    "culture",
+    "city"
+   ]
+  },
+  {
+   "id": "luxor-eg",
+   "name": "Luxor",
+   "country": "EG",
+   "country_name": "Egypt",
+   "airports": [
+    "LXR"
+   ],
+   "airport": "LXR",
+   "hotel_query": "Luxor, Egypt",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "hurghada-eg",
+   "name": "Hurghada",
+   "country": "EG",
+   "country_name": "Egypt",
+   "airports": [
+    "HRG"
+   ],
+   "airport": "HRG",
+   "hotel_query": "Hurghada, Egypt",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "asmara-er",
+   "name": "Asmara",
+   "country": "ER",
+   "country_name": "Eritrea",
+   "airports": [
+    "ASM"
+   ],
+   "airport": "ASM",
+   "hotel_query": "Asmara, Eritrea",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "massawa-er",
+   "name": "Massawa",
+   "country": "ER",
+   "country_name": "Eritrea",
+   "airports": [
+    "ASM"
+   ],
+   "airport": "ASM",
+   "hotel_query": "Massawa, Eritrea",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "barcelona-es",
+   "name": "Barcelona",
+   "country": "ES",
+   "country_name": "Spain",
+   "airports": [
+    "BCN"
+   ],
+   "airport": "BCN",
+   "hotel_query": "Barcelona, Spain",
+   "moods": [
+    "city",
+    "beach",
+    "food"
+   ]
+  },
+  {
+   "id": "madrid-es",
+   "name": "Madrid",
+   "country": "ES",
+   "country_name": "Spain",
+   "airports": [
+    "MAD"
+   ],
+   "airport": "MAD",
+   "hotel_query": "Madrid, Spain",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "seville-es",
+   "name": "Seville",
+   "country": "ES",
+   "country_name": "Spain",
+   "airports": [
+    "SVQ"
+   ],
+   "airport": "SVQ",
+   "hotel_query": "Seville, Spain",
+   "moods": [
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "addis-ababa-et",
+   "name": "Addis Ababa",
+   "country": "ET",
+   "country_name": "Ethiopia",
+   "airports": [
+    "ADD"
+   ],
+   "airport": "ADD",
+   "hotel_query": "Addis Ababa, Ethiopia",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "lalibela-et",
+   "name": "Lalibela",
+   "country": "ET",
+   "country_name": "Ethiopia",
+   "airports": [
+    "ADD"
+   ],
+   "airport": "ADD",
+   "hotel_query": "Lalibela, Ethiopia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "gondar-et",
+   "name": "Gondar",
+   "country": "ET",
+   "country_name": "Ethiopia",
+   "airports": [
+    "GDQ"
+   ],
+   "airport": "GDQ",
+   "hotel_query": "Gondar, Ethiopia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "helsinki-fi",
+   "name": "Helsinki",
+   "country": "FI",
+   "country_name": "Finland",
+   "airports": [
+    "HEL"
+   ],
+   "airport": "HEL",
+   "hotel_query": "Helsinki, Finland",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "rovaniemi-fi",
+   "name": "Rovaniemi",
+   "country": "FI",
+   "country_name": "Finland",
+   "airports": [
+    "RVN"
+   ],
+   "airport": "RVN",
+   "hotel_query": "Rovaniemi, Finland",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "turku-fi",
+   "name": "Turku",
+   "country": "FI",
+   "country_name": "Finland",
+   "airports": [
+    "TKU"
+   ],
+   "airport": "TKU",
+   "hotel_query": "Turku, Finland",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "nadi-fj",
+   "name": "Nadi",
+   "country": "FJ",
+   "country_name": "Fiji",
+   "airports": [
+    "NAN"
+   ],
+   "airport": "NAN",
+   "hotel_query": "Nadi, Fiji",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "suva-fj",
+   "name": "Suva",
+   "country": "FJ",
+   "country_name": "Fiji",
+   "airports": [
+    "SUV"
+   ],
+   "airport": "SUV",
+   "hotel_query": "Suva, Fiji",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "denarau-fj",
+   "name": "Denarau",
+   "country": "FJ",
+   "country_name": "Fiji",
+   "airports": [
+    "NAN"
+   ],
+   "airport": "NAN",
+   "hotel_query": "Denarau, Fiji",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "pohnpei-fm",
+   "name": "Pohnpei",
+   "country": "FM",
+   "country_name": "Micronesia",
+   "airports": [
+    "PNI"
+   ],
+   "airport": "PNI",
+   "hotel_query": "Pohnpei, Micronesia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "chuuk-fm",
+   "name": "Chuuk",
+   "country": "FM",
+   "country_name": "Micronesia",
+   "airports": [
+    "TKK"
+   ],
+   "airport": "TKK",
+   "hotel_query": "Chuuk, Micronesia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "paris-fr",
+   "name": "Paris",
+   "country": "FR",
+   "country_name": "France",
+   "airports": [
+    "CDG",
+    "ORY"
+   ],
+   "airport": "CDG",
+   "hotel_query": "Paris, France",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "nice-fr",
+   "name": "Nice",
+   "country": "FR",
+   "country_name": "France",
+   "airports": [
+    "NCE"
+   ],
+   "airport": "NCE",
+   "hotel_query": "Nice, France",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "lyon-fr",
+   "name": "Lyon",
+   "country": "FR",
+   "country_name": "France",
+   "airports": [
+    "LYS"
+   ],
+   "airport": "LYS",
+   "hotel_query": "Lyon, France",
+   "moods": [
+    "food"
+   ]
+  },
+  {
+   "id": "libreville-ga",
+   "name": "Libreville",
+   "country": "GA",
+   "country_name": "Gabon",
+   "airports": [
+    "LBV"
+   ],
+   "airport": "LBV",
+   "hotel_query": "Libreville, Gabon",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "port-gentil-ga",
+   "name": "Port-Gentil",
+   "country": "GA",
+   "country_name": "Gabon",
+   "airports": [
+    "POG"
+   ],
+   "airport": "POG",
+   "hotel_query": "Port-Gentil, Gabon",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "london-gb",
+   "name": "London",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "airports": [
+    "LHR",
+    "LGW"
+   ],
+   "airport": "LHR",
+   "hotel_query": "London, United Kingdom",
+   "moods": [
+    "city",
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "manchester-gb",
+   "name": "Manchester",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "airports": [
+    "MAN"
+   ],
+   "airport": "MAN",
+   "hotel_query": "Manchester, United Kingdom",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "birmingham-gb",
+   "name": "Birmingham",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "airports": [
+    "BHX"
+   ],
+   "airport": "BHX",
+   "hotel_query": "Birmingham, United Kingdom",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "st-george-s-gd",
+   "name": "St George's",
+   "country": "GD",
+   "country_name": "Grenada",
+   "airports": [
+    "GND"
+   ],
+   "airport": "GND",
+   "hotel_query": "St George's, Grenada",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "grand-anse-gd",
+   "name": "Grand Anse",
+   "country": "GD",
+   "country_name": "Grenada",
+   "airports": [
+    "GND"
+   ],
+   "airport": "GND",
+   "hotel_query": "Grand Anse, Grenada",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tbilisi-ge",
+   "name": "Tbilisi",
+   "country": "GE",
+   "country_name": "Georgia",
+   "airports": [
+    "TBS"
+   ],
+   "airport": "TBS",
+   "hotel_query": "Tbilisi, Georgia",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "batumi-ge",
+   "name": "Batumi",
+   "country": "GE",
+   "country_name": "Georgia",
+   "airports": [
+    "BUS"
+   ],
+   "airport": "BUS",
+   "hotel_query": "Batumi, Georgia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "kazbegi-ge",
+   "name": "Kazbegi",
+   "country": "GE",
+   "country_name": "Georgia",
+   "airports": [
+    "TBS"
+   ],
+   "airport": "TBS",
+   "hotel_query": "Kazbegi, Georgia",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "accra-gh",
+   "name": "Accra",
+   "country": "GH",
+   "country_name": "Ghana",
+   "airports": [
+    "ACC"
+   ],
+   "airport": "ACC",
+   "hotel_query": "Accra, Ghana",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "cape-coast-gh",
+   "name": "Cape Coast",
+   "country": "GH",
+   "country_name": "Ghana",
+   "airports": [
+    "ACC"
+   ],
+   "airport": "ACC",
+   "hotel_query": "Cape Coast, Ghana",
+   "moods": [
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "kumasi-gh",
+   "name": "Kumasi",
+   "country": "GH",
+   "country_name": "Ghana",
+   "airports": [
+    "KMS"
+   ],
+   "airport": "KMS",
+   "hotel_query": "Kumasi, Ghana",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "banjul-gm",
+   "name": "Banjul",
+   "country": "GM",
+   "country_name": "Gambia",
+   "airports": [
+    "BJL"
+   ],
+   "airport": "BJL",
+   "hotel_query": "Banjul, Gambia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "kololi-gm",
+   "name": "Kololi",
+   "country": "GM",
+   "country_name": "Gambia",
+   "airports": [
+    "BJL"
+   ],
+   "airport": "BJL",
+   "hotel_query": "Kololi, Gambia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "conakry-gn",
+   "name": "Conakry",
+   "country": "GN",
+   "country_name": "Guinea",
+   "airports": [
+    "CKY"
+   ],
+   "airport": "CKY",
+   "hotel_query": "Conakry, Guinea",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "iles-de-los-gn",
+   "name": "Îles de Los",
+   "country": "GN",
+   "country_name": "Guinea",
+   "airports": [
+    "CKY"
+   ],
+   "airport": "CKY",
+   "hotel_query": "Îles de Los, Guinea",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "malabo-gq",
+   "name": "Malabo",
+   "country": "GQ",
+   "country_name": "Equatorial Guinea",
+   "airports": [
+    "SSG"
+   ],
+   "airport": "SSG",
+   "hotel_query": "Malabo, Equatorial Guinea",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bata-gq",
+   "name": "Bata",
+   "country": "GQ",
+   "country_name": "Equatorial Guinea",
+   "airports": [
+    "BSG"
+   ],
+   "airport": "BSG",
+   "hotel_query": "Bata, Equatorial Guinea",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "athens-gr",
+   "name": "Athens",
+   "country": "GR",
+   "country_name": "Greece",
+   "airports": [
+    "ATH"
+   ],
+   "airport": "ATH",
+   "hotel_query": "Athens, Greece",
+   "moods": [
+    "culture",
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "santorini-gr",
+   "name": "Santorini",
+   "country": "GR",
+   "country_name": "Greece",
+   "airports": [
+    "JTR"
+   ],
+   "airport": "JTR",
+   "hotel_query": "Santorini, Greece",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "crete-heraklion-gr",
+   "name": "Crete (Heraklion)",
+   "country": "GR",
+   "country_name": "Greece",
+   "airports": [
+    "HER"
+   ],
+   "airport": "HER",
+   "hotel_query": "Crete (Heraklion), Greece",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "antigua-guatemala-gt",
+   "name": "Antigua Guatemala",
+   "country": "GT",
+   "country_name": "Guatemala",
+   "airports": [
+    "GUA"
+   ],
+   "airport": "GUA",
+   "hotel_query": "Antigua Guatemala, Guatemala",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "guatemala-city-gt",
+   "name": "Guatemala City",
+   "country": "GT",
+   "country_name": "Guatemala",
+   "airports": [
+    "GUA"
+   ],
+   "airport": "GUA",
+   "hotel_query": "Guatemala City, Guatemala",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "flores-tikal-gt",
+   "name": "Flores (Tikal)",
+   "country": "GT",
+   "country_name": "Guatemala",
+   "airports": [
+    "FRS"
+   ],
+   "airport": "FRS",
+   "hotel_query": "Flores (Tikal), Guatemala",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "bissau-gw",
+   "name": "Bissau",
+   "country": "GW",
+   "country_name": "Guinea-Bissau",
+   "airports": [
+    "OXB"
+   ],
+   "airport": "OXB",
+   "hotel_query": "Bissau, Guinea-Bissau",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bijagos-gw",
+   "name": "Bijagós",
+   "country": "GW",
+   "country_name": "Guinea-Bissau",
+   "airports": [
+    "OXB"
+   ],
+   "airport": "OXB",
+   "hotel_query": "Bijagós, Guinea-Bissau",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "georgetown-gy",
+   "name": "Georgetown",
+   "country": "GY",
+   "country_name": "Guyana",
+   "airports": [
+    "GEO"
+   ],
+   "airport": "GEO",
+   "hotel_query": "Georgetown, Guyana",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "kaieteur-gy",
+   "name": "Kaieteur",
+   "country": "GY",
+   "country_name": "Guyana",
+   "airports": [
+    "GEO"
+   ],
+   "airport": "GEO",
+   "hotel_query": "Kaieteur, Guyana",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "roatan-hn",
+   "name": "Roatán",
+   "country": "HN",
+   "country_name": "Honduras",
+   "airports": [
+    "RTB"
+   ],
+   "airport": "RTB",
+   "hotel_query": "Roatán, Honduras",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tegucigalpa-hn",
+   "name": "Tegucigalpa",
+   "country": "HN",
+   "country_name": "Honduras",
+   "airports": [
+    "TGU"
+   ],
+   "airport": "TGU",
+   "hotel_query": "Tegucigalpa, Honduras",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "copan-hn",
+   "name": "Copán",
+   "country": "HN",
+   "country_name": "Honduras",
+   "airports": [
+    "SAP"
+   ],
+   "airport": "SAP",
+   "hotel_query": "Copán, Honduras",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "dubrovnik-hr",
+   "name": "Dubrovnik",
+   "country": "HR",
+   "country_name": "Croatia",
+   "airports": [
+    "DBV"
+   ],
+   "airport": "DBV",
+   "hotel_query": "Dubrovnik, Croatia",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "split-hr",
+   "name": "Split",
+   "country": "HR",
+   "country_name": "Croatia",
+   "airports": [
+    "SPU"
+   ],
+   "airport": "SPU",
+   "hotel_query": "Split, Croatia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "zagreb-hr",
+   "name": "Zagreb",
+   "country": "HR",
+   "country_name": "Croatia",
+   "airports": [
+    "ZAG"
+   ],
+   "airport": "ZAG",
+   "hotel_query": "Zagreb, Croatia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "port-au-prince-ht",
+   "name": "Port-au-Prince",
+   "country": "HT",
+   "country_name": "Haiti",
+   "airports": [
+    "PAP"
+   ],
+   "airport": "PAP",
+   "hotel_query": "Port-au-Prince, Haiti",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "cap-haitien-ht",
+   "name": "Cap-Haïtien",
+   "country": "HT",
+   "country_name": "Haiti",
+   "airports": [
+    "CAP"
+   ],
+   "airport": "CAP",
+   "hotel_query": "Cap-Haïtien, Haiti",
+   "moods": [
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "budapest-hu",
+   "name": "Budapest",
+   "country": "HU",
+   "country_name": "Hungary",
+   "airports": [
+    "BUD"
+   ],
+   "airport": "BUD",
+   "hotel_query": "Budapest, Hungary",
+   "moods": [
+    "city",
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "lake-balaton-hu",
+   "name": "Lake Balaton",
+   "country": "HU",
+   "country_name": "Hungary",
+   "airports": [
+    "BUD"
+   ],
+   "airport": "BUD",
+   "hotel_query": "Lake Balaton, Hungary",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "debrecen-hu",
+   "name": "Debrecen",
+   "country": "HU",
+   "country_name": "Hungary",
+   "airports": [
+    "DEB"
+   ],
+   "airport": "DEB",
+   "hotel_query": "Debrecen, Hungary",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "bali-id",
+   "name": "Bali",
+   "country": "ID",
+   "country_name": "Indonesia",
+   "airports": [
+    "DPS"
+   ],
+   "airport": "DPS",
+   "hotel_query": "Bali, Indonesia",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "jakarta-id",
+   "name": "Jakarta",
+   "country": "ID",
+   "country_name": "Indonesia",
+   "airports": [
+    "CGK"
+   ],
+   "airport": "CGK",
+   "hotel_query": "Jakarta, Indonesia",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "yogyakarta-id",
+   "name": "Yogyakarta",
+   "country": "ID",
+   "country_name": "Indonesia",
+   "airports": [
+    "YIA"
+   ],
+   "airport": "YIA",
+   "hotel_query": "Yogyakarta, Indonesia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "dublin-ie",
+   "name": "Dublin",
+   "country": "IE",
+   "country_name": "Ireland",
+   "airports": [
+    "DUB"
+   ],
+   "airport": "DUB",
+   "hotel_query": "Dublin, Ireland",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "galway-ie",
+   "name": "Galway",
+   "country": "IE",
+   "country_name": "Ireland",
+   "airports": [
+    "SNN"
+   ],
+   "airport": "SNN",
+   "hotel_query": "Galway, Ireland",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "cork-ie",
+   "name": "Cork",
+   "country": "IE",
+   "country_name": "Ireland",
+   "airports": [
+    "ORK"
+   ],
+   "airport": "ORK",
+   "hotel_query": "Cork, Ireland",
+   "moods": [
+    "food"
+   ]
+  },
+  {
+   "id": "tel-aviv-il",
+   "name": "Tel Aviv",
+   "country": "IL",
+   "country_name": "Israel",
+   "airports": [
+    "TLV"
+   ],
+   "airport": "TLV",
+   "hotel_query": "Tel Aviv, Israel",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "jerusalem-il",
+   "name": "Jerusalem",
+   "country": "IL",
+   "country_name": "Israel",
+   "airports": [
+    "TLV"
+   ],
+   "airport": "TLV",
+   "hotel_query": "Jerusalem, Israel",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "eilat-il",
+   "name": "Eilat",
+   "country": "IL",
+   "country_name": "Israel",
+   "airports": [
+    "ETM"
+   ],
+   "airport": "ETM",
+   "hotel_query": "Eilat, Israel",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "goa-in",
+   "name": "Goa",
+   "country": "IN",
+   "country_name": "India",
+   "airports": [
+    "GOI",
+    "GOX"
+   ],
+   "airport": "GOI",
+   "hotel_query": "Goa, India",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "leh-in",
+   "name": "Leh",
+   "country": "IN",
+   "country_name": "India",
+   "airports": [
+    "IXL"
+   ],
+   "airport": "IXL",
+   "hotel_query": "Leh, India",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "port-blair-in",
+   "name": "Port Blair",
+   "country": "IN",
+   "country_name": "India",
+   "airports": [
+    "IXZ"
+   ],
+   "airport": "IXZ",
+   "hotel_query": "Port Blair, India",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "baghdad-iq",
+   "name": "Baghdad",
+   "country": "IQ",
+   "country_name": "Iraq",
+   "airports": [
+    "BGW"
+   ],
+   "airport": "BGW",
+   "hotel_query": "Baghdad, Iraq",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "basra-iq",
+   "name": "Basra",
+   "country": "IQ",
+   "country_name": "Iraq",
+   "airports": [
+    "BSR"
+   ],
+   "airport": "BSR",
+   "hotel_query": "Basra, Iraq",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "erbil-iq",
+   "name": "Erbil",
+   "country": "IQ",
+   "country_name": "Iraq",
+   "airports": [
+    "EBL"
+   ],
+   "airport": "EBL",
+   "hotel_query": "Erbil, Iraq",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "tehran-ir",
+   "name": "Tehran",
+   "country": "IR",
+   "country_name": "Iran",
+   "airports": [
+    "IKA"
+   ],
+   "airport": "IKA",
+   "hotel_query": "Tehran, Iran",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "isfahan-ir",
+   "name": "Isfahan",
+   "country": "IR",
+   "country_name": "Iran",
+   "airports": [
+    "IFN"
+   ],
+   "airport": "IFN",
+   "hotel_query": "Isfahan, Iran",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "shiraz-ir",
+   "name": "Shiraz",
+   "country": "IR",
+   "country_name": "Iran",
+   "airports": [
+    "SYZ"
+   ],
+   "airport": "SYZ",
+   "hotel_query": "Shiraz, Iran",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "reykjavik-is",
+   "name": "Reykjavík",
+   "country": "IS",
+   "country_name": "Iceland",
+   "airports": [
+    "KEF"
+   ],
+   "airport": "KEF",
+   "hotel_query": "Reykjavík, Iceland",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "vik-is",
+   "name": "Vík",
+   "country": "IS",
+   "country_name": "Iceland",
+   "airports": [
+    "KEF"
+   ],
+   "airport": "KEF",
+   "hotel_query": "Vík, Iceland",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "akureyri-is",
+   "name": "Akureyri",
+   "country": "IS",
+   "country_name": "Iceland",
+   "airports": [
+    "AEY"
+   ],
+   "airport": "AEY",
+   "hotel_query": "Akureyri, Iceland",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "rome-it",
+   "name": "Rome",
+   "country": "IT",
+   "country_name": "Italy",
+   "airports": [
+    "FCO"
+   ],
+   "airport": "FCO",
+   "hotel_query": "Rome, Italy",
+   "moods": [
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "milan-it",
+   "name": "Milan",
+   "country": "IT",
+   "country_name": "Italy",
+   "airports": [
+    "MXP",
+    "LIN"
+   ],
+   "airport": "MXP",
+   "hotel_query": "Milan, Italy",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "venice-it",
+   "name": "Venice",
+   "country": "IT",
+   "country_name": "Italy",
+   "airports": [
+    "VCE"
+   ],
+   "airport": "VCE",
+   "hotel_query": "Venice, Italy",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "montego-bay-jm",
+   "name": "Montego Bay",
+   "country": "JM",
+   "country_name": "Jamaica",
+   "airports": [
+    "MBJ"
+   ],
+   "airport": "MBJ",
+   "hotel_query": "Montego Bay, Jamaica",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "kingston-jm",
+   "name": "Kingston",
+   "country": "JM",
+   "country_name": "Jamaica",
+   "airports": [
+    "KIN"
+   ],
+   "airport": "KIN",
+   "hotel_query": "Kingston, Jamaica",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "negril-jm",
+   "name": "Negril",
+   "country": "JM",
+   "country_name": "Jamaica",
+   "airports": [
+    "MBJ"
+   ],
+   "airport": "MBJ",
+   "hotel_query": "Negril, Jamaica",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "amman-jo",
+   "name": "Amman",
+   "country": "JO",
+   "country_name": "Jordan",
+   "airports": [
+    "AMM"
+   ],
+   "airport": "AMM",
+   "hotel_query": "Amman, Jordan",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "petra-jo",
+   "name": "Petra",
+   "country": "JO",
+   "country_name": "Jordan",
+   "airports": [
+    "AMM"
+   ],
+   "airport": "AMM",
+   "hotel_query": "Petra, Jordan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "aqaba-jo",
+   "name": "Aqaba",
+   "country": "JO",
+   "country_name": "Jordan",
+   "airports": [
+    "AQJ"
+   ],
+   "airport": "AQJ",
+   "hotel_query": "Aqaba, Jordan",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tokyo-jp",
+   "name": "Tokyo",
+   "country": "JP",
+   "country_name": "Japan",
+   "airports": [
+    "NRT",
+    "HND"
+   ],
+   "airport": "NRT",
+   "hotel_query": "Tokyo, Japan",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "kyoto-jp",
+   "name": "Kyoto",
+   "country": "JP",
+   "country_name": "Japan",
+   "airports": [
+    "KIX"
+   ],
+   "airport": "KIX",
+   "hotel_query": "Kyoto, Japan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "osaka-jp",
+   "name": "Osaka",
+   "country": "JP",
+   "country_name": "Japan",
+   "airports": [
+    "KIX"
+   ],
+   "airport": "KIX",
+   "hotel_query": "Osaka, Japan",
+   "moods": [
+    "food",
+    "city"
+   ]
+  },
+  {
+   "id": "nairobi-ke",
+   "name": "Nairobi",
+   "country": "KE",
+   "country_name": "Kenya",
+   "airports": [
+    "NBO"
+   ],
+   "airport": "NBO",
+   "hotel_query": "Nairobi, Kenya",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "mombasa-ke",
+   "name": "Mombasa",
+   "country": "KE",
+   "country_name": "Kenya",
+   "airports": [
+    "MBA"
+   ],
+   "airport": "MBA",
+   "hotel_query": "Mombasa, Kenya",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "maasai-mara-ke",
+   "name": "Maasai Mara",
+   "country": "KE",
+   "country_name": "Kenya",
+   "airports": [
+    "NBO"
+   ],
+   "airport": "NBO",
+   "hotel_query": "Maasai Mara, Kenya",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "bishkek-kg",
+   "name": "Bishkek",
+   "country": "KG",
+   "country_name": "Kyrgyzstan",
+   "airports": [
+    "BSZ",
+    "FRU"
+   ],
+   "airport": "BSZ",
+   "hotel_query": "Bishkek, Kyrgyzstan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "issyk-kul-kg",
+   "name": "Issyk-Kul",
+   "country": "KG",
+   "country_name": "Kyrgyzstan",
+   "airports": [
+    "BSZ",
+    "FRU"
+   ],
+   "airport": "BSZ",
+   "hotel_query": "Issyk-Kul, Kyrgyzstan",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "osh-kg",
+   "name": "Osh",
+   "country": "KG",
+   "country_name": "Kyrgyzstan",
+   "airports": [
+    "OSS"
+   ],
+   "airport": "OSS",
+   "hotel_query": "Osh, Kyrgyzstan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "phnom-penh-kh",
+   "name": "Phnom Penh",
+   "country": "KH",
+   "country_name": "Cambodia",
+   "airports": [
+    "KTI",
+    "PNH"
+   ],
+   "airport": "KTI",
+   "hotel_query": "Phnom Penh, Cambodia",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "siem-reap-kh",
+   "name": "Siem Reap",
+   "country": "KH",
+   "country_name": "Cambodia",
+   "airports": [
+    "SAI"
+   ],
+   "airport": "SAI",
+   "hotel_query": "Siem Reap, Cambodia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "sihanoukville-kh",
+   "name": "Sihanoukville",
+   "country": "KH",
+   "country_name": "Cambodia",
+   "airports": [
+    "KOS"
+   ],
+   "airport": "KOS",
+   "hotel_query": "Sihanoukville, Cambodia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tarawa-ki",
+   "name": "Tarawa",
+   "country": "KI",
+   "country_name": "Kiribati",
+   "airports": [
+    "TRW"
+   ],
+   "airport": "TRW",
+   "hotel_query": "Tarawa, Kiribati",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "kiritimati-ki",
+   "name": "Kiritimati",
+   "country": "KI",
+   "country_name": "Kiribati",
+   "airports": [
+    "CXI"
+   ],
+   "airport": "CXI",
+   "hotel_query": "Kiritimati, Kiribati",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "moroni-km",
+   "name": "Moroni",
+   "country": "KM",
+   "country_name": "Comoros",
+   "airports": [
+    "HAH"
+   ],
+   "airport": "HAH",
+   "hotel_query": "Moroni, Comoros",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "anjouan-km",
+   "name": "Anjouan",
+   "country": "KM",
+   "country_name": "Comoros",
+   "airports": [
+    "AJN"
+   ],
+   "airport": "AJN",
+   "hotel_query": "Anjouan, Comoros",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "basseterre-kn",
+   "name": "Basseterre",
+   "country": "KN",
+   "country_name": "Saint Kitts and Nevis",
+   "airports": [
+    "SKB"
+   ],
+   "airport": "SKB",
+   "hotel_query": "Basseterre, Saint Kitts and Nevis",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "nevis-kn",
+   "name": "Nevis",
+   "country": "KN",
+   "country_name": "Saint Kitts and Nevis",
+   "airports": [
+    "NEV"
+   ],
+   "airport": "NEV",
+   "hotel_query": "Nevis, Saint Kitts and Nevis",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "pyongyang-kp",
+   "name": "Pyongyang",
+   "country": "KP",
+   "country_name": "North Korea",
+   "airports": [
+    "FNJ"
+   ],
+   "airport": "FNJ",
+   "hotel_query": "Pyongyang, North Korea",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "kaesong-kp",
+   "name": "Kaesong",
+   "country": "KP",
+   "country_name": "North Korea",
+   "airports": [
+    "FNJ"
+   ],
+   "airport": "FNJ",
+   "hotel_query": "Kaesong, North Korea",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "seoul-kr",
+   "name": "Seoul",
+   "country": "KR",
+   "country_name": "South Korea",
+   "airports": [
+    "ICN",
+    "GMP"
+   ],
+   "airport": "ICN",
+   "hotel_query": "Seoul, South Korea",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "busan-kr",
+   "name": "Busan",
+   "country": "KR",
+   "country_name": "South Korea",
+   "airports": [
+    "PUS"
+   ],
+   "airport": "PUS",
+   "hotel_query": "Busan, South Korea",
+   "moods": [
+    "beach",
+    "food"
+   ]
+  },
+  {
+   "id": "jeju-kr",
+   "name": "Jeju",
+   "country": "KR",
+   "country_name": "South Korea",
+   "airports": [
+    "CJU"
+   ],
+   "airport": "CJU",
+   "hotel_query": "Jeju, South Korea",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "kuwait-city-kw",
+   "name": "Kuwait City",
+   "country": "KW",
+   "country_name": "Kuwait",
+   "airports": [
+    "KWI"
+   ],
+   "airport": "KWI",
+   "hotel_query": "Kuwait City, Kuwait",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "failaka-island-kw",
+   "name": "Failaka Island",
+   "country": "KW",
+   "country_name": "Kuwait",
+   "airports": [
+    "KWI"
+   ],
+   "airport": "KWI",
+   "hotel_query": "Failaka Island, Kuwait",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "almaty-kz",
+   "name": "Almaty",
+   "country": "KZ",
+   "country_name": "Kazakhstan",
+   "airports": [
+    "ALA"
+   ],
+   "airport": "ALA",
+   "hotel_query": "Almaty, Kazakhstan",
+   "moods": [
+    "city",
+    "mountains"
+   ]
+  },
+  {
+   "id": "astana-kz",
+   "name": "Astana",
+   "country": "KZ",
+   "country_name": "Kazakhstan",
+   "airports": [
+    "NQZ"
+   ],
+   "airport": "NQZ",
+   "hotel_query": "Astana, Kazakhstan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "shymkent-kz",
+   "name": "Shymkent",
+   "country": "KZ",
+   "country_name": "Kazakhstan",
+   "airports": [
+    "CIT"
+   ],
+   "airport": "CIT",
+   "hotel_query": "Shymkent, Kazakhstan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "luang-prabang-la",
+   "name": "Luang Prabang",
+   "country": "LA",
+   "country_name": "Laos",
+   "airports": [
+    "LPQ"
+   ],
+   "airport": "LPQ",
+   "hotel_query": "Luang Prabang, Laos",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "vientiane-la",
+   "name": "Vientiane",
+   "country": "LA",
+   "country_name": "Laos",
+   "airports": [
+    "VTE"
+   ],
+   "airport": "VTE",
+   "hotel_query": "Vientiane, Laos",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "vang-vieng-la",
+   "name": "Vang Vieng",
+   "country": "LA",
+   "country_name": "Laos",
+   "airports": [
+    "VTE"
+   ],
+   "airport": "VTE",
+   "hotel_query": "Vang Vieng, Laos",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "beirut-lb",
+   "name": "Beirut",
+   "country": "LB",
+   "country_name": "Lebanon",
+   "airports": [
+    "BEY"
+   ],
+   "airport": "BEY",
+   "hotel_query": "Beirut, Lebanon",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "byblos-lb",
+   "name": "Byblos",
+   "country": "LB",
+   "country_name": "Lebanon",
+   "airports": [
+    "BEY"
+   ],
+   "airport": "BEY",
+   "hotel_query": "Byblos, Lebanon",
+   "moods": [
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "baalbek-lb",
+   "name": "Baalbek",
+   "country": "LB",
+   "country_name": "Lebanon",
+   "airports": [
+    "BEY"
+   ],
+   "airport": "BEY",
+   "hotel_query": "Baalbek, Lebanon",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "castries-lc",
+   "name": "Castries",
+   "country": "LC",
+   "country_name": "Saint Lucia",
+   "airports": [
+    "UVF",
+    "SLU"
+   ],
+   "airport": "UVF",
+   "hotel_query": "Castries, Saint Lucia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "soufriere-lc",
+   "name": "Soufrière",
+   "country": "LC",
+   "country_name": "Saint Lucia",
+   "airports": [
+    "UVF"
+   ],
+   "airport": "UVF",
+   "hotel_query": "Soufrière, Saint Lucia",
+   "moods": [
+    "beach",
+    "mountains"
+   ]
+  },
+  {
+   "id": "vaduz-li",
+   "name": "Vaduz",
+   "country": "LI",
+   "country_name": "Liechtenstein",
+   "airports": [
+    "ZRH"
+   ],
+   "airport": "ZRH",
+   "hotel_query": "Vaduz, Liechtenstein",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "malbun-li",
+   "name": "Malbun",
+   "country": "LI",
+   "country_name": "Liechtenstein",
+   "airports": [
+    "ZRH"
+   ],
+   "airport": "ZRH",
+   "hotel_query": "Malbun, Liechtenstein",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "colombo-lk",
+   "name": "Colombo",
+   "country": "LK",
+   "country_name": "Sri Lanka",
+   "airports": [
+    "CMB"
+   ],
+   "airport": "CMB",
+   "hotel_query": "Colombo, Sri Lanka",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "galle-lk",
+   "name": "Galle",
+   "country": "LK",
+   "country_name": "Sri Lanka",
+   "airports": [
+    "CMB"
+   ],
+   "airport": "CMB",
+   "hotel_query": "Galle, Sri Lanka",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "kandy-lk",
+   "name": "Kandy",
+   "country": "LK",
+   "country_name": "Sri Lanka",
+   "airports": [
+    "CMB"
+   ],
+   "airport": "CMB",
+   "hotel_query": "Kandy, Sri Lanka",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "monrovia-lr",
+   "name": "Monrovia",
+   "country": "LR",
+   "country_name": "Liberia",
+   "airports": [
+    "ROB"
+   ],
+   "airport": "ROB",
+   "hotel_query": "Monrovia, Liberia",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "robertsport-lr",
+   "name": "Robertsport",
+   "country": "LR",
+   "country_name": "Liberia",
+   "airports": [
+    "ROB"
+   ],
+   "airport": "ROB",
+   "hotel_query": "Robertsport, Liberia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "maseru-ls",
+   "name": "Maseru",
+   "country": "LS",
+   "country_name": "Lesotho",
+   "airports": [
+    "MSU"
+   ],
+   "airport": "MSU",
+   "hotel_query": "Maseru, Lesotho",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "semonkong-ls",
+   "name": "Semonkong",
+   "country": "LS",
+   "country_name": "Lesotho",
+   "airports": [
+    "MSU"
+   ],
+   "airport": "MSU",
+   "hotel_query": "Semonkong, Lesotho",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "vilnius-lt",
+   "name": "Vilnius",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "airports": [
+    "VNO"
+   ],
+   "airport": "VNO",
+   "hotel_query": "Vilnius, Lithuania",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "kaunas-lt",
+   "name": "Kaunas",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "airports": [
+    "KUN"
+   ],
+   "airport": "KUN",
+   "hotel_query": "Kaunas, Lithuania",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "klaipeda-lt",
+   "name": "Klaipėda",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "airports": [
+    "PLQ"
+   ],
+   "airport": "PLQ",
+   "hotel_query": "Klaipėda, Lithuania",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "luxembourg-city-lu",
+   "name": "Luxembourg City",
+   "country": "LU",
+   "country_name": "Luxembourg",
+   "airports": [
+    "LUX"
+   ],
+   "airport": "LUX",
+   "hotel_query": "Luxembourg City, Luxembourg",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "vianden-lu",
+   "name": "Vianden",
+   "country": "LU",
+   "country_name": "Luxembourg",
+   "airports": [
+    "LUX"
+   ],
+   "airport": "LUX",
+   "hotel_query": "Vianden, Luxembourg",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "riga-lv",
+   "name": "Riga",
+   "country": "LV",
+   "country_name": "Latvia",
+   "airports": [
+    "RIX"
+   ],
+   "airport": "RIX",
+   "hotel_query": "Riga, Latvia",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "jurmala-lv",
+   "name": "Jūrmala",
+   "country": "LV",
+   "country_name": "Latvia",
+   "airports": [
+    "RIX"
+   ],
+   "airport": "RIX",
+   "hotel_query": "Jūrmala, Latvia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "tripoli-ly",
+   "name": "Tripoli",
+   "country": "LY",
+   "country_name": "Libya",
+   "airports": [
+    "MJI"
+   ],
+   "airport": "MJI",
+   "hotel_query": "Tripoli, Libya",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "benghazi-ly",
+   "name": "Benghazi",
+   "country": "LY",
+   "country_name": "Libya",
+   "airports": [
+    "BEN"
+   ],
+   "airport": "BEN",
+   "hotel_query": "Benghazi, Libya",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "leptis-magna-ly",
+   "name": "Leptis Magna",
+   "country": "LY",
+   "country_name": "Libya",
+   "airports": [
+    "MJI"
+   ],
+   "airport": "MJI",
+   "hotel_query": "Leptis Magna, Libya",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "marrakech-ma",
+   "name": "Marrakech",
+   "country": "MA",
+   "country_name": "Morocco",
+   "airports": [
+    "RAK"
+   ],
+   "airport": "RAK",
+   "hotel_query": "Marrakech, Morocco",
+   "moods": [
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "casablanca-ma",
+   "name": "Casablanca",
+   "country": "MA",
+   "country_name": "Morocco",
+   "airports": [
+    "CMN"
+   ],
+   "airport": "CMN",
+   "hotel_query": "Casablanca, Morocco",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "fes-ma",
+   "name": "Fes",
+   "country": "MA",
+   "country_name": "Morocco",
+   "airports": [
+    "FEZ"
+   ],
+   "airport": "FEZ",
+   "hotel_query": "Fes, Morocco",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "monaco-mc",
+   "name": "Monaco",
+   "country": "MC",
+   "country_name": "Monaco",
+   "airports": [
+    "NCE"
+   ],
+   "airport": "NCE",
+   "hotel_query": "Monaco, Monaco",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "monte-carlo-mc",
+   "name": "Monte Carlo",
+   "country": "MC",
+   "country_name": "Monaco",
+   "airports": [
+    "NCE"
+   ],
+   "airport": "NCE",
+   "hotel_query": "Monte Carlo, Monaco",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "chisinau-md",
+   "name": "Chișinău",
+   "country": "MD",
+   "country_name": "Moldova",
+   "airports": [
+    "RMO"
+   ],
+   "airport": "RMO",
+   "hotel_query": "Chișinău, Moldova",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "orheiul-vechi-md",
+   "name": "Orheiul Vechi",
+   "country": "MD",
+   "country_name": "Moldova",
+   "airports": [
+    "RMO"
+   ],
+   "airport": "RMO",
+   "hotel_query": "Orheiul Vechi, Moldova",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "kotor-me",
+   "name": "Kotor",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "airports": [
+    "TIV"
+   ],
+   "airport": "TIV",
+   "hotel_query": "Kotor, Montenegro",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "budva-me",
+   "name": "Budva",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "airports": [
+    "TIV"
+   ],
+   "airport": "TIV",
+   "hotel_query": "Budva, Montenegro",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "podgorica-me",
+   "name": "Podgorica",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "airports": [
+    "TGD"
+   ],
+   "airport": "TGD",
+   "hotel_query": "Podgorica, Montenegro",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "antananarivo-mg",
+   "name": "Antananarivo",
+   "country": "MG",
+   "country_name": "Madagascar",
+   "airports": [
+    "TNR"
+   ],
+   "airport": "TNR",
+   "hotel_query": "Antananarivo, Madagascar",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "nosy-be-mg",
+   "name": "Nosy Be",
+   "country": "MG",
+   "country_name": "Madagascar",
+   "airports": [
+    "NOS"
+   ],
+   "airport": "NOS",
+   "hotel_query": "Nosy Be, Madagascar",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "morondava-mg",
+   "name": "Morondava",
+   "country": "MG",
+   "country_name": "Madagascar",
+   "airports": [
+    "MOQ"
+   ],
+   "airport": "MOQ",
+   "hotel_query": "Morondava, Madagascar",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "majuro-mh",
+   "name": "Majuro",
+   "country": "MH",
+   "country_name": "Marshall Islands",
+   "airports": [
+    "MAJ"
+   ],
+   "airport": "MAJ",
+   "hotel_query": "Majuro, Marshall Islands",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "kwajalein-mh",
+   "name": "Kwajalein",
+   "country": "MH",
+   "country_name": "Marshall Islands",
+   "airports": [
+    "KWA"
+   ],
+   "airport": "KWA",
+   "hotel_query": "Kwajalein, Marshall Islands",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "skopje-mk",
+   "name": "Skopje",
+   "country": "MK",
+   "country_name": "North Macedonia",
+   "airports": [
+    "SKP"
+   ],
+   "airport": "SKP",
+   "hotel_query": "Skopje, North Macedonia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "ohrid-mk",
+   "name": "Ohrid",
+   "country": "MK",
+   "country_name": "North Macedonia",
+   "airports": [
+    "OHD"
+   ],
+   "airport": "OHD",
+   "hotel_query": "Ohrid, North Macedonia",
+   "moods": [
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "bamako-ml",
+   "name": "Bamako",
+   "country": "ML",
+   "country_name": "Mali",
+   "airports": [
+    "BKO"
+   ],
+   "airport": "BKO",
+   "hotel_query": "Bamako, Mali",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "djenne-ml",
+   "name": "Djenné",
+   "country": "ML",
+   "country_name": "Mali",
+   "airports": [
+    "BKO"
+   ],
+   "airport": "BKO",
+   "hotel_query": "Djenné, Mali",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "yangon-mm",
+   "name": "Yangon",
+   "country": "MM",
+   "country_name": "Myanmar",
+   "airports": [
+    "RGN"
+   ],
+   "airport": "RGN",
+   "hotel_query": "Yangon, Myanmar",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "bagan-mm",
+   "name": "Bagan",
+   "country": "MM",
+   "country_name": "Myanmar",
+   "airports": [
+    "NYU"
+   ],
+   "airport": "NYU",
+   "hotel_query": "Bagan, Myanmar",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "mandalay-mm",
+   "name": "Mandalay",
+   "country": "MM",
+   "country_name": "Myanmar",
+   "airports": [
+    "MDL"
+   ],
+   "airport": "MDL",
+   "hotel_query": "Mandalay, Myanmar",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "ulaanbaatar-mn",
+   "name": "Ulaanbaatar",
+   "country": "MN",
+   "country_name": "Mongolia",
+   "airports": [
+    "UBN"
+   ],
+   "airport": "UBN",
+   "hotel_query": "Ulaanbaatar, Mongolia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "gobi-dalanzadgad-mn",
+   "name": "Gobi (Dalanzadgad)",
+   "country": "MN",
+   "country_name": "Mongolia",
+   "airports": [
+    "DLZ"
+   ],
+   "airport": "DLZ",
+   "hotel_query": "Gobi (Dalanzadgad), Mongolia",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "kharkhorin-mn",
+   "name": "Kharkhorin",
+   "country": "MN",
+   "country_name": "Mongolia",
+   "airports": [
+    "UBN"
+   ],
+   "airport": "UBN",
+   "hotel_query": "Kharkhorin, Mongolia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "nouakchott-mr",
+   "name": "Nouakchott",
+   "country": "MR",
+   "country_name": "Mauritania",
+   "airports": [
+    "NKC"
+   ],
+   "airport": "NKC",
+   "hotel_query": "Nouakchott, Mauritania",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "chinguetti-mr",
+   "name": "Chinguetti",
+   "country": "MR",
+   "country_name": "Mauritania",
+   "airports": [
+    "NKC"
+   ],
+   "airport": "NKC",
+   "hotel_query": "Chinguetti, Mauritania",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "valletta-mt",
+   "name": "Valletta",
+   "country": "MT",
+   "country_name": "Malta",
+   "airports": [
+    "MLA"
+   ],
+   "airport": "MLA",
+   "hotel_query": "Valletta, Malta",
+   "moods": [
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "mdina-mt",
+   "name": "Mdina",
+   "country": "MT",
+   "country_name": "Malta",
+   "airports": [
+    "MLA"
+   ],
+   "airport": "MLA",
+   "hotel_query": "Mdina, Malta",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "gozo-mt",
+   "name": "Gozo",
+   "country": "MT",
+   "country_name": "Malta",
+   "airports": [
+    "MLA"
+   ],
+   "airport": "MLA",
+   "hotel_query": "Gozo, Malta",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "mauritius-mu",
+   "name": "Mauritius",
+   "country": "MU",
+   "country_name": "Mauritius",
+   "airports": [
+    "MRU"
+   ],
+   "airport": "MRU",
+   "hotel_query": "Mauritius, Mauritius",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "port-louis-mu",
+   "name": "Port Louis",
+   "country": "MU",
+   "country_name": "Mauritius",
+   "airports": [
+    "MRU"
+   ],
+   "airport": "MRU",
+   "hotel_query": "Port Louis, Mauritius",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "grand-baie-mu",
+   "name": "Grand Baie",
+   "country": "MU",
+   "country_name": "Mauritius",
+   "airports": [
+    "MRU"
+   ],
+   "airport": "MRU",
+   "hotel_query": "Grand Baie, Mauritius",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "male-mv",
+   "name": "Malé",
+   "country": "MV",
+   "country_name": "Maldives",
+   "airports": [
+    "MLE"
+   ],
+   "airport": "MLE",
+   "hotel_query": "Malé, Maldives",
+   "moods": [
+    "beach",
+    "city"
+   ]
+  },
+  {
+   "id": "maafushi-mv",
+   "name": "Maafushi",
+   "country": "MV",
+   "country_name": "Maldives",
+   "airports": [
+    "MLE"
+   ],
+   "airport": "MLE",
+   "hotel_query": "Maafushi, Maldives",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "addu-mv",
+   "name": "Addu",
+   "country": "MV",
+   "country_name": "Maldives",
+   "airports": [
+    "GAN"
+   ],
+   "airport": "GAN",
+   "hotel_query": "Addu, Maldives",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "lilongwe-mw",
+   "name": "Lilongwe",
+   "country": "MW",
+   "country_name": "Malawi",
+   "airports": [
+    "LLW"
+   ],
+   "airport": "LLW",
+   "hotel_query": "Lilongwe, Malawi",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "lake-malawi-monkey-bay-mw",
+   "name": "Lake Malawi (Monkey Bay)",
+   "country": "MW",
+   "country_name": "Malawi",
+   "airports": [
+    "LLW"
+   ],
+   "airport": "LLW",
+   "hotel_query": "Lake Malawi (Monkey Bay), Malawi",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "blantyre-mw",
+   "name": "Blantyre",
+   "country": "MW",
+   "country_name": "Malawi",
+   "airports": [
+    "BLZ"
+   ],
+   "airport": "BLZ",
+   "hotel_query": "Blantyre, Malawi",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "mexico-city-mx",
+   "name": "Mexico City",
+   "country": "MX",
+   "country_name": "Mexico",
+   "airports": [
+    "MEX"
+   ],
+   "airport": "MEX",
+   "hotel_query": "Mexico City, Mexico",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "cancun-mx",
+   "name": "Cancún",
+   "country": "MX",
+   "country_name": "Mexico",
+   "airports": [
+    "CUN"
+   ],
+   "airport": "CUN",
+   "hotel_query": "Cancún, Mexico",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "oaxaca-mx",
+   "name": "Oaxaca",
+   "country": "MX",
+   "country_name": "Mexico",
+   "airports": [
+    "OAX"
+   ],
+   "airport": "OAX",
+   "hotel_query": "Oaxaca, Mexico",
+   "moods": [
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "kuala-lumpur-my",
+   "name": "Kuala Lumpur",
+   "country": "MY",
+   "country_name": "Malaysia",
+   "airports": [
+    "KUL"
+   ],
+   "airport": "KUL",
+   "hotel_query": "Kuala Lumpur, Malaysia",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "langkawi-my",
+   "name": "Langkawi",
+   "country": "MY",
+   "country_name": "Malaysia",
+   "airports": [
+    "LGK"
+   ],
+   "airport": "LGK",
+   "hotel_query": "Langkawi, Malaysia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "penang-my",
+   "name": "Penang",
+   "country": "MY",
+   "country_name": "Malaysia",
+   "airports": [
+    "PEN"
+   ],
+   "airport": "PEN",
+   "hotel_query": "Penang, Malaysia",
+   "moods": [
+    "food",
+    "beach"
+   ]
+  },
+  {
+   "id": "maputo-mz",
+   "name": "Maputo",
+   "country": "MZ",
+   "country_name": "Mozambique",
+   "airports": [
+    "MPM"
+   ],
+   "airport": "MPM",
+   "hotel_query": "Maputo, Mozambique",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "vilankulo-mz",
+   "name": "Vilankulo",
+   "country": "MZ",
+   "country_name": "Mozambique",
+   "airports": [
+    "VNX"
+   ],
+   "airport": "VNX",
+   "hotel_query": "Vilankulo, Mozambique",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "pemba-mz",
+   "name": "Pemba",
+   "country": "MZ",
+   "country_name": "Mozambique",
+   "airports": [
+    "POL"
+   ],
+   "airport": "POL",
+   "hotel_query": "Pemba, Mozambique",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "windhoek-na",
+   "name": "Windhoek",
+   "country": "NA",
+   "country_name": "Namibia",
+   "airports": [
+    "WDH"
+   ],
+   "airport": "WDH",
+   "hotel_query": "Windhoek, Namibia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "swakopmund-na",
+   "name": "Swakopmund",
+   "country": "NA",
+   "country_name": "Namibia",
+   "airports": [
+    "WVB"
+   ],
+   "airport": "WVB",
+   "hotel_query": "Swakopmund, Namibia",
+   "moods": [
+    "beach",
+    "mountains"
+   ]
+  },
+  {
+   "id": "etosha-na",
+   "name": "Etosha",
+   "country": "NA",
+   "country_name": "Namibia",
+   "airports": [
+    "WDH"
+   ],
+   "airport": "WDH",
+   "hotel_query": "Etosha, Namibia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "niamey-ne",
+   "name": "Niamey",
+   "country": "NE",
+   "country_name": "Niger",
+   "airports": [
+    "NIM"
+   ],
+   "airport": "NIM",
+   "hotel_query": "Niamey, Niger",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "agadez-ne",
+   "name": "Agadez",
+   "country": "NE",
+   "country_name": "Niger",
+   "airports": [
+    "NIM"
+   ],
+   "airport": "NIM",
+   "hotel_query": "Agadez, Niger",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "lagos-ng",
+   "name": "Lagos",
+   "country": "NG",
+   "country_name": "Nigeria",
+   "airports": [
+    "LOS"
+   ],
+   "airport": "LOS",
+   "hotel_query": "Lagos, Nigeria",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "abuja-ng",
+   "name": "Abuja",
+   "country": "NG",
+   "country_name": "Nigeria",
+   "airports": [
+    "ABV"
+   ],
+   "airport": "ABV",
+   "hotel_query": "Abuja, Nigeria",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "calabar-ng",
+   "name": "Calabar",
+   "country": "NG",
+   "country_name": "Nigeria",
+   "airports": [
+    "CBQ"
+   ],
+   "airport": "CBQ",
+   "hotel_query": "Calabar, Nigeria",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "granada-ni",
+   "name": "Granada",
+   "country": "NI",
+   "country_name": "Nicaragua",
+   "airports": [
+    "MGA"
+   ],
+   "airport": "MGA",
+   "hotel_query": "Granada, Nicaragua",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "leon-ni",
+   "name": "León",
+   "country": "NI",
+   "country_name": "Nicaragua",
+   "airports": [
+    "MGA"
+   ],
+   "airport": "MGA",
+   "hotel_query": "León, Nicaragua",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "san-juan-del-sur-ni",
+   "name": "San Juan del Sur",
+   "country": "NI",
+   "country_name": "Nicaragua",
+   "airports": [
+    "MGA"
+   ],
+   "airport": "MGA",
+   "hotel_query": "San Juan del Sur, Nicaragua",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "amsterdam-nl",
+   "name": "Amsterdam",
+   "country": "NL",
+   "country_name": "Netherlands",
+   "airports": [
+    "AMS"
+   ],
+   "airport": "AMS",
+   "hotel_query": "Amsterdam, Netherlands",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "rotterdam-nl",
+   "name": "Rotterdam",
+   "country": "NL",
+   "country_name": "Netherlands",
+   "airports": [
+    "RTM"
+   ],
+   "airport": "RTM",
+   "hotel_query": "Rotterdam, Netherlands",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "utrecht-nl",
+   "name": "Utrecht",
+   "country": "NL",
+   "country_name": "Netherlands",
+   "airports": [
+    "AMS"
+   ],
+   "airport": "AMS",
+   "hotel_query": "Utrecht, Netherlands",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "oslo-no",
+   "name": "Oslo",
+   "country": "NO",
+   "country_name": "Norway",
+   "airports": [
+    "OSL"
+   ],
+   "airport": "OSL",
+   "hotel_query": "Oslo, Norway",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bergen-no",
+   "name": "Bergen",
+   "country": "NO",
+   "country_name": "Norway",
+   "airports": [
+    "BGO"
+   ],
+   "airport": "BGO",
+   "hotel_query": "Bergen, Norway",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "troms-no",
+   "name": "Tromsø",
+   "country": "NO",
+   "country_name": "Norway",
+   "airports": [
+    "TOS"
+   ],
+   "airport": "TOS",
+   "hotel_query": "Tromsø, Norway",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "kathmandu-np",
+   "name": "Kathmandu",
+   "country": "NP",
+   "country_name": "Nepal",
+   "airports": [
+    "KTM"
+   ],
+   "airport": "KTM",
+   "hotel_query": "Kathmandu, Nepal",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "pokhara-np",
+   "name": "Pokhara",
+   "country": "NP",
+   "country_name": "Nepal",
+   "airports": [
+    "PKR"
+   ],
+   "airport": "PKR",
+   "hotel_query": "Pokhara, Nepal",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "chitwan-np",
+   "name": "Chitwan",
+   "country": "NP",
+   "country_name": "Nepal",
+   "airports": [
+    "BHR"
+   ],
+   "airport": "BHR",
+   "hotel_query": "Chitwan, Nepal",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "yaren-nr",
+   "name": "Yaren",
+   "country": "NR",
+   "country_name": "Nauru",
+   "airports": [
+    "INU"
+   ],
+   "airport": "INU",
+   "hotel_query": "Yaren, Nauru",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "auckland-nz",
+   "name": "Auckland",
+   "country": "NZ",
+   "country_name": "New Zealand",
+   "airports": [
+    "AKL"
+   ],
+   "airport": "AKL",
+   "hotel_query": "Auckland, New Zealand",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "queenstown-nz",
+   "name": "Queenstown",
+   "country": "NZ",
+   "country_name": "New Zealand",
+   "airports": [
+    "ZQN"
+   ],
+   "airport": "ZQN",
+   "hotel_query": "Queenstown, New Zealand",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "christchurch-nz",
+   "name": "Christchurch",
+   "country": "NZ",
+   "country_name": "New Zealand",
+   "airports": [
+    "CHC"
+   ],
+   "airport": "CHC",
+   "hotel_query": "Christchurch, New Zealand",
+   "moods": [
+    "city",
+    "mountains"
+   ]
+  },
+  {
+   "id": "muscat-om",
+   "name": "Muscat",
+   "country": "OM",
+   "country_name": "Oman",
+   "airports": [
+    "MCT"
+   ],
+   "airport": "MCT",
+   "hotel_query": "Muscat, Oman",
+   "moods": [
+    "city",
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "salalah-om",
+   "name": "Salalah",
+   "country": "OM",
+   "country_name": "Oman",
+   "airports": [
+    "SLL"
+   ],
+   "airport": "SLL",
+   "hotel_query": "Salalah, Oman",
+   "moods": [
+    "beach",
+    "mountains"
+   ]
+  },
+  {
+   "id": "nizwa-om",
+   "name": "Nizwa",
+   "country": "OM",
+   "country_name": "Oman",
+   "airports": [
+    "MCT"
+   ],
+   "airport": "MCT",
+   "hotel_query": "Nizwa, Oman",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "panama-city-pa",
+   "name": "Panama City",
+   "country": "PA",
+   "country_name": "Panama",
+   "airports": [
+    "PTY"
+   ],
+   "airport": "PTY",
+   "hotel_query": "Panama City, Panama",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bocas-del-toro-pa",
+   "name": "Bocas del Toro",
+   "country": "PA",
+   "country_name": "Panama",
+   "airports": [
+    "BOC"
+   ],
+   "airport": "BOC",
+   "hotel_query": "Bocas del Toro, Panama",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "boquete-pa",
+   "name": "Boquete",
+   "country": "PA",
+   "country_name": "Panama",
+   "airports": [
+    "DAV"
+   ],
+   "airport": "DAV",
+   "hotel_query": "Boquete, Panama",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "lima-pe",
+   "name": "Lima",
+   "country": "PE",
+   "country_name": "Peru",
+   "airports": [
+    "LIM"
+   ],
+   "airport": "LIM",
+   "hotel_query": "Lima, Peru",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "cusco-pe",
+   "name": "Cusco",
+   "country": "PE",
+   "country_name": "Peru",
+   "airports": [
+    "CUZ"
+   ],
+   "airport": "CUZ",
+   "hotel_query": "Cusco, Peru",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "arequipa-pe",
+   "name": "Arequipa",
+   "country": "PE",
+   "country_name": "Peru",
+   "airports": [
+    "AQP"
+   ],
+   "airport": "AQP",
+   "hotel_query": "Arequipa, Peru",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "port-moresby-pg",
+   "name": "Port Moresby",
+   "country": "PG",
+   "country_name": "Papua New Guinea",
+   "airports": [
+    "POM"
+   ],
+   "airport": "POM",
+   "hotel_query": "Port Moresby, Papua New Guinea",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "madang-pg",
+   "name": "Madang",
+   "country": "PG",
+   "country_name": "Papua New Guinea",
+   "airports": [
+    "MAG"
+   ],
+   "airport": "MAG",
+   "hotel_query": "Madang, Papua New Guinea",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "manila-ph",
+   "name": "Manila",
+   "country": "PH",
+   "country_name": "Philippines",
+   "airports": [
+    "MNL"
+   ],
+   "airport": "MNL",
+   "hotel_query": "Manila, Philippines",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "cebu-ph",
+   "name": "Cebu",
+   "country": "PH",
+   "country_name": "Philippines",
+   "airports": [
+    "CEB"
+   ],
+   "airport": "CEB",
+   "hotel_query": "Cebu, Philippines",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "palawan-el-nido-ph",
+   "name": "Palawan (El Nido)",
+   "country": "PH",
+   "country_name": "Philippines",
+   "airports": [
+    "ENI",
+    "PPS"
+   ],
+   "airport": "ENI",
+   "hotel_query": "Palawan (El Nido), Philippines",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "lahore-pk",
+   "name": "Lahore",
+   "country": "PK",
+   "country_name": "Pakistan",
+   "airports": [
+    "LHE"
+   ],
+   "airport": "LHE",
+   "hotel_query": "Lahore, Pakistan",
+   "moods": [
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "islamabad-pk",
+   "name": "Islamabad",
+   "country": "PK",
+   "country_name": "Pakistan",
+   "airports": [
+    "ISB"
+   ],
+   "airport": "ISB",
+   "hotel_query": "Islamabad, Pakistan",
+   "moods": [
+    "city",
+    "mountains"
+   ]
+  },
+  {
+   "id": "karachi-pk",
+   "name": "Karachi",
+   "country": "PK",
+   "country_name": "Pakistan",
+   "airports": [
+    "KHI"
+   ],
+   "airport": "KHI",
+   "hotel_query": "Karachi, Pakistan",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "warsaw-pl",
+   "name": "Warsaw",
+   "country": "PL",
+   "country_name": "Poland",
+   "airports": [
+    "WAW"
+   ],
+   "airport": "WAW",
+   "hotel_query": "Warsaw, Poland",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "krakow-pl",
+   "name": "Kraków",
+   "country": "PL",
+   "country_name": "Poland",
+   "airports": [
+    "KRK"
+   ],
+   "airport": "KRK",
+   "hotel_query": "Kraków, Poland",
+   "moods": [
+    "culture",
+    "food"
+   ]
+  },
+  {
+   "id": "gdansk-pl",
+   "name": "Gdańsk",
+   "country": "PL",
+   "country_name": "Poland",
+   "airports": [
+    "GDN"
+   ],
+   "airport": "GDN",
+   "hotel_query": "Gdańsk, Poland",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "bethlehem-ps",
+   "name": "Bethlehem",
+   "country": "PS",
+   "country_name": "Palestine, State of",
+   "airports": [
+    "AMM"
+   ],
+   "airport": "AMM",
+   "hotel_query": "Bethlehem, Palestine, State of",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "jericho-ps",
+   "name": "Jericho",
+   "country": "PS",
+   "country_name": "Palestine, State of",
+   "airports": [
+    "AMM"
+   ],
+   "airport": "AMM",
+   "hotel_query": "Jericho, Palestine, State of",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "lisbon-pt",
+   "name": "Lisbon",
+   "country": "PT",
+   "country_name": "Portugal",
+   "airports": [
+    "LIS"
+   ],
+   "airport": "LIS",
+   "hotel_query": "Lisbon, Portugal",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "porto-pt",
+   "name": "Porto",
+   "country": "PT",
+   "country_name": "Portugal",
+   "airports": [
+    "OPO"
+   ],
+   "airport": "OPO",
+   "hotel_query": "Porto, Portugal",
+   "moods": [
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "faro-algarve-pt",
+   "name": "Faro (Algarve)",
+   "country": "PT",
+   "country_name": "Portugal",
+   "airports": [
+    "FAO"
+   ],
+   "airport": "FAO",
+   "hotel_query": "Faro (Algarve), Portugal",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "koror-pw",
+   "name": "Koror",
+   "country": "PW",
+   "country_name": "Palau",
+   "airports": [
+    "ROR"
+   ],
+   "airport": "ROR",
+   "hotel_query": "Koror, Palau",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "rock-islands-pw",
+   "name": "Rock Islands",
+   "country": "PW",
+   "country_name": "Palau",
+   "airports": [
+    "ROR"
+   ],
+   "airport": "ROR",
+   "hotel_query": "Rock Islands, Palau",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "asuncion-py",
+   "name": "Asunción",
+   "country": "PY",
+   "country_name": "Paraguay",
+   "airports": [
+    "ASU"
+   ],
+   "airport": "ASU",
+   "hotel_query": "Asunción, Paraguay",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "encarnacion-py",
+   "name": "Encarnación",
+   "country": "PY",
+   "country_name": "Paraguay",
+   "airports": [
+    "ENO"
+   ],
+   "airport": "ENO",
+   "hotel_query": "Encarnación, Paraguay",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "doha-qa",
+   "name": "Doha",
+   "country": "QA",
+   "country_name": "Qatar",
+   "airports": [
+    "DOH"
+   ],
+   "airport": "DOH",
+   "hotel_query": "Doha, Qatar",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "al-wakrah-qa",
+   "name": "Al Wakrah",
+   "country": "QA",
+   "country_name": "Qatar",
+   "airports": [
+    "DOH"
+   ],
+   "airport": "DOH",
+   "hotel_query": "Al Wakrah, Qatar",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "al-zubarah-qa",
+   "name": "Al Zubarah",
+   "country": "QA",
+   "country_name": "Qatar",
+   "airports": [
+    "DOH"
+   ],
+   "airport": "DOH",
+   "hotel_query": "Al Zubarah, Qatar",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "bucharest-ro",
+   "name": "Bucharest",
+   "country": "RO",
+   "country_name": "Romania",
+   "airports": [
+    "OTP"
+   ],
+   "airport": "OTP",
+   "hotel_query": "Bucharest, Romania",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "brasov-ro",
+   "name": "Brașov",
+   "country": "RO",
+   "country_name": "Romania",
+   "airports": [
+    "OTP"
+   ],
+   "airport": "OTP",
+   "hotel_query": "Brașov, Romania",
+   "moods": [
+    "mountains",
+    "culture"
+   ]
+  },
+  {
+   "id": "cluj-napoca-ro",
+   "name": "Cluj-Napoca",
+   "country": "RO",
+   "country_name": "Romania",
+   "airports": [
+    "CLJ"
+   ],
+   "airport": "CLJ",
+   "hotel_query": "Cluj-Napoca, Romania",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "belgrade-rs",
+   "name": "Belgrade",
+   "country": "RS",
+   "country_name": "Serbia",
+   "airports": [
+    "BEG"
+   ],
+   "airport": "BEG",
+   "hotel_query": "Belgrade, Serbia",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "novi-sad-rs",
+   "name": "Novi Sad",
+   "country": "RS",
+   "country_name": "Serbia",
+   "airports": [
+    "BEG"
+   ],
+   "airport": "BEG",
+   "hotel_query": "Novi Sad, Serbia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "nis-rs",
+   "name": "Niš",
+   "country": "RS",
+   "country_name": "Serbia",
+   "airports": [
+    "INI"
+   ],
+   "airport": "INI",
+   "hotel_query": "Niš, Serbia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "moscow-ru",
+   "name": "Moscow",
+   "country": "RU",
+   "country_name": "Russia",
+   "airports": [
+    "SVO",
+    "DME"
+   ],
+   "airport": "SVO",
+   "hotel_query": "Moscow, Russia",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "st-petersburg-ru",
+   "name": "St Petersburg",
+   "country": "RU",
+   "country_name": "Russia",
+   "airports": [
+    "LED"
+   ],
+   "airport": "LED",
+   "hotel_query": "St Petersburg, Russia",
+   "moods": [
+    "culture",
+    "city"
+   ]
+  },
+  {
+   "id": "kazan-ru",
+   "name": "Kazan",
+   "country": "RU",
+   "country_name": "Russia",
+   "airports": [
+    "KZN"
+   ],
+   "airport": "KZN",
+   "hotel_query": "Kazan, Russia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "kigali-rw",
+   "name": "Kigali",
+   "country": "RW",
+   "country_name": "Rwanda",
+   "airports": [
+    "KGL"
+   ],
+   "airport": "KGL",
+   "hotel_query": "Kigali, Rwanda",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "musanze-rw",
+   "name": "Musanze",
+   "country": "RW",
+   "country_name": "Rwanda",
+   "airports": [
+    "KGL"
+   ],
+   "airport": "KGL",
+   "hotel_query": "Musanze, Rwanda",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "lake-kivu-gisenyi-rw",
+   "name": "Lake Kivu (Gisenyi)",
+   "country": "RW",
+   "country_name": "Rwanda",
+   "airports": [
+    "KGL"
+   ],
+   "airport": "KGL",
+   "hotel_query": "Lake Kivu (Gisenyi), Rwanda",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "riyadh-sa",
+   "name": "Riyadh",
+   "country": "SA",
+   "country_name": "Saudi Arabia",
+   "airports": [
+    "RUH"
+   ],
+   "airport": "RUH",
+   "hotel_query": "Riyadh, Saudi Arabia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "jeddah-sa",
+   "name": "Jeddah",
+   "country": "SA",
+   "country_name": "Saudi Arabia",
+   "airports": [
+    "JED"
+   ],
+   "airport": "JED",
+   "hotel_query": "Jeddah, Saudi Arabia",
+   "moods": [
+    "city",
+    "culture",
+    "beach"
+   ]
+  },
+  {
+   "id": "medina-sa",
+   "name": "Medina",
+   "country": "SA",
+   "country_name": "Saudi Arabia",
+   "airports": [
+    "MED"
+   ],
+   "airport": "MED",
+   "hotel_query": "Medina, Saudi Arabia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "dammam-sa",
+   "name": "Dammam",
+   "country": "SA",
+   "country_name": "Saudi Arabia",
+   "airports": [
+    "DMM"
+   ],
+   "airport": "DMM",
+   "hotel_query": "Dammam, Saudi Arabia",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "alula-sa",
+   "name": "AlUla",
+   "country": "SA",
+   "country_name": "Saudi Arabia",
+   "airports": [
+    "ULH"
+   ],
+   "airport": "ULH",
+   "hotel_query": "AlUla, Saudi Arabia",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "honiara-sb",
+   "name": "Honiara",
+   "country": "SB",
+   "country_name": "Solomon Islands",
+   "airports": [
+    "HIR"
+   ],
+   "airport": "HIR",
+   "hotel_query": "Honiara, Solomon Islands",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "gizo-sb",
+   "name": "Gizo",
+   "country": "SB",
+   "country_name": "Solomon Islands",
+   "airports": [
+    "GZO"
+   ],
+   "airport": "GZO",
+   "hotel_query": "Gizo, Solomon Islands",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "mahe-sc",
+   "name": "Mahé",
+   "country": "SC",
+   "country_name": "Seychelles",
+   "airports": [
+    "SEZ"
+   ],
+   "airport": "SEZ",
+   "hotel_query": "Mahé, Seychelles",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "praslin-sc",
+   "name": "Praslin",
+   "country": "SC",
+   "country_name": "Seychelles",
+   "airports": [
+    "PRI"
+   ],
+   "airport": "PRI",
+   "hotel_query": "Praslin, Seychelles",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "la-digue-sc",
+   "name": "La Digue",
+   "country": "SC",
+   "country_name": "Seychelles",
+   "airports": [
+    "SEZ"
+   ],
+   "airport": "SEZ",
+   "hotel_query": "La Digue, Seychelles",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "khartoum-sd",
+   "name": "Khartoum",
+   "country": "SD",
+   "country_name": "Sudan",
+   "airports": [
+    "KRT"
+   ],
+   "airport": "KRT",
+   "hotel_query": "Khartoum, Sudan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "port-sudan-sd",
+   "name": "Port Sudan",
+   "country": "SD",
+   "country_name": "Sudan",
+   "airports": [
+    "PZU"
+   ],
+   "airport": "PZU",
+   "hotel_query": "Port Sudan, Sudan",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "stockholm-se",
+   "name": "Stockholm",
+   "country": "SE",
+   "country_name": "Sweden",
+   "airports": [
+    "ARN"
+   ],
+   "airport": "ARN",
+   "hotel_query": "Stockholm, Sweden",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "gothenburg-se",
+   "name": "Gothenburg",
+   "country": "SE",
+   "country_name": "Sweden",
+   "airports": [
+    "GOT"
+   ],
+   "airport": "GOT",
+   "hotel_query": "Gothenburg, Sweden",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "kiruna-se",
+   "name": "Kiruna",
+   "country": "SE",
+   "country_name": "Sweden",
+   "airports": [
+    "KRN"
+   ],
+   "airport": "KRN",
+   "hotel_query": "Kiruna, Sweden",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "singapore-sg",
+   "name": "Singapore",
+   "country": "SG",
+   "country_name": "Singapore",
+   "airports": [
+    "SIN"
+   ],
+   "airport": "SIN",
+   "hotel_query": "Singapore, Singapore",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "sentosa-sg",
+   "name": "Sentosa",
+   "country": "SG",
+   "country_name": "Singapore",
+   "airports": [
+    "SIN"
+   ],
+   "airport": "SIN",
+   "hotel_query": "Sentosa, Singapore",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "ljubljana-si",
+   "name": "Ljubljana",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "airports": [
+    "LJU"
+   ],
+   "airport": "LJU",
+   "hotel_query": "Ljubljana, Slovenia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "lake-bled-si",
+   "name": "Lake Bled",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "airports": [
+    "LJU"
+   ],
+   "airport": "LJU",
+   "hotel_query": "Lake Bled, Slovenia",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "piran-si",
+   "name": "Piran",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "airports": [
+    "LJU"
+   ],
+   "airport": "LJU",
+   "hotel_query": "Piran, Slovenia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "bratislava-sk",
+   "name": "Bratislava",
+   "country": "SK",
+   "country_name": "Slovakia",
+   "airports": [
+    "BTS"
+   ],
+   "airport": "BTS",
+   "hotel_query": "Bratislava, Slovakia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "high-tatras-sk",
+   "name": "High Tatras",
+   "country": "SK",
+   "country_name": "Slovakia",
+   "airports": [
+    "TAT"
+   ],
+   "airport": "TAT",
+   "hotel_query": "High Tatras, Slovakia",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "freetown-sl",
+   "name": "Freetown",
+   "country": "SL",
+   "country_name": "Sierra Leone",
+   "airports": [
+    "FNA"
+   ],
+   "airport": "FNA",
+   "hotel_query": "Freetown, Sierra Leone",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "banana-islands-sl",
+   "name": "Banana Islands",
+   "country": "SL",
+   "country_name": "Sierra Leone",
+   "airports": [
+    "FNA"
+   ],
+   "airport": "FNA",
+   "hotel_query": "Banana Islands, Sierra Leone",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "san-marino-sm",
+   "name": "San Marino",
+   "country": "SM",
+   "country_name": "San Marino",
+   "airports": [
+    "RMI",
+    "BLQ"
+   ],
+   "airport": "RMI",
+   "hotel_query": "San Marino, San Marino",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "borgo-maggiore-sm",
+   "name": "Borgo Maggiore",
+   "country": "SM",
+   "country_name": "San Marino",
+   "airports": [
+    "RMI"
+   ],
+   "airport": "RMI",
+   "hotel_query": "Borgo Maggiore, San Marino",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "dakar-sn",
+   "name": "Dakar",
+   "country": "SN",
+   "country_name": "Senegal",
+   "airports": [
+    "DSS"
+   ],
+   "airport": "DSS",
+   "hotel_query": "Dakar, Senegal",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "saint-louis-sn",
+   "name": "Saint-Louis",
+   "country": "SN",
+   "country_name": "Senegal",
+   "airports": [
+    "DSS"
+   ],
+   "airport": "DSS",
+   "hotel_query": "Saint-Louis, Senegal",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "saly-sn",
+   "name": "Saly",
+   "country": "SN",
+   "country_name": "Senegal",
+   "airports": [
+    "DSS"
+   ],
+   "airport": "DSS",
+   "hotel_query": "Saly, Senegal",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "mogadishu-so",
+   "name": "Mogadishu",
+   "country": "SO",
+   "country_name": "Somalia",
+   "airports": [
+    "MGQ"
+   ],
+   "airport": "MGQ",
+   "hotel_query": "Mogadishu, Somalia",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "hargeisa-so",
+   "name": "Hargeisa",
+   "country": "SO",
+   "country_name": "Somalia",
+   "airports": [
+    "HGA"
+   ],
+   "airport": "HGA",
+   "hotel_query": "Hargeisa, Somalia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "paramaribo-sr",
+   "name": "Paramaribo",
+   "country": "SR",
+   "country_name": "Suriname",
+   "airports": [
+    "PBM"
+   ],
+   "airport": "PBM",
+   "hotel_query": "Paramaribo, Suriname",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "brownsberg-sr",
+   "name": "Brownsberg",
+   "country": "SR",
+   "country_name": "Suriname",
+   "airports": [
+    "PBM"
+   ],
+   "airport": "PBM",
+   "hotel_query": "Brownsberg, Suriname",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "juba-ss",
+   "name": "Juba",
+   "country": "SS",
+   "country_name": "South Sudan",
+   "airports": [
+    "JUB"
+   ],
+   "airport": "JUB",
+   "hotel_query": "Juba, South Sudan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "nimule-ss",
+   "name": "Nimule",
+   "country": "SS",
+   "country_name": "South Sudan",
+   "airports": [
+    "JUB"
+   ],
+   "airport": "JUB",
+   "hotel_query": "Nimule, South Sudan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "sao-tome-st",
+   "name": "São Tomé",
+   "country": "ST",
+   "country_name": "Sao Tome and Principe",
+   "airports": [
+    "TMS"
+   ],
+   "airport": "TMS",
+   "hotel_query": "São Tomé, Sao Tome and Principe",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "principe-st",
+   "name": "Príncipe",
+   "country": "ST",
+   "country_name": "Sao Tome and Principe",
+   "airports": [
+    "PCP"
+   ],
+   "airport": "PCP",
+   "hotel_query": "Príncipe, Sao Tome and Principe",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "san-salvador-sv",
+   "name": "San Salvador",
+   "country": "SV",
+   "country_name": "El Salvador",
+   "airports": [
+    "SAL"
+   ],
+   "airport": "SAL",
+   "hotel_query": "San Salvador, El Salvador",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "el-tunco-sv",
+   "name": "El Tunco",
+   "country": "SV",
+   "country_name": "El Salvador",
+   "airports": [
+    "SAL"
+   ],
+   "airport": "SAL",
+   "hotel_query": "El Tunco, El Salvador",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "suchitoto-sv",
+   "name": "Suchitoto",
+   "country": "SV",
+   "country_name": "El Salvador",
+   "airports": [
+    "SAL"
+   ],
+   "airport": "SAL",
+   "hotel_query": "Suchitoto, El Salvador",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "damascus-sy",
+   "name": "Damascus",
+   "country": "SY",
+   "country_name": "Syria",
+   "airports": [
+    "DAM"
+   ],
+   "airport": "DAM",
+   "hotel_query": "Damascus, Syria",
+   "moods": [
+    "culture",
+    "city"
+   ]
+  },
+  {
+   "id": "aleppo-sy",
+   "name": "Aleppo",
+   "country": "SY",
+   "country_name": "Syria",
+   "airports": [
+    "ALP"
+   ],
+   "airport": "ALP",
+   "hotel_query": "Aleppo, Syria",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "latakia-sy",
+   "name": "Latakia",
+   "country": "SY",
+   "country_name": "Syria",
+   "airports": [
+    "DAM"
+   ],
+   "airport": "DAM",
+   "hotel_query": "Latakia, Syria",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "mbabane-sz",
+   "name": "Mbabane",
+   "country": "SZ",
+   "country_name": "Eswatini",
+   "airports": [
+    "SHO"
+   ],
+   "airport": "SHO",
+   "hotel_query": "Mbabane, Eswatini",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "ezulwini-sz",
+   "name": "Ezulwini",
+   "country": "SZ",
+   "country_name": "Eswatini",
+   "airports": [
+    "SHO"
+   ],
+   "airport": "SHO",
+   "hotel_query": "Ezulwini, Eswatini",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "n-djamena-td",
+   "name": "N'Djamena",
+   "country": "TD",
+   "country_name": "Chad",
+   "airports": [
+    "NDJ"
+   ],
+   "airport": "NDJ",
+   "hotel_query": "N'Djamena, Chad",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "zakouma-td",
+   "name": "Zakouma",
+   "country": "TD",
+   "country_name": "Chad",
+   "airports": [
+    "NDJ"
+   ],
+   "airport": "NDJ",
+   "hotel_query": "Zakouma, Chad",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "lome-tg",
+   "name": "Lomé",
+   "country": "TG",
+   "country_name": "Togo",
+   "airports": [
+    "LFW"
+   ],
+   "airport": "LFW",
+   "hotel_query": "Lomé, Togo",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "kpalime-tg",
+   "name": "Kpalimé",
+   "country": "TG",
+   "country_name": "Togo",
+   "airports": [
+    "LFW"
+   ],
+   "airport": "LFW",
+   "hotel_query": "Kpalimé, Togo",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "bangkok-th",
+   "name": "Bangkok",
+   "country": "TH",
+   "country_name": "Thailand",
+   "airports": [
+    "BKK",
+    "DMK"
+   ],
+   "airport": "BKK",
+   "hotel_query": "Bangkok, Thailand",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "phuket-th",
+   "name": "Phuket",
+   "country": "TH",
+   "country_name": "Thailand",
+   "airports": [
+    "HKT"
+   ],
+   "airport": "HKT",
+   "hotel_query": "Phuket, Thailand",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "krabi-th",
+   "name": "Krabi",
+   "country": "TH",
+   "country_name": "Thailand",
+   "airports": [
+    "KBV"
+   ],
+   "airport": "KBV",
+   "hotel_query": "Krabi, Thailand",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "chiang-mai-th",
+   "name": "Chiang Mai",
+   "country": "TH",
+   "country_name": "Thailand",
+   "airports": [
+    "CNX"
+   ],
+   "airport": "CNX",
+   "hotel_query": "Chiang Mai, Thailand",
+   "moods": [
+    "mountains",
+    "culture"
+   ]
+  },
+  {
+   "id": "dushanbe-tj",
+   "name": "Dushanbe",
+   "country": "TJ",
+   "country_name": "Tajikistan",
+   "airports": [
+    "DYU"
+   ],
+   "airport": "DYU",
+   "hotel_query": "Dushanbe, Tajikistan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "khujand-tj",
+   "name": "Khujand",
+   "country": "TJ",
+   "country_name": "Tajikistan",
+   "airports": [
+    "LBD"
+   ],
+   "airport": "LBD",
+   "hotel_query": "Khujand, Tajikistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "iskanderkul-tj",
+   "name": "Iskanderkul",
+   "country": "TJ",
+   "country_name": "Tajikistan",
+   "airports": [
+    "DYU"
+   ],
+   "airport": "DYU",
+   "hotel_query": "Iskanderkul, Tajikistan",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "dili-tl",
+   "name": "Dili",
+   "country": "TL",
+   "country_name": "Timor-Leste",
+   "airports": [
+    "DIL"
+   ],
+   "airport": "DIL",
+   "hotel_query": "Dili, Timor-Leste",
+   "moods": [
+    "beach",
+    "city"
+   ]
+  },
+  {
+   "id": "atauro-tl",
+   "name": "Atauro",
+   "country": "TL",
+   "country_name": "Timor-Leste",
+   "airports": [
+    "DIL"
+   ],
+   "airport": "DIL",
+   "hotel_query": "Atauro, Timor-Leste",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "ashgabat-tm",
+   "name": "Ashgabat",
+   "country": "TM",
+   "country_name": "Turkmenistan",
+   "airports": [
+    "ASB"
+   ],
+   "airport": "ASB",
+   "hotel_query": "Ashgabat, Turkmenistan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "mary-merv-tm",
+   "name": "Mary (Merv)",
+   "country": "TM",
+   "country_name": "Turkmenistan",
+   "airports": [
+    "MYP"
+   ],
+   "airport": "MYP",
+   "hotel_query": "Mary (Merv), Turkmenistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "tunis-tn",
+   "name": "Tunis",
+   "country": "TN",
+   "country_name": "Tunisia",
+   "airports": [
+    "TUN"
+   ],
+   "airport": "TUN",
+   "hotel_query": "Tunis, Tunisia",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "djerba-tn",
+   "name": "Djerba",
+   "country": "TN",
+   "country_name": "Tunisia",
+   "airports": [
+    "DJE"
+   ],
+   "airport": "DJE",
+   "hotel_query": "Djerba, Tunisia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "sousse-tn",
+   "name": "Sousse",
+   "country": "TN",
+   "country_name": "Tunisia",
+   "airports": [
+    "MIR",
+    "NBE"
+   ],
+   "airport": "MIR",
+   "hotel_query": "Sousse, Tunisia",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "nuku-alofa-to",
+   "name": "Nuku'alofa",
+   "country": "TO",
+   "country_name": "Tonga",
+   "airports": [
+    "TBU"
+   ],
+   "airport": "TBU",
+   "hotel_query": "Nuku'alofa, Tonga",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "vava-u-to",
+   "name": "Vava'u",
+   "country": "TO",
+   "country_name": "Tonga",
+   "airports": [
+    "VAV"
+   ],
+   "airport": "VAV",
+   "hotel_query": "Vava'u, Tonga",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "istanbul-tr",
+   "name": "Istanbul",
+   "country": "TR",
+   "country_name": "Türkiye",
+   "airports": [
+    "IST",
+    "SAW"
+   ],
+   "airport": "IST",
+   "hotel_query": "Istanbul, Türkiye",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "antalya-tr",
+   "name": "Antalya",
+   "country": "TR",
+   "country_name": "Türkiye",
+   "airports": [
+    "AYT"
+   ],
+   "airport": "AYT",
+   "hotel_query": "Antalya, Türkiye",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "cappadocia-tr",
+   "name": "Cappadocia",
+   "country": "TR",
+   "country_name": "Türkiye",
+   "airports": [
+    "NAV",
+    "ASR"
+   ],
+   "airport": "NAV",
+   "hotel_query": "Cappadocia, Türkiye",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "port-of-spain-tt",
+   "name": "Port of Spain",
+   "country": "TT",
+   "country_name": "Trinidad and Tobago",
+   "airports": [
+    "POS"
+   ],
+   "airport": "POS",
+   "hotel_query": "Port of Spain, Trinidad and Tobago",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "tobago-tt",
+   "name": "Tobago",
+   "country": "TT",
+   "country_name": "Trinidad and Tobago",
+   "airports": [
+    "TAB"
+   ],
+   "airport": "TAB",
+   "hotel_query": "Tobago, Trinidad and Tobago",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "funafuti-tv",
+   "name": "Funafuti",
+   "country": "TV",
+   "country_name": "Tuvalu",
+   "airports": [
+    "FUN"
+   ],
+   "airport": "FUN",
+   "hotel_query": "Funafuti, Tuvalu",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "taipei-tw",
+   "name": "Taipei",
+   "country": "TW",
+   "country_name": "Taiwan",
+   "airports": [
+    "TPE"
+   ],
+   "airport": "TPE",
+   "hotel_query": "Taipei, Taiwan",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "kaohsiung-tw",
+   "name": "Kaohsiung",
+   "country": "TW",
+   "country_name": "Taiwan",
+   "airports": [
+    "KHH"
+   ],
+   "airport": "KHH",
+   "hotel_query": "Kaohsiung, Taiwan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "hualien-tw",
+   "name": "Hualien",
+   "country": "TW",
+   "country_name": "Taiwan",
+   "airports": [
+    "HUN"
+   ],
+   "airport": "HUN",
+   "hotel_query": "Hualien, Taiwan",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "zanzibar-tz",
+   "name": "Zanzibar",
+   "country": "TZ",
+   "country_name": "Tanzania",
+   "airports": [
+    "ZNZ"
+   ],
+   "airport": "ZNZ",
+   "hotel_query": "Zanzibar, Tanzania",
+   "moods": [
+    "beach",
+    "culture"
+   ]
+  },
+  {
+   "id": "dar-es-salaam-tz",
+   "name": "Dar es Salaam",
+   "country": "TZ",
+   "country_name": "Tanzania",
+   "airports": [
+    "DAR"
+   ],
+   "airport": "DAR",
+   "hotel_query": "Dar es Salaam, Tanzania",
+   "moods": [
+    "city",
+    "beach"
+   ]
+  },
+  {
+   "id": "arusha-serengeti-tz",
+   "name": "Arusha (Serengeti)",
+   "country": "TZ",
+   "country_name": "Tanzania",
+   "airports": [
+    "JRO"
+   ],
+   "airport": "JRO",
+   "hotel_query": "Arusha (Serengeti), Tanzania",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "kyiv-ua",
+   "name": "Kyiv",
+   "country": "UA",
+   "country_name": "Ukraine",
+   "airports": [
+    "KBP"
+   ],
+   "airport": "KBP",
+   "hotel_query": "Kyiv, Ukraine",
+   "moods": [
+    "city",
+    "culture"
+   ]
+  },
+  {
+   "id": "lviv-ua",
+   "name": "Lviv",
+   "country": "UA",
+   "country_name": "Ukraine",
+   "airports": [
+    "LWO"
+   ],
+   "airport": "LWO",
+   "hotel_query": "Lviv, Ukraine",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "odesa-ua",
+   "name": "Odesa",
+   "country": "UA",
+   "country_name": "Ukraine",
+   "airports": [
+    "ODS"
+   ],
+   "airport": "ODS",
+   "hotel_query": "Odesa, Ukraine",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "kampala-ug",
+   "name": "Kampala",
+   "country": "UG",
+   "country_name": "Uganda",
+   "airports": [
+    "EBB"
+   ],
+   "airport": "EBB",
+   "hotel_query": "Kampala, Uganda",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "entebbe-ug",
+   "name": "Entebbe",
+   "country": "UG",
+   "country_name": "Uganda",
+   "airports": [
+    "EBB"
+   ],
+   "airport": "EBB",
+   "hotel_query": "Entebbe, Uganda",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "jinja-ug",
+   "name": "Jinja",
+   "country": "UG",
+   "country_name": "Uganda",
+   "airports": [
+    "EBB"
+   ],
+   "airport": "EBB",
+   "hotel_query": "Jinja, Uganda",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "new-york-us",
+   "name": "New York",
+   "country": "US",
+   "country_name": "United States",
+   "airports": [
+    "JFK",
+    "EWR"
+   ],
+   "airport": "JFK",
+   "hotel_query": "New York, United States",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "san-francisco-us",
+   "name": "San Francisco",
+   "country": "US",
+   "country_name": "United States",
+   "airports": [
+    "SFO"
+   ],
+   "airport": "SFO",
+   "hotel_query": "San Francisco, United States",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "chicago-us",
+   "name": "Chicago",
+   "country": "US",
+   "country_name": "United States",
+   "airports": [
+    "ORD"
+   ],
+   "airport": "ORD",
+   "hotel_query": "Chicago, United States",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "montevideo-uy",
+   "name": "Montevideo",
+   "country": "UY",
+   "country_name": "Uruguay",
+   "airports": [
+    "MVD"
+   ],
+   "airport": "MVD",
+   "hotel_query": "Montevideo, Uruguay",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "punta-del-este-uy",
+   "name": "Punta del Este",
+   "country": "UY",
+   "country_name": "Uruguay",
+   "airports": [
+    "PDP"
+   ],
+   "airport": "PDP",
+   "hotel_query": "Punta del Este, Uruguay",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "colonia-del-sacramento-uy",
+   "name": "Colonia del Sacramento",
+   "country": "UY",
+   "country_name": "Uruguay",
+   "airports": [
+    "MVD"
+   ],
+   "airport": "MVD",
+   "hotel_query": "Colonia del Sacramento, Uruguay",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "tashkent-uz",
+   "name": "Tashkent",
+   "country": "UZ",
+   "country_name": "Uzbekistan",
+   "airports": [
+    "TAS"
+   ],
+   "airport": "TAS",
+   "hotel_query": "Tashkent, Uzbekistan",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "samarkand-uz",
+   "name": "Samarkand",
+   "country": "UZ",
+   "country_name": "Uzbekistan",
+   "airports": [
+    "SKD"
+   ],
+   "airport": "SKD",
+   "hotel_query": "Samarkand, Uzbekistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "bukhara-uz",
+   "name": "Bukhara",
+   "country": "UZ",
+   "country_name": "Uzbekistan",
+   "airports": [
+    "BHK"
+   ],
+   "airport": "BHK",
+   "hotel_query": "Bukhara, Uzbekistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "namangan-uz",
+   "name": "Namangan",
+   "country": "UZ",
+   "country_name": "Uzbekistan",
+   "airports": [
+    "NMA"
+   ],
+   "airport": "NMA",
+   "hotel_query": "Namangan, Uzbekistan",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "vatican-city-va",
+   "name": "Vatican City",
+   "country": "VA",
+   "country_name": "Vatican City",
+   "airports": [
+    "FCO"
+   ],
+   "airport": "FCO",
+   "hotel_query": "Vatican City, Vatican City",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "castel-gandolfo-va",
+   "name": "Castel Gandolfo",
+   "country": "VA",
+   "country_name": "Vatican City",
+   "airports": [
+    "FCO"
+   ],
+   "airport": "FCO",
+   "hotel_query": "Castel Gandolfo, Vatican City",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "kingstown-vc",
+   "name": "Kingstown",
+   "country": "VC",
+   "country_name": "Saint Vincent and the Grenadines",
+   "airports": [
+    "SVD"
+   ],
+   "airport": "SVD",
+   "hotel_query": "Kingstown, Saint Vincent and the Grenadines",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "bequia-vc",
+   "name": "Bequia",
+   "country": "VC",
+   "country_name": "Saint Vincent and the Grenadines",
+   "airports": [
+    "BQU"
+   ],
+   "airport": "BQU",
+   "hotel_query": "Bequia, Saint Vincent and the Grenadines",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "caracas-ve",
+   "name": "Caracas",
+   "country": "VE",
+   "country_name": "Venezuela",
+   "airports": [
+    "CCS"
+   ],
+   "airport": "CCS",
+   "hotel_query": "Caracas, Venezuela",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "isla-margarita-ve",
+   "name": "Isla Margarita",
+   "country": "VE",
+   "country_name": "Venezuela",
+   "airports": [
+    "PMV"
+   ],
+   "airport": "PMV",
+   "hotel_query": "Isla Margarita, Venezuela",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "merida-ve",
+   "name": "Mérida",
+   "country": "VE",
+   "country_name": "Venezuela",
+   "airports": [
+    "CCS"
+   ],
+   "airport": "CCS",
+   "hotel_query": "Mérida, Venezuela",
+   "moods": [
+    "mountains"
+   ]
+  },
+  {
+   "id": "hanoi-vn",
+   "name": "Hanoi",
+   "country": "VN",
+   "country_name": "Vietnam",
+   "airports": [
+    "HAN"
+   ],
+   "airport": "HAN",
+   "hotel_query": "Hanoi, Vietnam",
+   "moods": [
+    "city",
+    "food",
+    "culture"
+   ]
+  },
+  {
+   "id": "ho-chi-minh-city-vn",
+   "name": "Ho Chi Minh City",
+   "country": "VN",
+   "country_name": "Vietnam",
+   "airports": [
+    "SGN"
+   ],
+   "airport": "SGN",
+   "hotel_query": "Ho Chi Minh City, Vietnam",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "da-nang-vn",
+   "name": "Da Nang",
+   "country": "VN",
+   "country_name": "Vietnam",
+   "airports": [
+    "DAD"
+   ],
+   "airport": "DAD",
+   "hotel_query": "Da Nang, Vietnam",
+   "moods": [
+    "beach",
+    "food"
+   ]
+  },
+  {
+   "id": "port-vila-vu",
+   "name": "Port Vila",
+   "country": "VU",
+   "country_name": "Vanuatu",
+   "airports": [
+    "VLI"
+   ],
+   "airport": "VLI",
+   "hotel_query": "Port Vila, Vanuatu",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "espiritu-santo-vu",
+   "name": "Espiritu Santo",
+   "country": "VU",
+   "country_name": "Vanuatu",
+   "airports": [
+    "SON"
+   ],
+   "airport": "SON",
+   "hotel_query": "Espiritu Santo, Vanuatu",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "apia-ws",
+   "name": "Apia",
+   "country": "WS",
+   "country_name": "Samoa",
+   "airports": [
+    "APW"
+   ],
+   "airport": "APW",
+   "hotel_query": "Apia, Samoa",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "savai-i-ws",
+   "name": "Savai'i",
+   "country": "WS",
+   "country_name": "Samoa",
+   "airports": [
+    "APW"
+   ],
+   "airport": "APW",
+   "hotel_query": "Savai'i, Samoa",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "pristina-xk",
+   "name": "Pristina",
+   "country": "XK",
+   "country_name": "Kosovo",
+   "airports": [
+    "PRN"
+   ],
+   "airport": "PRN",
+   "hotel_query": "Pristina, Kosovo",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "prizren-xk",
+   "name": "Prizren",
+   "country": "XK",
+   "country_name": "Kosovo",
+   "airports": [
+    "PRN"
+   ],
+   "airport": "PRN",
+   "hotel_query": "Prizren, Kosovo",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "aden-ye",
+   "name": "Aden",
+   "country": "YE",
+   "country_name": "Yemen",
+   "airports": [
+    "ADE"
+   ],
+   "airport": "ADE",
+   "hotel_query": "Aden, Yemen",
+   "moods": [
+    "beach",
+    "city"
+   ]
+  },
+  {
+   "id": "sana-a-ye",
+   "name": "Sana'a",
+   "country": "YE",
+   "country_name": "Yemen",
+   "airports": [
+    "SAH"
+   ],
+   "airport": "SAH",
+   "hotel_query": "Sana'a, Yemen",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "socotra-ye",
+   "name": "Socotra",
+   "country": "YE",
+   "country_name": "Yemen",
+   "airports": [
+    "SCT"
+   ],
+   "airport": "SCT",
+   "hotel_query": "Socotra, Yemen",
+   "moods": [
+    "beach",
+    "mountains"
+   ]
+  },
+  {
+   "id": "cape-town-za",
+   "name": "Cape Town",
+   "country": "ZA",
+   "country_name": "South Africa",
+   "airports": [
+    "CPT"
+   ],
+   "airport": "CPT",
+   "hotel_query": "Cape Town, South Africa",
+   "moods": [
+    "city",
+    "beach",
+    "food"
+   ]
+  },
+  {
+   "id": "johannesburg-za",
+   "name": "Johannesburg",
+   "country": "ZA",
+   "country_name": "South Africa",
+   "airports": [
+    "JNB"
+   ],
+   "airport": "JNB",
+   "hotel_query": "Johannesburg, South Africa",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "durban-za",
+   "name": "Durban",
+   "country": "ZA",
+   "country_name": "South Africa",
+   "airports": [
+    "DUR"
+   ],
+   "airport": "DUR",
+   "hotel_query": "Durban, South Africa",
+   "moods": [
+    "beach"
+   ]
+  },
+  {
+   "id": "lusaka-zm",
+   "name": "Lusaka",
+   "country": "ZM",
+   "country_name": "Zambia",
+   "airports": [
+    "LUN"
+   ],
+   "airport": "LUN",
+   "hotel_query": "Lusaka, Zambia",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "livingstone-zm",
+   "name": "Livingstone",
+   "country": "ZM",
+   "country_name": "Zambia",
+   "airports": [
+    "LVI"
+   ],
+   "airport": "LVI",
+   "hotel_query": "Livingstone, Zambia",
+   "moods": [
+    "culture",
+    "mountains"
+   ]
+  },
+  {
+   "id": "south-luangwa-zm",
+   "name": "South Luangwa",
+   "country": "ZM",
+   "country_name": "Zambia",
+   "airports": [
+    "MFU"
+   ],
+   "airport": "MFU",
+   "hotel_query": "South Luangwa, Zambia",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "victoria-falls-zw",
+   "name": "Victoria Falls",
+   "country": "ZW",
+   "country_name": "Zimbabwe",
+   "airports": [
+    "VFA"
+   ],
+   "airport": "VFA",
+   "hotel_query": "Victoria Falls, Zimbabwe",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "harare-zw",
+   "name": "Harare",
+   "country": "ZW",
+   "country_name": "Zimbabwe",
+   "airports": [
+    "HRE"
+   ],
+   "airport": "HRE",
+   "hotel_query": "Harare, Zimbabwe",
+   "moods": [
+    "city"
+   ]
+  },
+  {
+   "id": "bulawayo-zw",
+   "name": "Bulawayo",
+   "country": "ZW",
+   "country_name": "Zimbabwe",
+   "airports": [
+    "BUQ"
+   ],
+   "airport": "BUQ",
+   "hotel_query": "Bulawayo, Zimbabwe",
+   "moods": [
+    "culture"
+   ]
+  },
+  {
+   "id": "hong-kong-hk",
+   "name": "Hong Kong",
+   "country": "HK",
+   "country_name": "Hong Kong",
+   "airports": [
+    "HKG"
+   ],
+   "airport": "HKG",
+   "hotel_query": "Hong Kong, Hong Kong",
+   "moods": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "id": "lantau-hk",
+   "name": "Lantau",
+   "country": "HK",
+   "country_name": "Hong Kong",
+   "airports": [
+    "HKG"
+   ],
+   "airport": "HKG",
+   "hotel_query": "Lantau, Hong Kong",
+   "moods": [
+    "mountains",
+    "beach"
+   ]
+  }
+ ]
+}
