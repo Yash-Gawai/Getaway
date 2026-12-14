@@ -1,0 +1,5 @@
+{
+  "_note": "Validity needed beyond the return date, in months. Countries without a verified row use the conservative default.",
+  "default_months_after_return": 6,
+  "rules": []
+}

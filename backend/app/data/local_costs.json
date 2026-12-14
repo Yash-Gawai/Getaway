@@ -1,0 +1,36 @@
+{
+  "_note": "SAMPLE per-person estimates for 5 nights. daily_inr is per day.",
+  "costs": {
+    "dad": {
+      "daily_inr": 2000,
+      "transfers_inr": 1200,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 3200
+    },
+    "hkt": {
+      "daily_inr": 2400,
+      "transfers_inr": 1500,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 2800
+    },
+    "dps": {
+      "daily_inr": 2000,
+      "transfers_inr": 1400,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 3000
+    },
+    "lgk": {
+      "daily_inr": 2200,
+      "transfers_inr": 1200,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 2800
+    },
+    "pkr": {
+      "daily_inr": 1600,
+      "transfers_inr": 900,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 2400
+    }
+  },
+  "forex_markup_max": 0.04
+}

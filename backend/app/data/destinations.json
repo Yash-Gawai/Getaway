@@ -1,0 +1,63 @@
+{
+  "_note": "v1 candidate list. Pick the final 10-15 in the data spike by data quality, not popularity.",
+  "destinations": [
+    {
+      "id": "dad",
+      "name": "Da Nang",
+      "country": "VN",
+      "country_name": "Vietnam",
+      "airport": "DAD",
+      "hotel_query": "Da Nang, Vietnam",
+      "moods": [
+        "beach",
+        "food",
+        "culture"
+      ]
+    },
+    {
+      "id": "hkt",
+      "name": "Phuket",
+      "country": "TH",
+      "country_name": "Thailand",
+      "airport": "HKT",
+      "hotel_query": "Phuket, Thailand",
+      "moods": [
+        "beach"
+      ]
+    },
+    {
+      "id": "dps",
+      "name": "Bali",
+      "country": "ID",
+      "country_name": "Indonesia",
+      "airport": "DPS",
+      "hotel_query": "Bali, Indonesia",
+      "moods": [
+        "beach",
+        "culture"
+      ]
+    },
+    {
+      "id": "lgk",
+      "name": "Langkawi",
+      "country": "MY",
+      "country_name": "Malaysia",
+      "airport": "LGK",
+      "hotel_query": "Langkawi, Malaysia",
+      "moods": [
+        "beach"
+      ]
+    },
+    {
+      "id": "pkr",
+      "name": "Pokhara",
+      "country": "NP",
+      "country_name": "Nepal",
+      "airport": "PKR",
+      "hotel_query": "Pokhara, Nepal",
+      "moods": [
+        "mountains"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "_note": "SAMPLE values for layout. Replace with the prepared monthly table. hard_warning removes the destination for that month.",
+  "seasons": {
+    "dad": {
+      "1": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "shoulder"
+      },
+      "10": {
+        "season": "low",
+        "hard_warning": "Typhoon season"
+      },
+      "12": {
+        "season": "low"
+      }
+    },
+    "hkt": {
+      "1": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "dps": {
+      "1": {
+        "season": "low"
+      },
+      "3": {
+        "season": "low"
+      },
+      "12": {
+        "season": "low"
+      }
+    },
+    "lgk": {
+      "1": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "pkr": {
+      "1": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "7": {
+        "season": "low",
+        "hard_warning": "Peak monsoon"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    }
+  }
+}
