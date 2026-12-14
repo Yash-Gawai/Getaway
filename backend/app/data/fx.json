@@ -1,0 +1,6 @@
+{
+  "_note": "SAMPLE rate. Replace with a daily feed before launch (e.g. RBI reference rate). The engine works in INR and converts at the edges.",
+  "usd_inr": 92.86,
+  "as_of": "2026-12-04",
+  "source": "https://www.poundsterlinglive.com/data/currencies/usd-pairs/USDINR-exchange-rate/history/2026"
+}

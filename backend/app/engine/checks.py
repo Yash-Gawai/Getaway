@@ -141,13 +141,13 @@ def rooms_needed(people: int) -> int:
 
 def qualifying_hotels(offers: list[HotelOffer], req: TripRequest) -> list[HotelPick]:
     keep = [
-        HotelPick(name=o.name, total_inr=o.total_inr, rating=o.rating, reviews=o.reviews, hotel_class=o.hotel_class)
+        HotelPick(name=o.name, total=o.total_inr, rating=o.rating, reviews=o.reviews, hotel_class=o.hotel_class)
         for o in offers
         if o.total_inr and o.rating is not None and o.rating >= req.min_hotel_rating
         and (o.reviews or 0) >= MIN_HOTEL_REVIEWS
         and (req.min_hotel_class == 0 or (o.hotel_class or 0) >= req.min_hotel_class)
     ]
-    return sorted(keep, key=lambda h: h.total_inr)
+    return sorted(keep, key=lambda h: h.total)
 
 
 def check_hotels(picks: list[HotelPick], req: TripRequest) -> Check:
@@ -161,4 +161,4 @@ def check_hotels(picks: list[HotelPick], req: TripRequest) -> Check:
 def hotel_share_range(picks: list[HotelPick], req: TripRequest) -> tuple[int, int]:
     rooms = rooms_needed(req.people)
     share = lambda total: round(total * rooms / req.people / 100) * 100
-    return share(picks[0].total_inr), share(picks[min(4, len(picks) - 1)].total_inr)
+    return share(picks[0].total), share(picks[min(4, len(picks) - 1)].total)

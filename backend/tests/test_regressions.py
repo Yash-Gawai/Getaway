@@ -36,7 +36,8 @@ def make_data(**override) -> Data:
     costs = {k: {"daily_inr": 2000, "transfers_inr": 1200, "insurance_inr": 600, "bag_estimate_inr": 3200} for k in ("dad", "hkt", "lgk")}
     d = Data(destinations=dests, visa_rules=rules, passport_rules={"default_months_after_return": 6, "rules": []}, seasons=seasons,
              hubs={"BKK": {"last_verified": VERIFIED, "airside_transit_ok": ["IN", "GB", "SG"]}},
-             local_costs={"costs": costs, "forex_markup_max": 0.04})
+             local_costs={"costs": costs, "forex_markup_max": 0.04},
+             fx={"usd_inr": 90.0, "as_of": "2026-12-04", "source": "https://example.com/fx"})
     for k, v in override.items():
         setattr(d, k, v)
     return d
@@ -73,7 +74,7 @@ class Hotels:
 
 def req(depart=date(2027, 3, 6), ret=date(2027, 3, 11), groups=None, **kw) -> TripRequest:
     groups = groups or [TravellerGroup(passport="IN", count=4, passport_expiry=date(2029, 3, 14))]
-    return TripRequest(depart=depart, return_date=ret, budget_inr=kw.pop("budget", 50000), travellers=groups, today=TODAY, **kw)
+    return TripRequest(depart=depart, return_date=ret, budget=kw.pop("budget", 50000), travellers=groups, today=TODAY, **kw)
 
 
 def excluded(resp, dest_id):
@@ -289,3 +290,30 @@ def test_passport_without_any_rule_excludes_trip():
               TravellerGroup(passport="ZZ", count=1, passport_expiry=date(2030, 1, 1))]
     resp = search(req(groups=groups), make_data(), Fares(), Hotels(), NOW)
     assert not resp.trips and all("ZZ" in e.reason for e in resp.exclusions if e.destination_id != "lgk")
+
+
+# ---------- currency ----------
+
+def test_usd_budget_matches_inr_budget():
+    inr = search(req(budget=50000), make_data(), Fares(), Hotels(), NOW)
+    usd = search(req(budget=50000 / 90, currency="USD"), make_data(), Fares(), Hotels(), NOW)
+    assert [t.destination_id for t in inr.trips] == [t.destination_id for t in usd.trips]
+    assert usd.currency == "USD" and usd.fx.usd_inr == 90.0
+
+
+def test_usd_response_amounts_converted():
+    inr = search(req(), make_data(), Fares(), Hotels(), NOW).trips[0]
+    usd = search(req(budget=600, currency="USD"), make_data(), Fares(), Hotels(), NOW).trips[0]
+    assert usd.cost_each_high == round(inr.cost_each_high / 90)
+    assert usd.fare_price == round(inr.fare.price_inr / 90) and usd.fare.price_inr == inr.fare.price_inr
+    assert usd.hotels[0].total == round(inr.hotels[0].total / 90)
+
+
+def test_usd_total_budget_split_per_person():
+    r = req(budget=2000, currency="USD", budget_basis="total")
+    assert r.budget_each_inr(90.0) == 2000 * 90 / 4
+
+
+def test_budget_exclusion_message_uses_request_currency():
+    resp = search(req(budget=300, currency="USD"), make_data(), Fares(), Hotels(), NOW)
+    assert any(e.check == "budget" and e.reason.count("$") == 2 for e in resp.exclusions)

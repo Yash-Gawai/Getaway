@@ -10,7 +10,7 @@ from datetime import date, datetime, timezone
 
 from app.data_loader import Data
 from app.engine import checks as C
-from app.models import Check, CostLine, Exclusion, SearchResponse, Trip, TripRequest
+from app.models import Check, CostLine, Exclusion, Fx, SearchResponse, Trip, TripRequest
 from app.providers.base import FareProvider, HotelProvider
 
 SEASON_ORDER = {
@@ -45,12 +45,22 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
     out: list[Exclusion] = []
     notes: list[str] = []
 
+    rate = float(data.fx["usd_inr"])
+    budget = req.budget_each_inr(rate)
+    fx = Fx(usd_inr=rate, as_of=data.fx["as_of"], source=data.fx["source"])
+
+    def show(inr: float) -> float:
+        """INR internally; the response uses the request's currency."""
+        return round(inr) if req.currency == "INR" else round(inr / rate)
+
+    def money(inr: float) -> str:
+        return f"₹{show(inr):,.0f}" if req.currency == "INR" else f"${show(inr):,.0f}"
+
     reentry = C.check_reentry(req)
     if reentry.status != "pass":
-        return SearchResponse(trips=[], exclusions=[], checked_at=now, notes=[reentry.reason])
+        return SearchResponse(currency=req.currency, fx=fx, trips=[], exclusions=[], checked_at=now, notes=[reentry.reason])
 
     passports = sorted({g.passport for g in req.travellers})
-    budget = req.budget_each
 
     for d in data.destinations:
         if req.mood != "any" and req.mood not in d["moods"]:
@@ -123,14 +133,17 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         elif (lo + hi) / 2 <= budget:
             status = "close"
         else:
-            exclude(Check(name="budget", status="fail", reason=f"Up to ₹{hi:,} each, over the ₹{budget:,.0f} budget."))
+            exclude(Check(name="budget", status="fail", reason=f"Up to {money(hi)} each, over the {money(budget)} budget."))
             continue
 
         reason = f"{season.capitalize()} season; {badge[0].lower() + badge[1:]}."
+        shown_lines = [CostLine(label=l.label, low=show(l.low), high=show(l.high), source=l.source) for l in lines]
+        shown_hotels = [h.model_copy(update={"total": show(h.total)}) for h in picks[:5]]
         trip = Trip(destination_id=d["id"], name=d["name"], country=d["country_name"], visa_badge=badge, season=season, reason=reason,
-                    fare=fare, cost_each_low=lo, cost_each_high=hi, budget_status=status, cost_lines=lines, hotels=picks[:5],
+                    fare=fare, fare_price=show(fare.price_inr), cost_each_low=show(lo), cost_each_high=show(hi), budget_status=status,
+                    cost_lines=shown_lines, hotels=shown_hotels,
                     checks=[c for _, c in entry] + pp + [reentry, season_check, route, hotel_check])
-        key = (0 if status == "within" else 1, SEASON_ORDER[req.season_mode].get(season, 3), hi)
+        key = (0 if status == "within" else 1, SEASON_ORDER[req.season_mode].get(season, 3), hi)  # ranks on INR
         trips.append((key, trip))
 
     trips.sort(key=lambda kt: kt[0])
@@ -138,4 +151,4 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
     chosen = within[:3] if len(within) >= 3 else (within + [t for _, t in trips if t.budget_status == "close"])[:3]
     if len(chosen) < 3:
         notes.append(f"{len(chosen)} trip{'s' if len(chosen) != 1 else ''} passed every check. We don't fill empty slots.")
-    return SearchResponse(trips=chosen, exclusions=out, checked_at=now, notes=notes)
+    return SearchResponse(currency=req.currency, fx=fx, trips=chosen, exclusions=out, checked_at=now, notes=notes)

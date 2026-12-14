@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, model_validator
 VisaType = Literal["free", "on_arrival", "evisa", "visa_required"]
 SeasonMode = Literal["best", "shoulder", "cheap_quiet"]
 CheckStatus = Literal["pass", "fail", "unknown"]
+Currency = Literal["INR", "USD"]
 
 
 MAX_GROUP = 5
@@ -36,7 +37,8 @@ class TripRequest(BaseModel):
     origin_country: str = "IN"
     depart: date
     return_date: date
-    budget_inr: int = Field(gt=0)
+    budget: float = Field(gt=0, description="In `currency`")
+    currency: Currency = "INR"
     budget_basis: Literal["each", "total"] = "each"
     travellers: list[TravellerGroup]
     mood: str = "any"
@@ -64,9 +66,9 @@ class TripRequest(BaseModel):
     def nights(self) -> int:
         return (self.return_date - self.depart).days
 
-    @property
-    def budget_each(self) -> float:
-        return self.budget_inr if self.budget_basis == "each" else self.budget_inr / self.people
+    def budget_each_inr(self, usd_inr: float) -> float:
+        amount = self.budget * (usd_inr if self.currency == "USD" else 1)
+        return amount if self.budget_basis == "each" else amount / self.people
 
 
 # ---------- provider results ----------
@@ -105,14 +107,14 @@ class Check(BaseModel):
 
 class CostLine(BaseModel):
     label: str
-    low: int
-    high: int
+    low: float
+    high: float
     source: str
 
 
 class HotelPick(BaseModel):
     name: str
-    total_inr: int
+    total: float = Field(description="One room for the stay, in the response currency")
     rating: float
     reviews: int
     hotel_class: int | None
@@ -125,9 +127,10 @@ class Trip(BaseModel):
     visa_badge: str
     season: str
     reason: str
-    fare: FareOffer
-    cost_each_low: int
-    cost_each_high: int
+    fare: FareOffer = Field(description="Provider record, always INR")
+    fare_price: float = Field(description="Return fare per person, in the response currency")
+    cost_each_low: float
+    cost_each_high: float
     budget_status: Literal["within", "close"]
     cost_lines: list[CostLine]
     hotels: list[HotelPick]
@@ -141,7 +144,15 @@ class Exclusion(BaseModel):
     reason: str
 
 
+class Fx(BaseModel):
+    usd_inr: float
+    as_of: date
+    source: str
+
+
 class SearchResponse(BaseModel):
+    currency: Currency = "INR"
+    fx: Fx | None = None
     trips: list[Trip]
     exclusions: list[Exclusion]
     checked_at: datetime

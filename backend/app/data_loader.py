@@ -34,6 +34,7 @@ class Data:
     seasons: dict
     hubs: dict
     local_costs: dict
+    fx: dict
 
     @property
     def known_passports(self) -> set[str]:
@@ -71,4 +72,5 @@ def load(base: Path = DATA_DIR) -> Data:
         seasons=_read("seasons.json", base)["seasons"],
         hubs=_read("hubs.json", base)["hubs"],
         local_costs=_read("local_costs.json", base),
+        fx=_read("fx.json", base),
     )

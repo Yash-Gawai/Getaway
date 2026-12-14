@@ -28,7 +28,7 @@ Phase 2 of the PRD, **data feasibility**: the engine, tests and spike are built;
 1. Run the spike for 2–3 date windows and answer the questions in `spike_out/summary.json`.
 2. Verify entry rules on official sites for the first 10–15 destinations and add them to `visa_rules.json` with a `last_verified` date. The dataset layer (`visa_dataset.json`) supplies the starting point but is mostly unverified, so on its own it excludes trips by design.
 3. Verify transit hubs (`hubs.json`) or ship v1 with direct flights only.
-4. Replace the sample `seasons.json` and `local_costs.json`.
+4. Replace the sample `seasons.json` and `local_costs.json`, and feed `fx.json` from a daily USD/INR rate (budgets can be in INR or USD; the engine works in INR).
 5. Then start the Android app against `POST /v1/search`.
 
 ## Run the backend
