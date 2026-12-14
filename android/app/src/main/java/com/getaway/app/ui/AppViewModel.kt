@@ -68,7 +68,7 @@ class AppViewModel : ViewModel() {
     fun remove(i: Int) { if (travellers.size > 1) travellers = travellers.filterIndexed { j, _ -> j != i } }
     fun add() { if (travellers.size < MAX_GROUP) travellers = travellers + Traveller("IN") }
 
-    fun setCurrency(c: Currency) {
+    fun chooseCurrency(c: Currency) {
         if (c == currency) return
         val b = budget
         budgetText = when (c) {
@@ -78,7 +78,7 @@ class AppViewModel : ViewModel() {
         currency = c
     }
 
-    fun setBasis(b: Basis) {
+    fun chooseBasis(b: Basis) {
         if (b == basis) return
         val step = if (currency == Currency.USD) 10 else 1000
         val n = travellers.size

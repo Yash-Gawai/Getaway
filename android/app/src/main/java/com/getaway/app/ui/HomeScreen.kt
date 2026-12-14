@@ -147,7 +147,7 @@ fun HomeScreen(vm: AppViewModel) {
                     )
                     SingleChoiceSegmentedButtonRow(Modifier.width(132.dp)) {
                         Currency.values().forEachIndexed { i, cur ->
-                            SegmentedButton(selected = vm.currency == cur, onClick = { vm.setCurrency(cur) }, shape = SegmentedButtonDefaults.itemShape(i, 2)) {
+                            SegmentedButton(selected = vm.currency == cur, onClick = { vm.chooseCurrency(cur) }, shape = SegmentedButtonDefaults.itemShape(i, 2)) {
                                 Text(cur.name, fontSize = 12.sp)
                             }
                         }
@@ -155,7 +155,7 @@ fun HomeScreen(vm: AppViewModel) {
                 }
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     listOf(Basis.EACH to "Per person", Basis.TOTAL to "Total for group").forEachIndexed { i, (b, label) ->
-                        SegmentedButton(selected = vm.basis == b, onClick = { vm.setBasis(b) }, shape = SegmentedButtonDefaults.itemShape(i, 2)) {
+                        SegmentedButton(selected = vm.basis == b, onClick = { vm.chooseBasis(b) }, shape = SegmentedButtonDefaults.itemShape(i, 2)) {
                             Text(label, fontSize = 12.sp)
                         }
                     }
