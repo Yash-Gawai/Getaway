@@ -403,3 +403,19 @@ def test_usd_total_budget_split_per_person():
 def test_budget_exclusion_message_uses_request_currency():
     resp = search(req(budget=300, currency="USD"), make_data(), Fares(), Hotels(), NOW)
     assert any(e.check == "budget" and e.reason.count("$") == 2 for e in resp.exclusions)
+
+
+def test_one_place_per_country_before_repeats():
+    dests = make_data().destinations + [
+        {"id": "bkk", "name": "Bangkok", "country": "TH", "country_name": "Thailand", "airport": "BKK", "airports": ["BKK"], "hotel_query": "Bangkok", "moods": ["city"]},
+        {"id": "kbv", "name": "Krabi", "country": "TH", "country_name": "Thailand", "airport": "KBV", "airports": ["KBV"], "hotel_query": "Krabi", "moods": ["beach"]},
+    ]
+    d = make_data(destinations=dests)
+    for k in ("bkk", "kbv"):
+        d.seasons[k] = d.seasons["hkt"]
+        d.local_costs["costs"][k] = d.local_costs["costs"]["hkt"]
+    d.routes["HYD"]["routes"] += [{"iata": c, "city": c, "airlines": ["Test Air"], "status": "active"} for c in ("BKK", "KBV")]
+    resp = search(req(), d, Fares(), Hotels(), NOW)
+    ids = [t.destination_id for t in resp.trips]
+    assert ids[0] in ("dad", "hkt", "bkk", "kbv") and len(ids) == 3
+    assert "dad" in ids  # Vietnam gets a slot ahead of a second or third Thai place

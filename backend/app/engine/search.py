@@ -39,6 +39,18 @@ def _visa_badge(entry: list[tuple[int, Check]], people: int) -> tuple[str, int, 
     return badge, min(fees), max(fees)
 
 
+def _one_per_country(trips: list[Trip], data: Data) -> list[Trip]:
+    """Three cards should be three real choices: one place per country first, repeats only fill empty slots."""
+    country = {d["id"]: d["country"] for d in data.destinations}
+    seen: set[str] = set()
+    first, rest = [], []
+    for t in trips:
+        c = country.get(t.destination_id, t.destination_id)
+        (rest if c in seen else first).append(t)
+        seen.add(c)
+    return first + rest
+
+
 def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvider, now: datetime | None = None) -> SearchResponse:
     now = now or datetime.now(timezone.utc)
     today = req.today or now.date()
@@ -151,7 +163,7 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         trips.append((key, trip))
 
     trips.sort(key=lambda kt: kt[0])
-    within = [t for _, t in trips if t.budget_status == "within"]
+    within = _one_per_country([t for _, t in trips if t.budget_status == "within"], data)
     chosen = within[:3] if len(within) >= 3 else (within + [t for _, t in trips if t.budget_status == "close"])[:3]
     if len(chosen) < 3:
         notes.append(f"{len(chosen)} trip{'s' if len(chosen) != 1 else ''} passed every check. We don't fill empty slots.")
