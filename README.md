@@ -19,7 +19,11 @@ Getaway never prioritises an attractive recommendation over a trustworthy one. W
 | `backend/app/data/` | Prepared tables: destinations, hand-checked visa rules with effective dates, the visa dataset for every passport, passport validity, seasons, verified hubs, local costs. Versioned so every rule change is reviewed. |
 | `backend/tests/` | Regression cases from the PRD. They must always pass. |
 | `backend/scripts/spike.py` | Live data spike against SerpApi. |
-| `android/` | Kotlin + Jetpack Compose app (next phase). |
+| `android/` | Kotlin + Jetpack Compose app, running on sample data. See `android/README.md`. |
+
+## Try the app
+
+Download [getaway-sample.apk](https://github.com/Yash-Gawai/Getaway/releases/download/sample-latest/getaway-sample.apk) on an Android 8+ phone. It runs on sample data and is rebuilt on every push to `android/`.
 
 ## Where we are
 
