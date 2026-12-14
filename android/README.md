@@ -1,19 +1,42 @@
-# Getaway Android app
+# Getaway — Android app (sample data)
 
-Kotlin + Jetpack Compose. Starts once the backend's data spike confirms the sources (see the root README).
+A working Kotlin + Jetpack Compose app that runs the trip checks on sample data, so you can use the flow end to end before the backend is live.
 
-## Plan
+## Get the app
 
-- Single-activity Compose app, Material 3, light and dark themes from the design canvas tokens (warm off-white ground, deep teal accent, Bricolage Grotesque headings, Inter body).
-- Screens: Home (request read back, travel preferences, passports), Thinking, Results (up to three cards), Trip detail (four sections, sticky price bar), Settings.
-- Networking: Retrofit or Ktor client calling `POST /v1/search`; kotlinx.serialization models mirrored from `backend/app/models.py`.
-- State: ViewModel + StateFlow per screen; no business rules in the app.
-- "Check live flight price" and "Find hotels" open external links; the tap is the success event.
-- Minimum SDK 26, target the latest stable SDK.
+- **Phone:** open the repo's Releases page and download `getaway-sample.apk` from **Getaway sample app (latest build)**. Allow installs from your browser when Android asks. Needs Android 8 or newer.
+- Every push that changes `android/` rebuilds it (GitHub Actions, `.github/workflows/android.yml`). Each build is signed with a fresh debug key, so uninstall the old one before installing a new build.
+- **Android Studio:** open the `android/` folder and run `app`. From a terminal: `./gradlew assembleDebug` (JDK 17).
 
-## Home screen inputs (match the prototype)
+## What works
 
-- Every field the parser fills can be edited: depart and return dates (date pickers), budget amount, each or total, and travellers.
-- Budget currency: ₹ INR or $ USD. Send `budget` + `currency` to `/v1/search`; show amounts in the currency the response returns, with its `fx` rate and date.
-- Passport picker per traveller: every country in the visa dataset (197), searchable. A passport with no verified rule still searches; the backend excludes trips with an honest "no verified entry rule" reason.
-- Find is disabled when return isn't after departure, departure isn't after today, the trip is over 14 nights, or the budget is empty.
+- Dates with date pickers. Trips run 1–14 nights and must leave after today.
+- Budget in ₹ INR or $ USD, per person or total. Every amount follows the chosen currency, using a sample dated rate.
+- Up to 5 travellers, each with their own passport (all 197 in the visa dataset, searchable). Non-Indian passports confirm they can re-enter India.
+- Hotel rating 4.0+/4.5+, hotel class, and checked bag, under Travel preferences.
+- Results: up to 3 trips, never padded. Each card shows cost range, visa badge for the whole group, season and why it fits. Fewer than 3 come with the reason; none comes with one change to try.
+- Surprise me, trip detail (entry rules per passport, passport validity, route, season, cost breakdown, hotels, day sketch), and a link to Google Flights.
+- Light and dark theme, following the phone.
+
+## Rules it keeps
+
+Same as the backend: an unknown entry rule means the trip is left out. That covers any passport without a sample rule (only India, UK and Singapore have them) and an e-visa that can't arrive before departure. Costs use the upper estimate against the budget.
+
+## Design
+
+The look follows the premium redesign from Dec 2026: serif headings, warm canvas, teal and mint, small destination illustrations. It shows the essential inputs first, with preferences tucked away, and leads with cost on cards. We didn't take its single passport, INR-only budget, hostel/villa stays, flat ±% cost range, or "verify" badges on unverified trips, because they conflict with the product rules above.
+
+## Layout
+
+```
+app/src/main/java/com/getaway/app/
+  engine/Engine.kt        trip checks: entry, re-entry, dates, hotels, budget, ranking
+  data/SampleData.kt      7 destinations, sample visa rules, sample fx rate
+  data/Countries.kt       197 passports
+  ui/                     Home, Thinking, Results, Detail, theme, components
+app/src/test/.../EngineTest.kt   regression cases (run in CI)
+```
+
+## Next
+
+Swap `SampleData` for calls to `POST /v1/search` on the backend: same request fields (`budget`, `currency`, `travellers[]`, dates, hotel filters, `checked_bag`). Then show the response's `fx` and `checked_at`.
