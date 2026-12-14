@@ -49,6 +49,12 @@ class TripRequest(BaseModel):
     checked_bag: bool = True
     min_hotel_rating: float = Field(default=4.0, ge=4.0, le=5.0)
     min_hotel_class: int = Field(default=0, ge=0, le=5)
+    # Places the user never wants suggested again (kept on their device; sent with every search).
+    been_to: list[str] = Field(default_factory=list, max_length=600, description="Place ids marked 'been there'.")
+    not_interested: list[str] = Field(default_factory=list, max_length=600, description="Place ids marked 'not for me'.")
+    # Results come 3 at a time; "show more" asks for the next page with offset 3, 6, ...
+    offset: int = Field(default=0, ge=0, le=300)
+    limit: int = Field(default=3, ge=1, le=3)
     today: date | None = Field(default=None, description="Override for tests; defaults to the server's date.")
 
     @model_validator(mode="after")
@@ -160,3 +166,6 @@ class SearchResponse(BaseModel):
     exclusions: list[Exclusion]
     checked_at: datetime
     notes: list[str] = Field(default_factory=list)
+    total_fits: int = 0
+    has_more: bool = False
+    next_offset: int | None = None

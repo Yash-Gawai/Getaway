@@ -39,4 +39,9 @@ app/src/test/.../EngineTest.kt   regression cases (run in CI)
 
 ## Next
 
-Swap `SampleData` for calls to `POST /v1/search` on the backend: same request fields (`budget`, `currency`, `travellers[]`, dates, hotel filters, `checked_bag`). Then show the response's `fx` and `checked_at`.
+Swap `SampleData` for calls to `POST /v1/search` on the backend: same request fields (`origin_airport` BLR/BOM/HYD/DEL, `budget`, `currency`, `travellers[]`, dates, hotel filters, `checked_bag`). Then show the response's `fx` and `checked_at`.
+
+To match the prototype (not built into the APK yet):
+- **Been there / Not for me** on each card and on trip detail. Keep the ids on the device (DataStore) and send them as `been_to` and `not_interested` with every search. A "Hidden places" screen lists them with Unhide. Show Undo right after hiding.
+- **Show 3 more**: call again with `offset` = `next_offset` while `has_more` is true. Never pad a page.
+- Origin picker (4 airports) and direct-only results.

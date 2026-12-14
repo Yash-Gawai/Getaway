@@ -74,12 +74,19 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         return SearchResponse(currency=req.currency, fx=fx, trips=[], exclusions=[], checked_at=now, notes=[reentry.reason])
 
 
+    been, skip = set(req.been_to), set(req.not_interested)
     for d in data.destinations:
         if req.mood != "any" and req.mood not in d["moods"]:
             continue
 
         def exclude(check: Check) -> None:
             out.append(Exclusion(destination_id=d["id"], name=d["name"], check=check.name, reason=check.reason))
+
+        # 0. hidden by the user: skipped before any check, so no search is ever spent on it
+        if d["id"] in been or d["id"] in skip:
+            exclude(Check(name="hidden", status="fail",
+                          reason="You marked this as been there." if d["id"] in been else "You asked us not to suggest this."))
+            continue
 
         # 1. direct route from the origin (table, free; the most common reason a place drops out)
         route, airport = C.check_direct_route(data.routes, req.origin_airport, d, req.depart)
@@ -164,7 +171,11 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
 
     trips.sort(key=lambda kt: kt[0])
     within = _one_per_country([t for _, t in trips if t.budget_status == "within"], data)
-    chosen = within[:3] if len(within) >= 3 else (within + [t for _, t in trips if t.budget_status == "close"])[:3]
-    if len(chosen) < 3:
+    # Everything that passes, best first: within budget (one per country before repeats), then close to budget.
+    ranked = within + [t for _, t in trips if t.budget_status == "close"]
+    chosen = ranked[req.offset:req.offset + req.limit]
+    nxt = req.offset + len(chosen)
+    if req.offset == 0 and len(chosen) < 3:
         notes.append(f"{len(chosen)} trip{'s' if len(chosen) != 1 else ''} passed every check. We don't fill empty slots.")
-    return SearchResponse(currency=req.currency, fx=fx, trips=chosen, exclusions=out, checked_at=now, notes=notes)
+    return SearchResponse(currency=req.currency, fx=fx, trips=chosen, exclusions=out, checked_at=now, notes=notes,
+                          total_fits=len(ranked), has_more=nxt < len(ranked), next_offset=nxt if nxt < len(ranked) else None)

@@ -419,3 +419,49 @@ def test_one_place_per_country_before_repeats():
     ids = [t.destination_id for t in resp.trips]
     assert ids[0] in ("dad", "hkt", "bkk", "kbv") and len(ids) == 3
     assert "dad" in ids  # Vietnam gets a slot ahead of a second or third Thai place
+
+
+# ---------- hidden places and paging ----------
+
+def _five_place_data():
+    extra = [
+        {"id": c.lower(), "name": c, "country": cc, "country_name": cc, "airport": c, "airports": [c], "hotel_query": c, "moods": ["beach"]}
+        for c, cc in (("BKK", "TH"), ("KBV", "TH"))
+    ]
+    d = make_data(destinations=make_data().destinations + extra)
+    for k in ("bkk", "kbv"):
+        d.seasons[k] = d.seasons["hkt"]
+        d.local_costs["costs"][k] = d.local_costs["costs"]["hkt"]
+    d.routes["HYD"]["routes"] += [{"iata": c, "city": c, "airlines": ["Test Air"], "status": "active"} for c in ("BKK", "KBV")]
+    return d
+
+
+def test_hidden_places_skipped_before_any_search():
+    fares, hotels = Fares(), Hotels()
+    resp = search(req(been_to=["hkt"], not_interested=["dad"]), make_data(), fares, hotels, NOW)
+    assert excluded(resp, "hkt").check == "hidden" and "been there" in excluded(resp, "hkt").reason
+    assert excluded(resp, "dad").check == "hidden" and "not to suggest" in excluded(resp, "dad").reason
+    assert not resp.trips and fares.calls == 0 and hotels.calls == 0
+
+
+def test_paging_three_at_a_time_without_padding():
+    d = _five_place_data()
+    first = search(req(), d, Fares(), Hotels(), NOW)
+    assert len(first.trips) == 3 and first.total_fits == 4 and first.has_more and first.next_offset == 3
+    second = search(req(offset=3), d, Fares(), Hotels(), NOW)
+    assert len(second.trips) == 1 and not second.has_more and second.next_offset is None
+    assert {t.destination_id for t in first.trips}.isdisjoint({t.destination_id for t in second.trips})
+
+
+def test_limit_capped_at_three():
+    import pytest
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        req(limit=4)
+
+
+def test_hiding_a_place_lets_the_next_one_in():
+    d = _five_place_data()
+    before = [t.destination_id for t in search(req(), d, Fares(), Hotels(), NOW).trips]
+    after = [t.destination_id for t in search(req(not_interested=[before[0]]), d, Fares(), Hotels(), NOW).trips]
+    assert before[0] not in after and len(after) == 3
