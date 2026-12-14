@@ -16,9 +16,13 @@ SeasonMode = Literal["best", "shoulder", "cheap_quiet"]
 CheckStatus = Literal["pass", "fail", "unknown"]
 
 
+MAX_GROUP = 5
+
+
 class TravellerGroup(BaseModel):
-    passport: str = Field(description="ISO 3166-1 alpha-2 code of the passport, e.g. IN, GB, SG")
-    count: int = Field(ge=1, le=8)
+    """Travellers who share a passport and its details. Send count=1 per person when details differ."""
+    passport: str = Field(pattern=r"^[A-Z]{2}$", description="ISO 3166-1 alpha-2 code of the passport, e.g. IN, GB, US")
+    count: int = Field(ge=1, le=MAX_GROUP)
     passport_expiry: date | None = Field(
         default=None, description="Earliest expiry in this group. Month-only input is sent as the 1st."
     )
@@ -48,6 +52,8 @@ class TripRequest(BaseModel):
             raise ValueError("return_date must be after depart")
         if not self.travellers:
             raise ValueError("at least one traveller group is required")
+        if self.people > MAX_GROUP:
+            raise ValueError(f"groups are limited to {MAX_GROUP} travellers")
         return self
 
     @property

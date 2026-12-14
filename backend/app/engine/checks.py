@@ -47,7 +47,8 @@ def _d(value: str | None) -> date | None:
 
 def rule_in_force(rules: list[dict], passport: str, country: str, entry: date) -> dict | None:
     """The rule for this passport and country whose period covers the entry date."""
-    for r in rules:
+    candidates = rules.pair(passport, country) if hasattr(rules, "pair") else rules
+    for r in candidates:
         if r["passport"] != passport or r["country"] != country:
             continue
         start, end = _d(r.get("valid_from")), _d(r.get("valid_until"))

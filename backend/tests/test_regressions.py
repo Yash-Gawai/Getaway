@@ -254,7 +254,38 @@ def test_unverified_dataset_rule_is_unknown():
     assert C.check_entry(data.visa_rules, "IN", "ID", req(), TODAY).status == "unknown"
 
 
-def test_dataset_covers_v1_and_v11_passports():
+def test_dataset_covers_any_passport():
     data = data_loader.load()
-    for p in ("IN", "GB", "SG"):
+    assert len(data.known_passports) >= 190
+    for p in ("IN", "GB", "SG", "US", "AU", "AE", "NG"):
         assert C.rule_in_force(data.visa_rules, p, "TH", date(2027, 3, 6)) is not None
+
+
+# ---------- group size and passports ----------
+
+import pytest
+from pydantic import ValidationError
+
+
+def test_five_travellers_each_with_own_passport():
+    groups = [TravellerGroup(passport=p, count=1, passport_expiry=date(2030, 1, 1)) for p in ("IN", "GB", "SG", "IN", "SG")]
+    resp = search(req(groups=groups), make_data(), Fares(), Hotels(), NOW)
+    dad = next(t for t in resp.trips if t.destination_id == "dad")
+    assert dad.visa_badge.startswith("e-Visa for 2 of 5")
+
+
+def test_group_over_five_rejected():
+    with pytest.raises(ValidationError):
+        req(groups=[TravellerGroup(passport="IN", count=3), TravellerGroup(passport="GB", count=3)])
+
+
+def test_bad_passport_code_rejected():
+    with pytest.raises(ValidationError):
+        TravellerGroup(passport="India", count=1)
+
+
+def test_passport_without_any_rule_excludes_trip():
+    groups = [TravellerGroup(passport="IN", count=1, passport_expiry=date(2030, 1, 1)),
+              TravellerGroup(passport="ZZ", count=1, passport_expiry=date(2030, 1, 1))]
+    resp = search(req(groups=groups), make_data(), Fares(), Hotels(), NOW)
+    assert not resp.trips and all("ZZ" in e.reason for e in resp.exclusions if e.destination_id != "lgk")

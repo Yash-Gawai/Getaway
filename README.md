@@ -16,7 +16,7 @@ Getaway never prioritises an attractive recommendation over a trustworthy one. W
 | Folder | What |
 | --- | --- |
 | `backend/` | Python (FastAPI) feasibility engine and API. Holds all third-party keys. |
-| `backend/app/data/` | Prepared tables: destinations, visa rules with effective dates, passport validity, seasons, verified hubs, local costs. Versioned so every rule change is reviewed. |
+| `backend/app/data/` | Prepared tables: destinations, hand-checked visa rules with effective dates, the visa dataset for every passport, passport validity, seasons, verified hubs, local costs. Versioned so every rule change is reviewed. |
 | `backend/tests/` | Regression cases from the PRD. They must always pass. |
 | `backend/scripts/spike.py` | Live data spike against SerpApi. |
 | `android/` | Kotlin + Jetpack Compose app (next phase). |

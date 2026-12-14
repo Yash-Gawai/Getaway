@@ -4,10 +4,10 @@ Source: https://datahub.io/visa-requirements/visa-requirements-dataset
 Data licence: CC BY 4.0. Base matrix from Passport Index (taken 2026-02-17), which
 its maintainers describe as unverified; a few rows carry a `verified` date.
 
-Rows land in app/data/visa_dataset.json for the passports Getaway supports. The
-engine reads hand-checked rules (visa_rules.json) first, so they override this
-layer. A dataset row counts as verified only if it carries a `verified` date, and
-that date still has to be within 90 days of the search to pass.
+Copies every passport x destination row to app/data/visa_dataset.csv and records
+its checksum in visa_dataset_meta.json. The loader turns rows into engine rules;
+hand-checked rules (visa_rules.json) override them. A dataset row counts as
+verified only if it carries a `verified` date within 90 days of the search.
 
     python -m scripts.import_visa_dataset path/to/visa-requirements.csv
 """
@@ -19,39 +19,22 @@ import json
 import sys
 from pathlib import Path
 
-PASSPORTS = ["IN", "GB", "SG"]  # v1 + v1.1; add more as users need them
 SOURCE_PAGE = "https://datahub.io/visa-requirements/visa-requirements-dataset"
-TYPE_MAP = {"visa_free": "free", "visa_on_arrival": "on_arrival", "evisa": "evisa", "eta": "evisa",
-            "visa_required": "visa_required", "no_admission": "visa_required"}
-OUT = Path(__file__).resolve().parents[1] / "app" / "data" / "visa_dataset.json"
+COLUMNS = ["passport", "destination", "requirement", "max_stay_days", "verified", "source"]
+DATA = Path(__file__).resolve().parents[1] / "app" / "data"
 
 
 def main(csv_path: str) -> None:
     raw = Path(csv_path).read_bytes()
     rows = list(csv.DictReader(raw.decode("utf-8").splitlines()))
-    rules = []
-    for r in rows:
-        if r["passport"] not in PASSPORTS:
-            continue
-        rules.append({
-            "passport": r["passport"], "country": r["destination"], "type": TYPE_MAP[r["requirement"]],
-            "dataset_requirement": r["requirement"],
-            "max_stay_days": int(r["max_stay_days"]) if r["max_stay_days"] else None,
-            "valid_from": None, "valid_until": None,
-            "processing_working_days_max": 0 if r["requirement"] in ("visa_free", "visa_on_arrival") else None,
-            "fee_inr": None,
-            "source_url": r["source"] or SOURCE_PAGE,
-            "source_type": "dataset (CC BY 4.0)",
-            "last_verified": r["verified"] or None,
-        })
-    OUT.write_text(json.dumps({
-        "_note": "Base layer from the visa-requirements dataset (CC BY 4.0). Unverified unless last_verified is set; hand-checked rules in visa_rules.json override it.",
-        "source_page": SOURCE_PAGE,
-        "source_sha256": hashlib.sha256(raw).hexdigest(),
-        "passports": PASSPORTS,
-        "rules": rules,
-    }, indent=1), encoding="utf-8")
-    print(f"wrote {len(rules)} rules for {', '.join(PASSPORTS)} to {OUT}")
+    if not rows or list(rows[0].keys()) != COLUMNS:
+        raise SystemExit(f"unexpected columns: {list(rows[0].keys()) if rows else 'empty file'}")
+    (DATA / "visa_dataset.csv").write_bytes(raw)
+    (DATA / "visa_dataset_meta.json").write_text(json.dumps({
+        "source_page": SOURCE_PAGE, "licence": "CC BY 4.0", "sha256": hashlib.sha256(raw).hexdigest(),
+        "rows": len(rows), "passports": len({r["passport"] for r in rows}),
+    }, indent=2), encoding="utf-8")
+    print(f"copied {len(rows)} rows for {len({r['passport'] for r in rows})} passports")
 
 
 if __name__ == "__main__":

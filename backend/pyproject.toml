@@ -24,4 +24,4 @@ build-backend = "setuptools.build_meta"
 packages = ["app", "app.engine", "app.providers"]
 
 [tool.setuptools.package-data]
-app = ["data/*.json"]
+app = ["data/*.json", "data/*.csv"]
