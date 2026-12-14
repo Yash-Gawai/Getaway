@@ -26,7 +26,8 @@ def _read(name: str, base: Path) -> dict:
 def load(base: Path = DATA_DIR) -> Data:
     return Data(
         destinations=_read("destinations.json", base)["destinations"],
-        visa_rules=_read("visa_rules.json", base)["rules"],
+        # Hand-checked rules first: rule_in_force returns the first row covering the entry date.
+        visa_rules=_read("visa_rules.json", base)["rules"] + _read("visa_dataset.json", base)["rules"],
         passport_rules=_read("passport_rules.json", base),
         seasons=_read("seasons.json", base)["seasons"],
         hubs=_read("hubs.json", base)["hubs"],

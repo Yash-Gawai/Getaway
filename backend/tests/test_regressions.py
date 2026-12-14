@@ -236,3 +236,25 @@ def test_cost_lines_add_up():
     t = search(req(), make_data(), Fares(), Hotels(), NOW).trips[0]
     assert t.cost_each_low == sum(l.low for l in t.cost_lines)
     assert t.cost_each_high == sum(l.high for l in t.cost_lines)
+
+
+# ---------- visa data layers ----------
+
+def test_hand_checked_rule_overrides_dataset():
+    data = data_loader.load()
+    # The dataset says visa-free for IN->MY with no end date; the hand-checked rule ends it on 31 Dec 2026.
+    assert any(r["source_type"].startswith("dataset") and r["passport"] == "IN" and r["country"] == "MY" for r in data.visa_rules)
+    assert C.rule_in_force(data.visa_rules, "IN", "MY", date(2027, 1, 20))["type"] == "visa_required"
+
+
+def test_unverified_dataset_rule_is_unknown():
+    data = data_loader.load()
+    r = C.rule_in_force(data.visa_rules, "IN", "ID", date(2027, 3, 6))
+    assert r["source_type"].startswith("dataset") and r["last_verified"] is None
+    assert C.check_entry(data.visa_rules, "IN", "ID", req(), TODAY).status == "unknown"
+
+
+def test_dataset_covers_v1_and_v11_passports():
+    data = data_loader.load()
+    for p in ("IN", "GB", "SG"):
+        assert C.rule_in_force(data.visa_rules, p, "TH", date(2027, 3, 6)) is not None

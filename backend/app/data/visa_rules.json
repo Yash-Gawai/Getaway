@@ -1,5 +1,5 @@
 {
-  "_note": "One row per passport x destination country x period. A row with last_verified null is unknown and excludes the trip. Rows from news must be confirmed on the official site before launch.",
+  "_note": "Hand-checked rules. They override the dataset layer (visa_dataset.json). One row per passport x destination country x period; rows from news must be confirmed on the official site before launch.",
   "rules": [
     {
       "passport": "IN",
@@ -38,45 +38,6 @@
       "source_type": "secondary, quoting the Vietnam embassy in New Delhi",
       "last_verified": "2026-12-12",
       "notes": "Immigration department says 3 working days; embassy says 5-30. v1 uses 30. Fee to confirm on the official portal."
-    },
-    {
-      "passport": "IN",
-      "country": "TH",
-      "type": "free",
-      "valid_from": null,
-      "valid_until": null,
-      "processing_working_days_max": 0,
-      "fee_inr": 0,
-      "source_url": null,
-      "source_type": null,
-      "last_verified": null,
-      "notes": "TO VERIFY"
-    },
-    {
-      "passport": "IN",
-      "country": "ID",
-      "type": "on_arrival",
-      "valid_from": null,
-      "valid_until": null,
-      "processing_working_days_max": 0,
-      "fee_inr": null,
-      "source_url": null,
-      "source_type": null,
-      "last_verified": null,
-      "notes": "TO VERIFY"
-    },
-    {
-      "passport": "IN",
-      "country": "NP",
-      "type": "free",
-      "valid_from": null,
-      "valid_until": null,
-      "processing_working_days_max": 0,
-      "fee_inr": 0,
-      "source_url": null,
-      "source_type": null,
-      "last_verified": null,
-      "notes": "TO VERIFY"
     }
   ]
 }

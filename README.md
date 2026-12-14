@@ -26,7 +26,7 @@ Getaway never prioritises an attractive recommendation over a trustworthy one. W
 Phase 2 of the PRD, **data feasibility**: the engine, tests and spike are built; the tables need real, verified data.
 
 1. Run the spike for 2–3 date windows and answer the questions in `spike_out/summary.json`.
-2. Fill `visa_rules.json` from official sources for the first 10–15 destinations, with `last_verified` dates. Rows without a date exclude the trip by design.
+2. Verify entry rules on official sites for the first 10–15 destinations and add them to `visa_rules.json` with a `last_verified` date. The dataset layer (`visa_dataset.json`) supplies the starting point but is mostly unverified, so on its own it excludes trips by design.
 3. Verify transit hubs (`hubs.json`) or ship v1 with direct flights only.
 4. Replace the sample `seasons.json` and `local_costs.json`.
 5. Then start the Android app against `POST /v1/search`.
@@ -45,3 +45,7 @@ python -m scripts.spike --depart 2027-03-06 --return 2027-03-11
 ```
 
 Each spike run uses 2 SerpApi searches per destination (cached for 6 hours). The free tier is 250 searches a month.
+
+## Data credits
+
+Base entry-rule layer: [visa-requirements dataset](https://datahub.io/visa-requirements/visa-requirements-dataset), CC BY 4.0, built on Passport Index data. Refresh with `python -m scripts.import_visa_dataset <csv>`.
