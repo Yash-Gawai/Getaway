@@ -5,7 +5,8 @@ Travel plan decider for weak passport users.
 An Android app that returns up to three trips you can actually take from your city: a fare and total cost inside budget, entry rules that fit the travel dates for every passport in the group, and a season worth going in.
 
 - PRD v2: https://claude.ai/artifact/TuuwRJsMuY8gNprTEh8rsN
-- Designs and clickable prototype: https://claude.ai/artifact/85B1oUazv29MbTT2FqHvJh
+- Designs and clickable prototype: https://claude.ai/artifact/85B1oUazv29MbTT2FqHvJh (copy in `design/prototype/`)
+- Handoff, state and backlog: `docs/HANDOFF.md`; working rules: `CLAUDE.md`
 
 ## Product rule
 
@@ -23,14 +24,14 @@ Getaway never prioritises an attractive recommendation over a trustworthy one. W
 
 ## Try the app
 
-Download [getaway-sample.apk](https://github.com/Yash-Gawai/Getaway/releases/download/sample-latest/getaway-sample.apk) on an Android 8+ phone. It runs on sample data and is rebuilt on every push to `android/`.
+Download [getaway-sample.apk](https://github.com/Yash-Gawai/Getaway/releases/download/sample-latest/getaway-sample.apk) on an Android 8+ phone. It runs on sample data and is older than the prototype (see `docs/HANDOFF.md`). New APKs are built only when the `Android APK` workflow is run by hand.
 
 ## Where we are
 
 Phase 2 of the PRD, **data feasibility**: the engine, tests and spike are built; the tables need real, verified data.
 
 1. Run the spike for 2–3 date windows and answer the questions in `spike_out/summary.json`.
-2. Verify entry rules on official sites for the first 10–15 destinations and add them to `visa_rules.json` with a `last_verified` date. The dataset layer (`visa_dataset.json`) supplies the starting point but is mostly unverified, so on its own it excludes trips by design.
+2. Verify entry rules on official sites for the first 10–15 destinations and add them to `visa_rules.json` with a `last_verified` date. The dataset layer (`visa_dataset.csv`) supplies the starting point but is mostly unverified, so on its own it excludes trips by design.
 3. MVP ships with direct flights only, from Bengaluru, Mumbai, Hyderabad or Delhi. `direct_routes.json` comes from each airport's Wikipedia airline table (read 7–14 Dec 2026): about 114 of the 527 places have a direct flight from at least one origin. Re-check it against airline schedules before launch; seasonal and unsourced rows already count as unknown. The catalog is edited in `places_src.txt` and rebuilt with `python scripts/build_places.py airports.csv` (OurAirports), which checks every airport code.
 4. Replace the sample `seasons.json` and `local_costs.json`, and feed `fx.json` from a daily USD/INR rate (budgets can be in INR or USD; the engine works in INR).
 5. Then start the Android app against `POST /v1/search`.

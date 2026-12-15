@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getaway — clickable prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0E5A57}a:hover{color:#0A4240}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #0E5A57;outline-offset:2px}
+@keyframes gw-spin{to{transform:rotate(360deg)}}
+@keyframes gw-pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes gw-rise{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes gw-shimmer{to{background-position-x:-200%}}
+.gw-spin{animation:gw-spin .9s linear infinite}
+.gw-orbit{animation:gw-spin 5s linear infinite}
+.gw-pop{animation:gw-pop .45s ease-out}
+.gw-rise{animation:gw-rise .3s ease-out}
+.gw-sk{height:12px;border-radius:12px;background:linear-gradient(90deg,#EFEAE1 25%,#E4DED3 50%,#EFEAE1 75%);background-size:200% 100%;animation:gw-shimmer 1.3s infinite}
+.gw-card{transition:transform .15s,box-shadow .15s}
+.gw-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,26,23,.10)}
+.gw-scroll::-webkit-scrollbar{display:none}
+.gw-scroll>*{flex-shrink:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F6F3EE; color: #1B1A17; font-family: Inter, system-ui, sans-serif">
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+  <div class="gw-rise" style="height: 844px; display: flex; flex-direction: column">
+    <div class="gw-scroll" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="display: grid; place-items: center; width: 32px; height: 32px; border-radius: 12px 12px 12px 4px; background: #0E5A57; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15.5v-2L13 8.5V3.8a1.5 1.5 0 0 0-3 0v4.7L2 13.5v2l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.2l-2-1.5V13z"/></svg></span>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Getaway</span>
+        </div>
+        <span style="padding: 5px 10px; border-radius: 999px; background: #F1EDE5; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #5F5B53">SAMPLE DATA</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">YOUR NEXT ESCAPE STARTS HERE</span>
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 1.06; font-weight: 700; letter-spacing: -0.03em">Where can we <span style="color: #0E5A57">actually</span> go?</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #4A463F">Up to 3 trips your whole group can take: inside budget, entry rules that fit the dates, a good season.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #EFEAE1">
+        <span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E5A57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><strong style="font-size: 13px; font-weight: 600">Flying from</strong><span style="font-size: 12px; color: #5F5B53">· direct flights only for now</span></span>
+        <div role="group" aria-label="Departure airport" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: #E2DCCF">
+          <sc-for list="{{origins}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 34px; border: 0; border-radius: 8px; background: {{o.bg}}; font: {{o.weight}} 12px Inter, sans-serif; color: #1B1A17">{{o.label}}</button></sc-for>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="How to enter your trip" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #E9E4DA">
+        <button role="tab" aria-selected="{{isQuick}}" onClick="{{setQuick}}" style="height: 36px; border: 0; border-radius: 9px; background: {{quickBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Quick details</button>
+        <button role="tab" aria-selected="{{isWords}}" onClick="{{setWords}}" style="height: 36px; border: 0; border-radius: 9px; background: {{wordsBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Describe it ✦</button>
+      </div>
+
+      <sc-if value="{{isWords}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="p-ask" style="font-size: 13px; font-weight: 600">Tell us what you're thinking</label>
+          <textarea id="p-ask" value="{{prompt}}" onChange="{{setPrompt}}" placeholder="4 of us, 6–11 Mar, ₹50k each, somewhere with beaches" style="box-sizing: border-box; height: 104px; padding: 12px 14px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 15px/1.5 Inter, sans-serif; color: #1B1A17; resize: none"></textarea>
+          <button onClick="{{parse}}" style="height: 44px; border: 1px solid #0E5A57; border-radius: 12px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">Fill in my trip details →</button>
+          <span style="font-size: 12px; color: #5F5B53">Reads budget (₹ or $), group size, dates like “6–11 Mar”, and moods. You check every field after.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isQuick}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <sc-if value="{{hasParsedNote}}" hint-placeholder-val="{{ false }}">
+            <div class="gw-pop" style="padding: 10px 12px; border-radius: 12px; background: #F2F8F7; font-size: 13px; color: #0E5A57; font-weight: 600">{{parsedNote}}</div>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #4A463F">Leaving on<input type="date" value="{{depart}}" onChange="{{setDepart}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 10px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #1B1A17"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #4A463F">Returning on<input type="date" value="{{ret}}" onChange="{{setRet}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 10px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #1B1A17"></label>
+          </div>
+          <div style="margin-top: -6px; font-size: 13px; font-weight: 600; color: {{lengthInk}}">{{lengthLine}}</div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="p-budget" style="font-size: 12px; font-weight: 600; color: #4A463F">Your budget</label>
+            <div style="display: flex; gap: 8px">
+              <input id="p-budget" type="number" inputmode="numeric" min="0" step="{{budgetStep}}" value="{{budgetInput}}" onChange="{{setBudget}}" style="box-sizing: border-box; flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 16px Inter, sans-serif; color: #1B1A17">
+              <div role="group" aria-label="Currency" style="display: grid; grid-template-columns: 1fr 1fr; width: 116px; height: 46px; box-sizing: border-box; padding: 4px; gap: 3px; border-radius: 12px; background: #E9E4DA">
+                <button onClick="{{setINR}}" aria-pressed="{{isINR}}" style="border: 0; border-radius: 8px; background: {{inrBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">₹ INR</button>
+                <button onClick="{{setUSD}}" aria-pressed="{{isUSD}}" style="border: 0; border-radius: 8px; background: {{usdBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">$ USD</button>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: #E9E4DA">
+              <button onClick="{{setEach}}" aria-pressed="{{isEach}}" style="height: 34px; border: 0; border-radius: 9px; background: {{eachBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Per person</button>
+              <button onClick="{{setTotal}}" aria-pressed="{{isTotal}}" style="height: 34px; border: 0; border-radius: 9px; background: {{totalBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Total for the group</button>
+            </div>
+            <span style="font-size: 11px; color: #5F5B53">{{fxLine}}</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <section style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 14px; font-weight: 700">Who's going</span><span style="font-size: 12px; color: #5F5B53">{{peopleLabel}} · up to 5</span></div>
+        <span style="font-size: 12px; line-height: 1.4; color: #5F5B53; margin-bottom: 4px">Each person picks their own passport. Entry rules are checked for everyone.</span>
+        <sc-for list="{{travRows}}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-top: 1px solid #EFEAE1">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="width: 22px; font-size: 12px; font-weight: 700; color: #5F5B53">{{r.n}}</span>
+              <select value="{{r.p}}" onChange="{{r.setP}}" aria-label="{{r.selLabel}}" style="flex: 1; min-width: 0; height: 40px; padding: 0 8px; border: 0; border-radius: 10px; background: #F1EDE5; font: 600 14px Inter, sans-serif; color: #1B1A17"><option value="AF">Afghanistan</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AG">Antigua and Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia and Herzegovina</option><option value="BW">Botswana</option><option value="BR">Brazil</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="CV">Cabo Verde</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo</option><option value="CR">Costa Rica</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="CI">Côte d'Ivoire</option><option value="CD">DR Congo</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GR">Greece</option><option value="GD">Grenada</option><option value="GT">Guatemala</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HN">Honduras</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="XK">Kosovo</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MH">Marshall Islands</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="MX">Mexico</option><option value="FM">Micronesia</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG">Nigeria</option><option value="KP">North Korea</option><option value="MK">North Macedonia</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PW">Palau</option><option value="PS">Palestine, State of</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="QA">Qatar</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="KN">Saint Kitts and Nevis</option><option value="LC">Saint Lucia</option><option value="VC">Saint Vincent and the Grenadines</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">Sao Tome and Principe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="KR">South Korea</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="SY">Syria</option><option value="TW">Taiwan</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TO">Tonga</option><option value="TT">Trinidad and Tobago</option><option value="TN">Tunisia</option><option value="TM">Turkmenistan</option><option value="TV">Tuvalu</option><option value="TR">Türkiye</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select>
+              <button onClick="{{r.remove}}" aria-label="{{r.rmLabel}}" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; font: 600 18px Inter, sans-serif; color: #5F5B53">×</button>
+            </div>
+            <sc-if value="{{r.askRe}}" hint-placeholder-val="{{ false }}">
+              <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding-left: 30px; font-size: 12px; color: {{r.reInk}}"><span>{{r.reText}}</span><input type="checkbox" checked="{{r.reOn}}" onChange="{{r.toggleRe}}" style="width: 20px; height: 20px; accent-color: #0E5A57"></label>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{addTraveller}}" style="height: 40px; margin-top: 4px; border: 1px dashed #CFC8BA; border-radius: 10px; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57">+ Add traveller</button>
+        </sc-if>
+      </section>
+
+      <button onClick="{{togglePrefs}}" aria-expanded="{{prefsOpen}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 14px; border: 1px solid #E4DED3; border-radius: 14px; background: #FFFFFF; font: 14px Inter, sans-serif; color: #1B1A17; text-align: left">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">✧ Travel preferences</span><span style="font-size: 12px; color: #5F5B53">{{prefsSummary}}</span></span>
+        <span style="font-size: 13px; font-weight: 600; color: #0E5A57">{{prefsAction}}</span>
+      </button>
+      <sc-if value="{{prefsOpen}}" hint-placeholder-val="{{ false }}">
+        <div class="gw-pop" style="display: flex; flex-direction: column; gap: 14px; padding: 2px 4px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">What sounds good?</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 7px"><sc-for list="{{moods}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">Hotel rating</span>
+            <div style="display: flex; gap: 7px"><sc-for list="{{ratings}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">Hotel class</span>
+            <div style="display: flex; gap: 7px"><sc-for list="{{classes}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
+            <span style="font-size: 11px; color: #5F5B53">Hotels only for now. They need 50+ reviews, and at least 3 must be free on your dates.</span>
+          </div>
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600"><span style="display: flex; flex-direction: column; gap: 1px">Include a checked bag<span style="font-size: 12px; font-weight: 400; color: #5F5B53">15 kg, priced per airline</span></span><input type="checkbox" checked="{{bag}}" onChange="{{toggleBag}}" style="width: 20px; height: 20px; accent-color: #0E5A57"></label>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{openManage}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; border: 1px solid #E4DED3; border-radius: 14px; background: #FFFFFF; font: 14px Inter, sans-serif; color: #1B1A17; text-align: left"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{hiddenLabel}}</span><span style="font-size: 12px; color: #5F5B53">Been there or not for you. They won't come back.</span></span><span style="font-size: 13px; font-weight: 600; color: #0E5A57">Manage</span></button>
+      </sc-if>
+      <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5F5B53">3 trips at a time, never padded. Load more if you want them. If we can't verify an entry rule, the trip stays out.</p>
+    </div>
+    <div style="flex: none; display: grid; grid-template-columns: 1.6fr 1fr; gap: 9px; padding: 12px 20px 18px; background: #F6F3EE; border-top: 1px solid #E4DED3; box-shadow: 0 -6px 18px rgba(27,26,23,0.05)">
+      <button onClick="{{find}}" aria-disabled="{{findDisabled}}" style="height: 52px; border: 0; border-radius: 14px; background: {{findBg}}; color: {{findInk}}; font: 600 16px Inter, sans-serif">{{findLabel}}</button>
+      <button onClick="{{surprise}}" aria-disabled="{{findDisabled}}" style="height: 52px; border: 1px solid #D6D0C4; border-radius: 14px; background: #FFFFFF; color: #1B1A17; font: 600 15px Inter, sans-serif">✦ Surprise me</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{isThinking}}" hint-placeholder-val="{{ false }}">
+  <div style="height: 844px; box-sizing: border-box; padding: 64px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+    <div class="gw-orbit" style="display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; border: 2px dashed #B9CFCB; font-size: 30px; color: #0E5A57">✧</div>
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">{{thinkingEyebrow}}</span>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700">{{thinkingTitle}}</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A463F">Direct flights from {{originName}} first, then entry rules for every passport, season, fares, hotels and your budget.</p>
+    <div role="status" style="align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+      <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4DED3"><div class="gw-sk" style="width: 40%"></div><div class="gw-sk" style="width: 85%"></div><div class="gw-sk" style="width: 62%"></div></div>
+      <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4DED3"><div class="gw-sk" style="width: 36%"></div><div class="gw-sk" style="width: 80%"></div><div class="gw-sk" style="width: 66%"></div></div>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #5F5B53">Only trips that pass every check will show.</p>
+  </div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+  <div class="gw-rise gw-scroll" style="height: 844px; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin-left: -10px">
+      <span style="display: flex; align-items: center; gap: 2px"><button onClick="{{goHome}}" aria-label="Back to trip details" style="display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span style="font-size: 13px; font-weight: 600; color: #5F5B53">Your escapes</span></span>
+      <button onClick="{{goHome}}" style="height: 36px; padding: 0 4px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57">Edit trip</button>
+    </div>
+
+    <sc-if value="{{isSurprise}}" hint-placeholder-val="{{ false }}">
+      <div style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 20px; background: #0E5A57; color: #FFFFFF">
+        <span style="font-size: 12px; font-weight: 600; opacity: .8">✦ Your surprise vibe</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700">{{surpriseMood}}</span>
+        <span style="font-size: 13px; line-height: 1.4; opacity: .85; max-width: 250px">A little unpredictability, with every hard check still in place.</span>
+        <span style="position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 24px rgba(255,255,255,.05)"></span>
+      </div>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">MADE FOR YOUR TIME OFF</span>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">{{resultsTitle}}</h1>
+      <span style="font-size: 13px; line-height: 1.4; color: #4A463F">{{summaryLine}}</span>
+    </div>
+
+    <div class="gw-scroll" style="display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 2px">
+      <button onClick="{{cycleOrigin}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #0E5A57; background: #F2F8F7; font: 600 13px Inter, sans-serif; color: #0E5A57">From {{originName}} ▾</button>
+      <button onClick="{{cycleBudget}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #0E5A57; background: #F2F8F7; font: 600 13px Inter, sans-serif; color: #0E5A57">{{budgetChip}} ▾</button>
+      <button onClick="{{cycleMood}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">{{moodChip}} ▾</button>
+      <button onClick="{{cycleRating}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">Hotels {{ratingLabel}} ▾</button>
+      <button onClick="{{cycleClass}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">Class {{classLabel}} ▾</button>
+      <button onClick="{{toggleBag}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">{{bagChip}}</button>
+    </div>
+
+    <div style="padding: 10px 12px; border-radius: 12px; background: #FCEFD6; font-size: 12px; line-height: 1.45; color: #7A4A00"><strong style="font-weight: 700">Sample data.</strong> Fares, hotels and visa rules are placeholders until live checks are connected.</div>
+
+    <sc-if value="{{hasUndo}}" hint-placeholder-val="{{ false }}">
+      <div class="gw-pop" role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #1B1A17; color: #FFFFFF; font-size: 13px"><span>{{undoText}}</span><button onClick="{{undo}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font: 700 13px Inter, sans-serif; color: #9FD8CF">Undo</button></div>
+    </sc-if>
+    <sc-if value="{{isResults}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{cards}}" as="t" hint-placeholder-count="3">
+          <div class="gw-card" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid {{t.border}}; background: {{t.bg}}; overflow: hidden">
+          <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 12px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
+            <span style="display: flex; align-items: flex-start; gap: 12px; width: 100%">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: {{t.rankInk}}">{{t.rank}}</span>
+                <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">{{t.name}}</span>
+                <span style="font-size: 13px; color: #5F5B53">{{t.country}} · {{t.moodLabel}}</span>
+              </span>
+              <span style="flex: none; width: 72px; height: 72px; border-radius: 16px; overflow: hidden">
+                <sc-if value="{{t.isCoast}}" hint-placeholder-val="{{ true }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DCEDE8"/><circle cx="65" cy="23" r="13" fill="#F0C27D"/><path d="M0 48Q20 37 45 49T90 48V90H0Z" fill="#9FCFC5"/><path d="M0 59q23-16 45 0t45 0v31H0Z" fill="#3F8F85"/><path d="M17 77c10-13 17-21 29-21" stroke="#F6F3EE" fill="none" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
+                <sc-if value="{{t.isHills}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#E6ECE2"/><circle cx="68" cy="23" r="13" fill="#E9B97E"/><path d="M-20 88 25 30 51 64 69 42 112 88Z" fill="#9DBFAE"/><path d="M-20 90 26 52 55 77 70 61 105 88Z" fill="#3F7F72"/><path d="m14 44 11-14 11 14" stroke="#F6F3EE" stroke-width="3" fill="none"/></svg></sc-if>
+                <sc-if value="{{t.isTemple}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#EFEAE1"/><circle cx="62" cy="28" r="13" fill="#EFC38A"/><path d="M0 81h90v9H0" fill="#7FA597"/><path d="M20 80V49h52v31" fill="#4F8577"/><path d="M13 50 46 26 79 50Z" fill="#B08766"/><path d="M40 80V61h13v19" fill="#F1EDE5"/></svg></sc-if>
+                <sc-if value="{{t.isCity}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DFEAE8"/><circle cx="65" cy="26" r="14" fill="#EFC38A"/><path d="M14 83V42h20v41M32 83V23h22v60M56 83V48h23v35" fill="#7FB0A4"/><path d="M22 54v7m17-22v8m9-8v8m14 13v7" stroke="#FFFFFF" stroke-width="3"/><rect y="82" width="90" height="8" fill="#3F8F85"/></svg></sc-if>
+              </span>
+            </span>
+            <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; width: 100%; padding-top: 12px; border-top: 1px solid #EFEAE1">
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5F5B53">Est. total, each</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{t.lo}}–{{t.hiShort}}</span></span>
+              <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{t.fare}}</span><span style="font-size: 11px; color: #5F5B53">return fare</span></span>
+            </span>
+            <span style="display: flex; flex-wrap: wrap; gap: 6px">
+              <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: {{t.visaBg}}; font-size: 12px; font-weight: 600; color: {{t.visaInk}}">{{t.visaLabel}}</span>
+              <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #F1EDE5; font-size: 12px; font-weight: 600; color: #4A463F">☀ {{t.seasonLabel}}</span>
+            </span>
+            <span style="font-size: 12px; color: #4A463F">{{t.meta}}</span>
+            <span style="display: flex; align-items: center; gap: 10px; width: 100%; padding-top: 12px; border-top: 1px solid #EFEAE1">
+              <span style="flex: 1; font-size: 13px; line-height: 1.45; color: #4A463F"><strong style="font-weight: 600; color: #1B1A17">Why it fits:</strong> {{t.why}}</span>
+              <span style="flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #F2F8F7; color: #0E5A57; font-size: 15px">→</span>
+            </span>
+          </button>
+          <div style="display: flex; border-top: 1px solid #EFEAE1">
+            <button onClick="{{t.been}}" style="flex: 1; height: 42px; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #4A463F">✓ Been there</button>
+            <span style="width: 1px; background: #EFEAE1"></span>
+            <button onClick="{{t.skip}}" style="flex: 1; height: 42px; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #4A463F">Not for me</button>
+          </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{loadMore}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; border-radius: 14px; border: 1px solid #0E5A57; background: #FFFFFF; font: inherit; color: #0E5A57"><span style="font-size: 15px; font-weight: 700">{{moreLabel}}</span><span style="font-size: 12px; color: #4A463F">{{moreSub}}</span></button>
+        </sc-if>
+        <sc-if value="{{allShown}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 6px 0; font-size: 13px; color: #4A463F; text-align: center">That's every trip that fits these settings.</div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isNone}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E4DED3; text-align: center">
+          <span style="display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: #F2F8F7; font-size: 28px; color: #0E5A57">◌</span>
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">Not quite the right fit.</h2>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A463F">{{noneText}}</p>
+        </div>
+        <h3 style="margin: 8px 0 0; font-size: 16px; font-weight: 700">Try one small change</h3>
+        <sc-for list="{{fixes}}" as="f" hint-placeholder-count="3">
+          <button onClick="{{f.act}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 14px; border: 1px solid {{f.border}}; background: #FFFFFF; font: inherit; color: #1B1A17; text-align: left">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{f.title}}</span><span style="font-size: 12px; color: #5F5B53">{{f.sub}}</span></span>
+            <span style="color: #0E5A57; font-size: 16px">→</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <section style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #EFEAE1">
+      <span style="font-size: 13px; font-weight: 700">{{checkedTitle}}</span>
+      <sc-for list="{{outRows}}" as="o" hint-placeholder-count="3">
+        <div style="display: flex; gap: 10px; font-size: 12px; line-height: 1.45; color: #4A463F"><span style="flex: none; min-width: 22px; font-weight: 700; color: #1B1A17">{{o.n}}</span><span>{{o.text}}</span></div>
+      </sc-for>
+    </section>
+
+    <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{openManage}}" style="height: 40px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57; text-align: left; padding: 0">{{hiddenLabel}} · Manage</button>
+    </sc-if>
+    <sc-if value="{{isSurprise}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{reroll}}" style="height: 48px; border-radius: 14px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #0E5A57">✦ Another surprise</button>
+    </sc-if>
+    <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5F5B53">Per person: fare, bag, hotel share (2 per room), transfers, insurance, visa fee, daily spend and card forex. Ranked by how well each trip fits your budget and the season. Fares are sample estimates by distance.</p>
+  </div>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+  <div class="gw-rise" style="height: 844px; display: flex; flex-direction: column">
+    <div class="gw-scroll" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; height: 44px; margin-left: -10px"><button onClick="{{backToResults}}" aria-label="Back to results" style="display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span style="font-size: 13px; font-weight: 600; color: #5F5B53">Trip details</span></div>
+
+      <div style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 20px; border-radius: 22px; background: linear-gradient(135deg, #E3EFEA, #F1EDE5)">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">{{d.rank}}</span>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em">{{d.name}}</span>
+          <span style="font-size: 13px; color: #4A463F">{{d.country}} · {{nightsLabel}}</span>
+        </span>
+        <span style="flex: none; width: 84px; height: 84px; border-radius: 18px; overflow: hidden">
+          <sc-if value="{{d.isCoast}}" hint-placeholder-val="{{ true }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DCEDE8"/><circle cx="65" cy="23" r="13" fill="#F0C27D"/><path d="M0 48Q20 37 45 49T90 48V90H0Z" fill="#9FCFC5"/><path d="M0 59q23-16 45 0t45 0v31H0Z" fill="#3F8F85"/><path d="M17 77c10-13 17-21 29-21" stroke="#F6F3EE" fill="none" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
+          <sc-if value="{{d.isHills}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#E6ECE2"/><circle cx="68" cy="23" r="13" fill="#E9B97E"/><path d="M-20 88 25 30 51 64 69 42 112 88Z" fill="#9DBFAE"/><path d="M-20 90 26 52 55 77 70 61 105 88Z" fill="#3F7F72"/><path d="m14 44 11-14 11 14" stroke="#F6F3EE" stroke-width="3" fill="none"/></svg></sc-if>
+          <sc-if value="{{d.isTemple}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#EFEAE1"/><circle cx="62" cy="28" r="13" fill="#EFC38A"/><path d="M0 81h90v9H0" fill="#7FA597"/><path d="M20 80V49h52v31" fill="#4F8577"/><path d="M13 50 46 26 79 50Z" fill="#B08766"/><path d="M40 80V61h13v19" fill="#F1EDE5"/></svg></sc-if>
+          <sc-if value="{{d.isCity}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DFEAE8"/><circle cx="65" cy="26" r="14" fill="#EFC38A"/><path d="M14 83V42h20v41M32 83V23h22v60M56 83V48h23v35" fill="#7FB0A4"/><path d="M22 54v7m17-22v8m9-8v8m14 13v7" stroke="#FFFFFF" stroke-width="3"/><rect y="82" width="90" height="8" fill="#3F8F85"/></svg></sc-if>
+        </span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: {{d.visaBg}}; font-size: 12px; font-weight: 600; color: {{d.visaInk}}">{{d.visaLabel}}</span>
+        <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #F1EDE5; font-size: 12px; font-weight: 600; color: #4A463F">☀ {{d.seasonLabel}}</span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button onClick="{{dBeen}}" style="flex: 1; height: 38px; border: 1px solid #D6D0C4; border-radius: 10px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1B1A17">✓ I've been here</button>
+        <button onClick="{{dSkip}}" style="flex: 1; height: 38px; border: 1px solid #D6D0C4; border-radius: 10px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1B1A17">Not for me</button>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.45">{{d.reason}}</p>
+      <span style="font-size: 13px; color: #5F5B53">{{tripLine}}</span>
+
+      <sc-if value="{{isMulti}}" hint-placeholder-val="{{ false }}">
+        <section class="gw-pop" style="display: flex; flex-direction: column; gap: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #B9D3CE">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px"><strong style="font-size: 14px; font-weight: 700">Your route · {{cityCount}}</strong><button onClick="{{removeLast}}" style="height: 30px; padding: 0; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #8A1C0C">Remove {{lastCity}}</button></div>
+          <sc-for list="{{itinerary}}" as="s" hint-placeholder-count="4">
+            <div style="display: flex; gap: 10px; padding: 7px 0">
+              <span style="flex: none; width: 10px; display: flex; justify-content: center; padding-top: 5px"><span style="width: {{s.dot}}; height: {{s.dot}}; border-radius: 50%; background: {{s.dotBg}}"></span></span>
+              <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: {{s.size}}; font-weight: {{s.weight}}; color: {{s.ink}}">{{s.title}}</span><span style="font-size: 12px; line-height: 1.4; color: #5F5B53">{{s.sub}}</span></span>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{canExpand}}" hint-placeholder-val="{{ false }}">
+        <section style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: #F2F8F7; border: 1px solid #B9D3CE">
+          <button onClick="{{toggleExpand}}" aria-expanded="{{expandOpen}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border: 0; background: transparent; font: inherit; color: #1B1A17; text-align: left">
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700">✦ {{expandTitle}}</span><span style="font-size: 12px; line-height: 1.4; color: #4A463F">{{expandSub}}</span></span>
+            <span style="flex: none; font-size: 13px; font-weight: 600; color: #0E5A57">{{expandAction}}</span>
+          </button>
+          <sc-if value="{{expandOpen}}" hint-placeholder-val="{{ false }}">
+            <div class="gw-pop" style="display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{expandOptions}}" as="o" hint-placeholder-count="3">
+                <button onClick="{{o.pick}}" aria-disabled="{{o.disabled}}" style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid {{o.border}}; background: #FFFFFF; font: inherit; color: #1B1A17; text-align: left; opacity: {{o.opacity}}">
+                  <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><span style="font-size: 15px; font-weight: 700">+ {{o.name}}</span><span style="font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{o.extra}}</span></span>
+                  <span style="font-size: 12px; line-height: 1.4; color: #4A463F">{{o.sub}}</span>
+                  <span style="font-size: 12px; font-weight: 600; color: {{o.fitsInk}}">{{o.fits}}</span>
+                </button>
+              </sc-for>
+              <span style="font-size: 11px; line-height: 1.4; color: #5F5B53">Costs are per person for the whole trip, compared with staying in one place. Internal travel prices are sample estimates.</span>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+      <sc-if value="{{expandHint}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; color: #4A463F">✦ {{expandHintText}}</span>
+      </sc-if>
+
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Before you book</h2><span style="font-size: 12px; color: #5F5B53">Checked for every passport</span></div>
+      <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: {{d.visaBg}}; color: {{d.visaInk}}; font-size: 15px">⚑</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+          <strong style="font-size: 14px; font-weight: 700">Entry rules</strong>
+          <sc-for list="{{d.visaRows}}" as="v" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">{{v.who}}: {{v.rule}}</strong><span style="color: #4A463F">{{v.note}}</span></span></sc-for>
+          <sc-if value="{{d.hasForeign}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">Everyone can return to India</strong><span style="color: #4A463F">{{d.reentry}}</span></span></sc-if>
+        </span>
+      </section>
+      <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #F2F8F7; color: #0E5A57; font-size: 15px">▣</span>
+        <span style="display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4"><strong style="font-size: 14px; font-weight: 700">{{ppLine}}</strong><span style="color: #4A463F">Every passport in the group needs 6 months left after you return.</span></span>
+      </section>
+      <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #F2F8F7; color: #0E5A57; font-size: 15px">↪</span>
+        <span style="display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4"><strong style="font-size: 14px; font-weight: 700">Flight &amp; transit</strong><span style="color: #4A463F">{{d.flight}}. {{d.route}}.</span></span>
+      </section>
+      <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #F2F8F7; color: #0E5A57; font-size: 15px">☀</span>
+        <span style="display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4"><strong style="font-size: 14px; font-weight: 700">Season outlook</strong><span style="color: #4A463F">{{d.weather}}</span></span>
+      </section>
+
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">What it may cost</h2><span style="font-size: 12px; color: #5F5B53">Per person</span></div>
+      <section style="display: flex; flex-direction: column; gap: 2px; padding: 8px 14px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <sc-for list="{{d.rows}}" as="r" hint-placeholder-count="8">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #E4DED3; font-size: 13px"><span style="display: flex; flex-direction: column"><span>{{r.label}}</span><span style="font-size: 11px; color: #5F5B53">{{r.sub}}</span></span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{r.val}}</span></div>
+        </sc-for>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px; border-radius: 12px; background: #F2F8F7">
+          <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #4A463F">Estimated, each</span><span style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.lo}}–{{d.hiShort}}</span></span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 11px; color: #4A463F">Group of {{people}}</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{d.groupLo}}–{{d.groupHi}}</span></span>
+        </div>
+        <div style="margin-top: 8px; font-size: 12px; color: {{d.fitInk}}; font-weight: 600">{{d.fitNote}}</div>
+      </section>
+
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Hotels that qualify</h2><span style="font-size: 12px; color: #5F5B53">Per room</span></div>
+      <section style="display: flex; flex-direction: column; gap: 2px; padding: 8px 14px 6px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <span style="padding: 4px 0; font-size: 12px; line-height: 1.4; color: #5F5B53">{{d.hotelsNote}}</span>
+        <sc-for list="{{d.hotels}}" as="h" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #EFEAE1"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{h.name}}</span><span style="font-size: 12px; color: #5F5B53">{{h.meta}}</span></span><span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{h.price}}</span></div>
+        </sc-for>
+        <a href="https://www.google.com/travel/hotels" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 600">{{d.findHotels}}</a>
+      </section>
+
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">A taste of the trip</h2><span style="font-size: 12px; color: #5F5B53">Just a sketch</span></div>
+      <section style="display: flex; flex-direction: column; padding: 4px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <sc-for list="{{d.days}}" as="x" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFEAE1; font-size: 13px; line-height: 1.4"><span style="flex: none; display: grid; place-items: center; width: 38px; height: 28px; border-radius: 8px; border: 1px solid #E4DED3; font-size: 11px; font-weight: 700; color: #0E5A57">{{x.n}}</span><span style="color: #4A463F">{{x.text}}</span></div>
+        </sc-for>
+      </section>
+    </div>
+    <div style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 18px; background: #F6F3EE; border-top: 1px solid #E4DED3; box-shadow: 0 -6px 18px rgba(27,26,23,0.06)">
+      <sc-if value="{{showFeedback}}" hint-placeholder-val="{{ false }}">
+        <div class="gw-pop" style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #F2F8F7">
+          <span style="font-size: 14px; font-weight: 600">Back from the airline. Was the fare close to {{d.fare}}?</span>
+          <span style="display: flex; gap: 8px"><button onClick="{{answer}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">Yes, close</button><button onClick="{{answer}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">No, it changed</button></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{thanked}}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 13px; color: #14532D; font-weight: 600">Thanks. That helps us keep estimates honest.</div>
+      </sc-if>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5F5B53">Est. range, each</span><span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.lo}}–{{d.hiShort}}</span></span>
+        <a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer" onClick="{{checkLive}}" style="display: inline-flex; align-items: center; height: 48px; padding: 0 18px; border-radius: 14px; background: #0E5A57; color: #FFFFFF; font: 600 15px Inter, sans-serif; text-decoration: none">Check live fares ↗</a>
+      </div>
+      <span style="font-size: 11px; color: #5F5B53">Opens flight search. It doesn't book hotels or confirm entry.</span>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{manageOpen}}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(27,26,23,0.45)">
+    <div role="dialog" aria-label="Hidden places" class="gw-rise" style="display: flex; flex-direction: column; gap: 10px; max-height: 600px; padding: 20px 20px 24px; border-radius: 24px 24px 0 0; background: #F6F3EE">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Hidden places</span><button onClick="{{closeManage}}" style="height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: #E9E4DA; font: 600 14px Inter, sans-serif; color: #1B1A17">Done</button></div>
+      <span style="font-size: 13px; line-height: 1.4; color: #4A463F">These won't be suggested again. Unhide one to bring it back. Saved on this device.</span>
+      <div class="gw-scroll" style="flex: 0 1 auto; max-height: 420px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <sc-for list="{{hiddenRows}}" as="h" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #EFEAE1"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{h.name}}</span><span style="font-size: 12px; color: #5F5B53">{{h.sub}}</span></span><button onClick="{{h.unhide}}" style="height: 34px; padding: 0 12px; border: 1px solid #0E5A57; border-radius: 9px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #0E5A57">Unhide</button></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ true }}"><button onClick="{{unhideAll}}" style="height: 40px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #8A1C0C">Unhide all</button></sc-if>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let hidden = {}; try { hidden = JSON.parse(localStorage.getItem('gw-hidden') || '{}') || {}; } catch (e) { hidden = {}; }
+    this.state = { hidden, multi: null, expandOpen: false, page: 1, pageKey: '', lastHidden: null, manageOpen: false, screen: 'home', origin: 'HYD', inputMode: 'quick', prompt: '', parsedNote: '', prefsOpen: false, travellers: [{ p: 'IN', re: true }, { p: 'IN', re: true }, { p: 'GB', re: true }, { p: 'SG', re: true }], depart: '2027-03-06', ret: '2027-03-11', cur: 'INR', budget: 50000, basis: 'each', minRating: 4.0, minClass: 0, bag: true, mood: 'any', mode: 'search', surpriseIdx: 0, sel: null, showFeedback: false, thanked: false };
+    this.timer = null;
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  setHidden(h, extra) {
+    try { localStorage.setItem('gw-hidden', JSON.stringify(h)); } catch (e) { /* storage can be unavailable; state still works */ }
+    this.setState(Object.assign({ hidden: h }, extra || {}));
+  }
+  go(next) {
+    clearTimeout(this.timer);
+    this.setState({ screen: 'thinking', mode: next, sel: null, page: 1, lastHidden: null });
+    this.timer = setTimeout(() => this.setState({ screen: 'results' }), 1400);
+  }
+  parsePrompt() {
+    const S = this.state; const s = (S.prompt || '').trim(); const up = {};
+    const got = [];
+    if (!s) { this.setState({ inputMode: 'quick', parsedNote: 'Nothing to read yet. Fill in the fields below.' }); return; }
+    let m = s.match(/(\$|usd\s*)\s*([\d,.]+)\s*(k)?/i);
+    if (m) { up.cur = 'USD'; up.budget = Math.round(parseFloat(m[2].replace(/,/g, '')) * (m[3] ? 1000 : 1)); got.push('budget'); }
+    else { m = s.match(/(₹|rs\.?|inr)\s*([\d,.]+)\s*(k|l|lakh)?/i) || s.match(/([\d,.]+)\s*(k|l|lakh)\b/i);
+      if (m) { const num = m.length === 4 ? m[2] : m[1]; const unit = (m.length === 4 ? m[3] : m[2]) || ''; const mult = /^k/i.test(unit) ? 1000 : /^l/i.test(unit) ? 100000 : 1; up.cur = 'INR'; up.budget = Math.round(parseFloat(num.replace(/,/g, '')) * mult); got.push('budget'); } }
+    if (/total|altogether|in all/i.test(s)) { up.basis = 'total'; } else if (/each|per person|per head|pp\b/i.test(s)) { up.basis = 'each'; }
+    const me = s.match(/\b(me|i)\s+(and|\+|with)\s+(\d+)/i);
+    m = me ? [null, String(Number(me[3]) + 1)] : s.match(/(\d+)\s*(of us|people|persons|friends|travellers|travelers|pax)/i);
+    if (m) { const n = Math.max(1, Math.min(5, Number(m[1]))); const L = S.travellers.slice(0, n); while (L.length < n) L.push({ p: 'IN', re: true }); up.travellers = L; got.push('group of ' + n); }
+    const MO = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    m = s.match(/(\d{1,2})\s*(?:[a-z]{3,9})?\s*[–\-to]+\s*(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/i);
+    if (m) { const mi = MO.indexOf(m[3].toLowerCase()); const now = new Date(); const y = mi < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear(); const f = d => y + '-' + String(mi + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); up.depart = f(m[1]); up.ret = f(m[2]); got.push('dates'); }
+    for (const k of ['beach', 'city', 'mountains', 'food', 'culture']) { if (new RegExp(k.replace(/s$/, ''), 'i').test(s)) { up.mood = k; got.push(k + ' mood'); break; } }
+    up.inputMode = 'quick';
+    up.parsedNote = got.length ? 'Filled in ' + got.join(', ') + '. Check every field before searching.' : 'Couldn\'t read that. Fill in the fields below.';
+    this.setState(up);
+  }
+  renderVals() {
+    const S = this.state;
+    const P = S.travellers.length;
+    const pax = {}; S.travellers.forEach(t => { pax[t.p] = (pax[t.p] || 0) + 1; });
+    const RATE = 92.86, FX_AS_OF = '4 Dec 2026';
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const pd = v => { const [y, m, d] = String(v || '').split('-').map(Number); return new Date(Date.UTC(y || 1970, (m || 1) - 1, d || 1)); };
+    const dshort = x => x.getUTCDate() + ' ' + MON.at(x.getUTCMonth());
+    const dl = x => dshort(x) + ' ' + x.getUTCFullYear();
+    const t0 = new Date(); const today = new Date(Date.UTC(t0.getFullYear(), t0.getMonth(), t0.getDate()));
+    const dep = pd(S.depart), ret = pd(S.ret);
+    const nights = Math.round((ret - dep) / 864e5);
+    const datesOk = nights >= 1 && nights <= 14 && dep > today;
+    const N = datesOk ? nights : 5;
+    const usable = Math.max(1, N - 1);
+    const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+    const range = dep.getUTCMonth() === ret.getUTCMonth() && dep.getUTCFullYear() === ret.getUTCFullYear() ? dep.getUTCDate() + '–' + dshort(ret) : dshort(dep) + ' – ' + dshort(ret);
+    const subWD = (x, n) => { const y = new Date(x.getTime()); while (n > 0) { y.setUTCDate(y.getUTCDate() - 1); const w = y.getUTCDay(); if (w !== 0 && w !== 6) n -= 1; } return y; };
+    const ppUntil = new Date(Date.UTC(ret.getUTCFullYear(), ret.getUTCMonth() + 6, ret.getUTCDate()));
+    const money = v => S.cur === 'USD' ? '$' + Math.round(v).toLocaleString('en-US') : '₹' + Math.round(v).toLocaleString('en-IN');
+    const fmt = n => S.cur === 'USD' ? '$' + Math.round(n / RATE).toLocaleString('en-US') : '₹' + Math.round(n).toLocaleString('en-IN');
+    const short = n => S.cur === 'USD' ? Math.round(n / RATE).toLocaleString('en-US') : Math.round(n).toLocaleString('en-IN');
+    const PNAME = {"AD": "Andorra", "AE": "United Arab Emirates", "AF": "Afghanistan", "AG": "Antigua and Barbuda", "AL": "Albania", "AM": "Armenia", "AO": "Angola", "AR": "Argentina", "AT": "Austria", "AU": "Australia", "AZ": "Azerbaijan", "BA": "Bosnia and Herzegovina", "BB": "Barbados", "BD": "Bangladesh", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain", "BI": "Burundi", "BJ": "Benin", "BN": "Brunei", "BO": "Bolivia", "BR": "Brazil", "BS": "Bahamas", "BT": "Bhutan", "BW": "Botswana", "BY": "Belarus", "BZ": "Belize", "CA": "Canada", "CD": "DR Congo", "CF": "Central African Republic", "CG": "Congo", "CH": "Switzerland", "CI": "Côte d'Ivoire", "CL": "Chile", "CM": "Cameroon", "CN": "China", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba", "CV": "Cabo Verde", "CY": "Cyprus", "CZ": "Czechia", "DE": "Germany", "DJ": "Djibouti", "DK": "Denmark", "DM": "Dominica", "DO": "Dominican Republic", "DZ": "Algeria", "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "ER": "Eritrea", "ES": "Spain", "ET": "Ethiopia", "FI": "Finland", "FJ": "Fiji", "FM": "Micronesia", "FR": "France", "GA": "Gabon", "GB": "United Kingdom", "GD": "Grenada", "GE": "Georgia", "GH": "Ghana", "GM": "Gambia", "GN": "Guinea", "GQ": "Equatorial Guinea", "GR": "Greece", "GT": "Guatemala", "GW": "Guinea-Bissau", "GY": "Guyana", "HN": "Honduras", "HR": "Croatia", "HT": "Haiti", "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel", "IN": "India", "IQ": "Iraq", "IR": "Iran", "IS": "Iceland", "IT": "Italy", "JM": "Jamaica", "JO": "Jordan", "JP": "Japan", "KE": "Kenya", "KG": "Kyrgyzstan", "KH": "Cambodia", "KI": "Kiribati", "KM": "Comoros", "KN": "Saint Kitts and Nevis", "KP": "North Korea", "KR": "South Korea", "KW": "Kuwait", "KZ": "Kazakhstan", "LA": "Laos", "LB": "Lebanon", "LC": "Saint Lucia", "LI": "Liechtenstein", "LK": "Sri Lanka", "LR": "Liberia", "LS": "Lesotho", "LT": "Lithuania", "LU": "Luxembourg", "LV": "Latvia", "LY": "Libya", "MA": "Morocco", "MC": "Monaco", "MD": "Moldova", "ME": "Montenegro", "MG": "Madagascar", "MH": "Marshall Islands", "MK": "North Macedonia", "ML": "Mali", "MM": "Myanmar", "MN": "Mongolia", "MR": "Mauritania", "MT": "Malta", "MU": "Mauritius", "MV": "Maldives", "MW": "Malawi", "MX": "Mexico", "MY": "Malaysia", "MZ": "Mozambique", "NA": "Namibia", "NE": "Niger", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway", "NP": "Nepal", "NR": "Nauru", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama", "PE": "Peru", "PG": "Papua New Guinea", "PH": "Philippines", "PK": "Pakistan", "PL": "Poland", "PS": "Palestine, State of", "PT": "Portugal", "PW": "Palau", "PY": "Paraguay", "QA": "Qatar", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "RW": "Rwanda", "SA": "Saudi Arabia", "SB": "Solomon Islands", "SC": "Seychelles", "SD": "Sudan", "SE": "Sweden", "SG": "Singapore", "SI": "Slovenia", "SK": "Slovakia", "SL": "Sierra Leone", "SM": "San Marino", "SN": "Senegal", "SO": "Somalia", "SR": "Suriname", "SS": "South Sudan", "ST": "Sao Tome and Principe", "SV": "El Salvador", "SY": "Syria", "SZ": "Eswatini", "TD": "Chad", "TG": "Togo", "TH": "Thailand", "TJ": "Tajikistan", "TL": "Timor-Leste", "TM": "Turkmenistan", "TN": "Tunisia", "TO": "Tonga", "TR": "Türkiye", "TT": "Trinidad and Tobago", "TV": "Tuvalu", "TW": "Taiwan", "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "US": "United States", "UY": "Uruguay", "UZ": "Uzbekistan", "VA": "Vatican City", "VC": "Saint Vincent and the Grenadines", "VE": "Venezuela", "VN": "Vietnam", "VU": "Vanuatu", "WS": "Samoa", "YE": "Yemen", "ZA": "South Africa", "ZM": "Zambia", "ZW": "Zimbabwe", "XK": "Kosovo"};
+    const VISA = { free: ['#DDF0E4', '#14532D'], arrival: ['#DCEBFA', '#1E3A8A'], evisa: ['#FCEFD6', '#7A4A00'] };
+    const SEASON = { peak: 'Peak season', shoulder: 'Shoulder', low: 'Low season', unrated: 'Season not rated' };
+    const MOODS = ['beach', 'city', 'mountains', 'food', 'culture'];
+    const cap = s => s[0].toUpperCase() + s.slice(1);
+
+    // ---- Catalog, direct routes and sample costs. Generated from the backend's places.json and direct_routes.json.
+    const GW = {"PL":[["andorra-la-vella-ad","Andorra la Vella","AD","BCN","m"],["soldeu-ad","Soldeu","AD","BCN","m"],["dubai-ae","Dubai","AE","DXB","cfb"],["abu-dhabi-ae","Abu Dhabi","AE","AUH","cu"],["sharjah-ae","Sharjah","AE","SHJ","cu"],["ras-al-khaimah-ae","Ras Al Khaimah","AE","RKT","bm"],["fujairah-ae","Fujairah","AE","FJR","bm"],["kabul-af","Kabul","AF","KBL","cu"],["herat-af","Herat","AF","HEA","u"],["mazar-i-sharif-af","Mazar-i-Sharif","AF","MZR","u"],["st-john-s-ag","St John's","AG","ANU","b"],["barbuda-ag","Barbuda","AG","ANU","b"],["tirana-al","Tirana","AL","TIA","cf"],["sarande-al","Sarandë","AL","TIA","b"],["berat-al","Berat","AL","TIA","u"],["yerevan-am","Yerevan","AM","EVN","cuf"],["dilijan-am","Dilijan","AM","EVN","m"],["gyumri-am","Gyumri","AM","LWN","u"],["luanda-ao","Luanda","AO","NBJ","cb"],["benguela-ao","Benguela","AO","CBT","b"],["lubango-ao","Lubango","AO","SDD","m"],["buenos-aires-ar","Buenos Aires","AR","EZE AEP","cfu"],["bariloche-ar","Bariloche","AR","BRC","m"],["mendoza-ar","Mendoza","AR","MDZ","fm"],["vienna-at","Vienna","AT","VIE","cuf"],["salzburg-at","Salzburg","AT","SZG","um"],["innsbruck-at","Innsbruck","AT","INN","m"],["sydney-au","Sydney","AU","SYD","cb"],["melbourne-au","Melbourne","AU","MEL","cf"],["cairns-au","Cairns","AU","CNS","b"],["baku-az","Baku","AZ","GYD","cuf"],["gabala-az","Gabala","AZ","GBB","m"],["sheki-az","Sheki","AZ","GYD","um"],["sarajevo-ba","Sarajevo","BA","SJJ","uf"],["mostar-ba","Mostar","BA","OMO","u"],["banja-luka-ba","Banja Luka","BA","BNX","c"],["bridgetown-bb","Bridgetown","BB","BGI","bf"],["holetown-bb","Holetown","BB","BGI","b"],["dhaka-bd","Dhaka","BD","DAC","cf"],["cox-s-bazar-bd","Cox's Bazar","BD","CXB","b"],["sylhet-bd","Sylhet","BD","ZYL","m"],["brussels-be","Brussels","BE","BRU","cf"],["bruges-be","Bruges","BE","BRU","u"],["antwerp-be","Antwerp","BE","BRU","cu"],["ouagadougou-bf","Ouagadougou","BF","OUA","cu"],["bobo-dioulasso-bf","Bobo-Dioulasso","BF","BOY","u"],["sofia-bg","Sofia","BG","SOF","cu"],["varna-bg","Varna","BG","VAR","b"],["plovdiv-bg","Plovdiv","BG","SOF","u"],["manama-bh","Manama","BH","BAH","cf"],["muharraq-bh","Muharraq","BH","BAH","u"],["bujumbura-bi","Bujumbura","BI","BJM","b"],["gitega-bi","Gitega","BI","BJM","u"],["cotonou-bj","Cotonou","BJ","COO","cb"],["ouidah-bj","Ouidah","BJ","COO","ub"],["bandar-seri-begawan-bn","Bandar Seri Begawan","BN","BWN","uc"],["temburong-bn","Temburong","BN","BWN","m"],["la-paz-bo","La Paz","BO","LPB","mu"],["uyuni-bo","Uyuni","BO","UYU","m"],["santa-cruz-bo","Santa Cruz","BO","VVI","c"],["rio-de-janeiro-br","Rio de Janeiro","BR","GIG","bc"],["sao-paulo-br","São Paulo","BR","GRU","cf"],["salvador-br","Salvador","BR","SSA","bu"],["nassau-bs","Nassau","BS","NAS","b"],["exuma-bs","Exuma","BS","GGT","b"],["paro-bt","Paro","BT","PBH","mu"],["thimphu-bt","Thimphu","BT","PBH","mu"],["punakha-bt","Punakha","BT","PBH","um"],["gaborone-bw","Gaborone","BW","GBE","c"],["maun-bw","Maun","BW","MUB","u"],["kasane-bw","Kasane","BW","BBK","u"],["minsk-by","Minsk","BY","MSQ","cu"],["brest-by","Brest","BY","BQT","u"],["belize-city-bz","Belize City","BZ","BZE","cb"],["san-pedro-bz","San Pedro","BZ","SPR","b"],["san-ignacio-bz","San Ignacio","BZ","BZE","u"],["toronto-ca","Toronto","CA","YYZ","cf"],["vancouver-ca","Vancouver","CA","YVR","cm"],["montreal-ca","Montréal","CA","YUL","cfu"],["kinshasa-cd","Kinshasa","CD","FIH","c"],["goma-cd","Goma","CD","GOM","m"],["lubumbashi-cd","Lubumbashi","CD","FBM","c"],["bangui-cf","Bangui","CF","BGF","c"],["bangui-riverside-cf","Bangui riverside","CF","BGF","u"],["brazzaville-cg","Brazzaville","CG","BZV","c"],["pointe-noire-cg","Pointe-Noire","CG","PNR","b"],["zurich-ch","Zürich","CH","ZRH","c"],["geneva-ch","Geneva","CH","GVA","cm"],["lucerne-ch","Lucerne","CH","ZRH","m"],["abidjan-ci","Abidjan","CI","ABJ","cb"],["grand-bassam-ci","Grand-Bassam","CI","ABJ","bu"],["yamoussoukro-ci","Yamoussoukro","CI","ABJ","u"],["santiago-cl","Santiago","CL","SCL","cf"],["valparaiso-cl","Valparaíso","CL","SCL","bu"],["san-pedro-de-atacama-cl","San Pedro de Atacama","CL","CJC","m"],["douala-cm","Douala","CM","DLA","c"],["yaounde-cm","Yaoundé","CM","NSI","c"],["kribi-cm","Kribi","CM","DLA","b"],["beijing-cn","Beijing","CN","PEK PKX","cu"],["shanghai-cn","Shanghai","CN","PVG SHA","cf"],["guangzhou-cn","Guangzhou","CN","CAN","cf"],["bogota-co","Bogotá","CO","BOG","cu"],["cartagena-co","Cartagena","CO","CTG","bu"],["medellin-co","Medellín","CO","MDE","cm"],["san-jose-cr","San José","CR","SJO","c"],["la-fortuna-cr","La Fortuna","CR","SJO","m"],["tamarindo-cr","Tamarindo","CR","LIR","b"],["havana-cu","Havana","CU","HAV","uc"],["varadero-cu","Varadero","CU","VRA","b"],["trinidad-cu","Trinidad","CU","HAV","u"],["praia-cv","Praia","CV","RAI","cb"],["sal-cv","Sal","CV","SID","b"],["boa-vista-cv","Boa Vista","CV","BVC","b"],["larnaca-cy","Larnaca","CY","LCA","b"],["paphos-cy","Paphos","CY","PFO","bu"],["limassol-cy","Limassol","CY","LCA","bc"],["prague-cz","Prague","CZ","PRG","cuf"],["cesky-krumlov-cz","Český Krumlov","CZ","PRG","u"],["brno-cz","Brno","CZ","BRQ","c"],["frankfurt-de","Frankfurt","DE","FRA","c"],["munich-de","Munich","DE","MUC","cfu"],["berlin-de","Berlin","DE","BER","cu"],["djibouti-city-dj","Djibouti City","DJ","JIB","cb"],["lake-assal-dj","Lake Assal","DJ","JIB","m"],["copenhagen-dk","Copenhagen","DK","CPH","cf"],["aarhus-dk","Aarhus","DK","AAR","cu"],["billund-dk","Billund","DK","BLL","u"],["roseau-dm","Roseau","DM","DOM","m"],["portsmouth-dm","Portsmouth","DM","DOM","b"],["punta-cana-do","Punta Cana","DO","PUJ","b"],["santo-domingo-do","Santo Domingo","DO","SDQ","cu"],["puerto-plata-do","Puerto Plata","DO","POP","b"],["algiers-dz","Algiers","DZ","ALG","cu"],["oran-dz","Oran","DZ","ORN","bc"],["constantine-dz","Constantine","DZ","CZL","u"],["quito-ec","Quito","EC","UIO","cmu"],["guayaquil-ec","Guayaquil","EC","GYE","c"],["galapagos-ec","Galápagos","EC","GPS","b"],["tallinn-ee","Tallinn","EE","TLL","cu"],["tartu-ee","Tartu","EE","TAY","u"],["parnu-ee","Pärnu","EE","TLL","b"],["cairo-eg","Cairo","EG","CAI","uc"],["luxor-eg","Luxor","EG","LXR","u"],["hurghada-eg","Hurghada","EG","HRG","b"],["asmara-er","Asmara","ER","ASM","u"],["massawa-er","Massawa","ER","ASM","b"],["barcelona-es","Barcelona","ES","BCN","cbf"],["madrid-es","Madrid","ES","MAD","cfu"],["seville-es","Seville","ES","SVQ","uf"],["addis-ababa-et","Addis Ababa","ET","ADD","cf"],["lalibela-et","Lalibela","ET","ADD","u"],["gondar-et","Gondar","ET","GDQ","u"],["helsinki-fi","Helsinki","FI","HEL","c"],["rovaniemi-fi","Rovaniemi","FI","RVN","m"],["turku-fi","Turku","FI","TKU","u"],["nadi-fj","Nadi","FJ","NAN","b"],["suva-fj","Suva","FJ","SUV","c"],["denarau-fj","Denarau","FJ","NAN","b"],["pohnpei-fm","Pohnpei","FM","PNI","b"],["chuuk-fm","Chuuk","FM","TKK","b"],["paris-fr","Paris","FR","CDG ORY","cfu"],["nice-fr","Nice","FR","NCE","b"],["lyon-fr","Lyon","FR","LYS","f"],["libreville-ga","Libreville","GA","LBV","cb"],["port-gentil-ga","Port-Gentil","GA","POG","b"],["london-gb","London","GB","LHR LGW","cuf"],["manchester-gb","Manchester","GB","MAN","c"],["birmingham-gb","Birmingham","GB","BHX","c"],["st-george-s-gd","St George's","GD","GND","b"],["grand-anse-gd","Grand Anse","GD","GND","b"],["tbilisi-ge","Tbilisi","GE","TBS","cfu"],["batumi-ge","Batumi","GE","BUS","b"],["kazbegi-ge","Kazbegi","GE","TBS","m"],["accra-gh","Accra","GH","ACC","cb"],["cape-coast-gh","Cape Coast","GH","ACC","ub"],["kumasi-gh","Kumasi","GH","KMS","u"],["banjul-gm","Banjul","GM","BJL","c"],["kololi-gm","Kololi","GM","BJL","b"],["conakry-gn","Conakry","GN","CKY","cb"],["iles-de-los-gn","Îles de Los","GN","CKY","b"],["malabo-gq","Malabo","GQ","SSG","c"],["bata-gq","Bata","GQ","BSG","b"],["athens-gr","Athens","GR","ATH","ucf"],["santorini-gr","Santorini","GR","JTR","b"],["crete-heraklion-gr","Crete (Heraklion)","GR","HER","bu"],["antigua-guatemala-gt","Antigua Guatemala","GT","GUA","u"],["guatemala-city-gt","Guatemala City","GT","GUA","c"],["flores-tikal-gt","Flores (Tikal)","GT","FRS","u"],["bissau-gw","Bissau","GW","OXB","c"],["bijagos-gw","Bijagós","GW","OXB","b"],["georgetown-gy","Georgetown","GY","GEO","c"],["kaieteur-gy","Kaieteur","GY","GEO","m"],["roatan-hn","Roatán","HN","RTB","b"],["tegucigalpa-hn","Tegucigalpa","HN","TGU","c"],["copan-hn","Copán","HN","SAP","u"],["dubrovnik-hr","Dubrovnik","HR","DBV","bu"],["split-hr","Split","HR","SPU","b"],["zagreb-hr","Zagreb","HR","ZAG","c"],["port-au-prince-ht","Port-au-Prince","HT","PAP","c"],["cap-haitien-ht","Cap-Haïtien","HT","CAP","ub"],["budapest-hu","Budapest","HU","BUD","cuf"],["lake-balaton-hu","Lake Balaton","HU","BUD","b"],["debrecen-hu","Debrecen","HU","DEB","u"],["bali-id","Bali","ID","DPS","bu"],["jakarta-id","Jakarta","ID","CGK","cf"],["yogyakarta-id","Yogyakarta","ID","YIA","u"],["dublin-ie","Dublin","IE","DUB","c"],["galway-ie","Galway","IE","SNN","u"],["cork-ie","Cork","IE","ORK","f"],["tel-aviv-il","Tel Aviv","IL","TLV","cb"],["jerusalem-il","Jerusalem","IL","TLV","u"],["eilat-il","Eilat","IL","ETM","b"],["goa-in","Goa","IN","GOI GOX","b"],["leh-in","Leh","IN","IXL","m"],["port-blair-in","Port Blair","IN","IXZ","b"],["baghdad-iq","Baghdad","IQ","BGW","u"],["basra-iq","Basra","IQ","BSR","c"],["erbil-iq","Erbil","IQ","EBL","u"],["tehran-ir","Tehran","IR","IKA","cu"],["isfahan-ir","Isfahan","IR","IFN","u"],["shiraz-ir","Shiraz","IR","SYZ","u"],["reykjavik-is","Reykjavík","IS","KEF","c"],["vik-is","Vík","IS","KEF","m"],["akureyri-is","Akureyri","IS","AEY","m"],["rome-it","Rome","IT","FCO","uf"],["milan-it","Milan","IT","MXP LIN","cf"],["venice-it","Venice","IT","VCE","u"],["montego-bay-jm","Montego Bay","JM","MBJ","b"],["kingston-jm","Kingston","JM","KIN","c"],["negril-jm","Negril","JM","MBJ","b"],["amman-jo","Amman","JO","AMM","cu"],["petra-jo","Petra","JO","AMM","u"],["aqaba-jo","Aqaba","JO","AQJ","b"],["tokyo-jp","Tokyo","JP","NRT HND","cfu"],["kyoto-jp","Kyoto","JP","KIX","u"],["osaka-jp","Osaka","JP","KIX","fc"],["nairobi-ke","Nairobi","KE","NBO","c"],["mombasa-ke","Mombasa","KE","MBA","b"],["maasai-mara-ke","Maasai Mara","KE","NBO","u"],["bishkek-kg","Bishkek","KG","BSZ FRU","c"],["issyk-kul-kg","Issyk-Kul","KG","BSZ FRU","m"],["osh-kg","Osh","KG","OSS","u"],["phnom-penh-kh","Phnom Penh","KH","KTI PNH","cu"],["siem-reap-kh","Siem Reap","KH","SAI","u"],["sihanoukville-kh","Sihanoukville","KH","KOS","b"],["tarawa-ki","Tarawa","KI","TRW","b"],["kiritimati-ki","Kiritimati","KI","CXI","b"],["moroni-km","Moroni","KM","HAH","b"],["anjouan-km","Anjouan","KM","AJN","b"],["basseterre-kn","Basseterre","KN","SKB","b"],["nevis-kn","Nevis","KN","NEV","b"],["pyongyang-kp","Pyongyang","KP","FNJ","c"],["kaesong-kp","Kaesong","KP","FNJ","u"],["seoul-kr","Seoul","KR","ICN GMP","cfu"],["busan-kr","Busan","KR","PUS","bf"],["jeju-kr","Jeju","KR","CJU","b"],["kuwait-city-kw","Kuwait City","KW","KWI","cf"],["failaka-island-kw","Failaka Island","KW","KWI","b"],["almaty-kz","Almaty","KZ","ALA","cm"],["astana-kz","Astana","KZ","NQZ","c"],["shymkent-kz","Shymkent","KZ","CIT","u"],["luang-prabang-la","Luang Prabang","LA","LPQ","u"],["vientiane-la","Vientiane","LA","VTE","c"],["vang-vieng-la","Vang Vieng","LA","VTE","m"],["beirut-lb","Beirut","LB","BEY","cf"],["byblos-lb","Byblos","LB","BEY","ub"],["baalbek-lb","Baalbek","LB","BEY","u"],["castries-lc","Castries","LC","UVF SLU","b"],["soufriere-lc","Soufrière","LC","UVF","bm"],["vaduz-li","Vaduz","LI","ZRH","m"],["malbun-li","Malbun","LI","ZRH","m"],["colombo-lk","Colombo","LK","CMB","cf"],["galle-lk","Galle","LK","CMB","bu"],["kandy-lk","Kandy","LK","CMB","um"],["monrovia-lr","Monrovia","LR","ROB","cb"],["robertsport-lr","Robertsport","LR","ROB","b"],["maseru-ls","Maseru","LS","MSU","c"],["semonkong-ls","Semonkong","LS","MSU","m"],["vilnius-lt","Vilnius","LT","VNO","cu"],["kaunas-lt","Kaunas","LT","KUN","c"],["klaipeda-lt","Klaipėda","LT","PLQ","b"],["luxembourg-city-lu","Luxembourg City","LU","LUX","c"],["vianden-lu","Vianden","LU","LUX","u"],["riga-lv","Riga","LV","RIX","cu"],["jurmala-lv","Jūrmala","LV","RIX","b"],["tripoli-ly","Tripoli","LY","MJI","c"],["benghazi-ly","Benghazi","LY","BEN","c"],["leptis-magna-ly","Leptis Magna","LY","MJI","u"],["marrakech-ma","Marrakech","MA","RAK","uf"],["casablanca-ma","Casablanca","MA","CMN","c"],["fes-ma","Fes","MA","FEZ","u"],["monaco-mc","Monaco","MC","NCE","cb"],["monte-carlo-mc","Monte Carlo","MC","NCE","c"],["chisinau-md","Chișinău","MD","RMO","cf"],["orheiul-vechi-md","Orheiul Vechi","MD","RMO","u"],["kotor-me","Kotor","ME","TIV","bu"],["budva-me","Budva","ME","TIV","b"],["podgorica-me","Podgorica","ME","TGD","c"],["antananarivo-mg","Antananarivo","MG","TNR","c"],["nosy-be-mg","Nosy Be","MG","NOS","b"],["morondava-mg","Morondava","MG","MOQ","u"],["majuro-mh","Majuro","MH","MAJ","b"],["kwajalein-mh","Kwajalein","MH","KWA","b"],["skopje-mk","Skopje","MK","SKP","c"],["ohrid-mk","Ohrid","MK","OHD","ub"],["bamako-ml","Bamako","ML","BKO","c"],["djenne-ml","Djenné","ML","BKO","u"],["yangon-mm","Yangon","MM","RGN","cu"],["bagan-mm","Bagan","MM","NYU","u"],["mandalay-mm","Mandalay","MM","MDL","u"],["ulaanbaatar-mn","Ulaanbaatar","MN","UBN","c"],["gobi-dalanzadgad-mn","Gobi (Dalanzadgad)","MN","DLZ","m"],["kharkhorin-mn","Kharkhorin","MN","UBN","u"],["nouakchott-mr","Nouakchott","MR","NKC","cb"],["chinguetti-mr","Chinguetti","MR","NKC","u"],["valletta-mt","Valletta","MT","MLA","ub"],["mdina-mt","Mdina","MT","MLA","u"],["gozo-mt","Gozo","MT","MLA","b"],["mauritius-mu","Mauritius","MU","MRU","b"],["port-louis-mu","Port Louis","MU","MRU","cf"],["grand-baie-mu","Grand Baie","MU","MRU","b"],["male-mv","Malé","MV","MLE","bc"],["maafushi-mv","Maafushi","MV","MLE","b"],["addu-mv","Addu","MV","GAN","b"],["lilongwe-mw","Lilongwe","MW","LLW","c"],["lake-malawi-monkey-bay-mw","Lake Malawi (Monkey Bay)","MW","LLW","b"],["blantyre-mw","Blantyre","MW","BLZ","c"],["mexico-city-mx","Mexico City","MX","MEX","cfu"],["cancun-mx","Cancún","MX","CUN","b"],["oaxaca-mx","Oaxaca","MX","OAX","fu"],["kuala-lumpur-my","Kuala Lumpur","MY","KUL","cf"],["langkawi-my","Langkawi","MY","LGK","b"],["penang-my","Penang","MY","PEN","fb"],["maputo-mz","Maputo","MZ","MPM","cb"],["vilankulo-mz","Vilankulo","MZ","VNX","b"],["pemba-mz","Pemba","MZ","POL","b"],["windhoek-na","Windhoek","NA","WDH","c"],["swakopmund-na","Swakopmund","NA","WVB","bm"],["etosha-na","Etosha","NA","WDH","u"],["niamey-ne","Niamey","NE","NIM","c"],["agadez-ne","Agadez","NE","NIM","u"],["lagos-ng","Lagos","NG","LOS","cf"],["abuja-ng","Abuja","NG","ABV","c"],["calabar-ng","Calabar","NG","CBQ","b"],["granada-ni","Granada","NI","MGA","u"],["leon-ni","León","NI","MGA","u"],["san-juan-del-sur-ni","San Juan del Sur","NI","MGA","b"],["amsterdam-nl","Amsterdam","NL","AMS","cu"],["rotterdam-nl","Rotterdam","NL","RTM","c"],["utrecht-nl","Utrecht","NL","AMS","u"],["oslo-no","Oslo","NO","OSL","c"],["bergen-no","Bergen","NO","BGO","m"],["troms-no","Tromsø","NO","TOS","m"],["kathmandu-np","Kathmandu","NP","KTM","um"],["pokhara-np","Pokhara","NP","PKR","m"],["chitwan-np","Chitwan","NP","BHR","u"],["yaren-nr","Yaren","NR","INU","b"],["auckland-nz","Auckland","NZ","AKL","cb"],["queenstown-nz","Queenstown","NZ","ZQN","m"],["christchurch-nz","Christchurch","NZ","CHC","cm"],["muscat-om","Muscat","OM","MCT","cbu"],["salalah-om","Salalah","OM","SLL","bm"],["nizwa-om","Nizwa","OM","MCT","u"],["panama-city-pa","Panama City","PA","PTY","c"],["bocas-del-toro-pa","Bocas del Toro","PA","BOC","b"],["boquete-pa","Boquete","PA","DAV","m"],["lima-pe","Lima","PE","LIM","cf"],["cusco-pe","Cusco","PE","CUZ","um"],["arequipa-pe","Arequipa","PE","AQP","u"],["port-moresby-pg","Port Moresby","PG","POM","c"],["madang-pg","Madang","PG","MAG","b"],["manila-ph","Manila","PH","MNL","cf"],["cebu-ph","Cebu","PH","CEB","b"],["palawan-el-nido-ph","Palawan (El Nido)","PH","ENI PPS","b"],["lahore-pk","Lahore","PK","LHE","uf"],["islamabad-pk","Islamabad","PK","ISB","cm"],["karachi-pk","Karachi","PK","KHI","cb"],["warsaw-pl","Warsaw","PL","WAW","cu"],["krakow-pl","Kraków","PL","KRK","uf"],["gdansk-pl","Gdańsk","PL","GDN","bu"],["bethlehem-ps","Bethlehem","PS","AMM","u"],["jericho-ps","Jericho","PS","AMM","u"],["lisbon-pt","Lisbon","PT","LIS","cf"],["porto-pt","Porto","PT","OPO","fu"],["faro-algarve-pt","Faro (Algarve)","PT","FAO","b"],["koror-pw","Koror","PW","ROR","b"],["rock-islands-pw","Rock Islands","PW","ROR","b"],["asuncion-py","Asunción","PY","ASU","c"],["encarnacion-py","Encarnación","PY","ENO","u"],["doha-qa","Doha","QA","DOH","cf"],["al-wakrah-qa","Al Wakrah","QA","DOH","b"],["al-zubarah-qa","Al Zubarah","QA","DOH","u"],["bucharest-ro","Bucharest","RO","OTP","c"],["brasov-ro","Brașov","RO","OTP","mu"],["cluj-napoca-ro","Cluj-Napoca","RO","CLJ","c"],["belgrade-rs","Belgrade","RS","BEG","cf"],["novi-sad-rs","Novi Sad","RS","BEG","u"],["nis-rs","Niš","RS","INI","u"],["moscow-ru","Moscow","RU","SVO DME","cu"],["st-petersburg-ru","St Petersburg","RU","LED","uc"],["kazan-ru","Kazan","RU","KZN","u"],["kigali-rw","Kigali","RW","KGL","c"],["musanze-rw","Musanze","RW","KGL","m"],["lake-kivu-gisenyi-rw","Lake Kivu (Gisenyi)","RW","KGL","b"],["riyadh-sa","Riyadh","SA","RUH","c"],["jeddah-sa","Jeddah","SA","JED","cub"],["medina-sa","Medina","SA","MED","u"],["dammam-sa","Dammam","SA","DMM","cb"],["alula-sa","AlUla","SA","ULH","um"],["honiara-sb","Honiara","SB","HIR","b"],["gizo-sb","Gizo","SB","GZO","b"],["mahe-sc","Mahé","SC","SEZ","b"],["praslin-sc","Praslin","SC","PRI","b"],["la-digue-sc","La Digue","SC","SEZ","b"],["khartoum-sd","Khartoum","SD","KRT","c"],["port-sudan-sd","Port Sudan","SD","PZU","b"],["stockholm-se","Stockholm","SE","ARN","c"],["gothenburg-se","Gothenburg","SE","GOT","cf"],["kiruna-se","Kiruna","SE","KRN","m"],["singapore-sg","Singapore","SG","SIN","cf"],["sentosa-sg","Sentosa","SG","SIN","b"],["ljubljana-si","Ljubljana","SI","LJU","c"],["lake-bled-si","Lake Bled","SI","LJU","m"],["piran-si","Piran","SI","LJU","b"],["bratislava-sk","Bratislava","SK","BTS","c"],["high-tatras-sk","High Tatras","SK","TAT","m"],["freetown-sl","Freetown","SL","FNA","cb"],["banana-islands-sl","Banana Islands","SL","FNA","b"],["san-marino-sm","San Marino","SM","RMI BLQ","um"],["borgo-maggiore-sm","Borgo Maggiore","SM","RMI","u"],["dakar-sn","Dakar","SN","DSS","cb"],["saint-louis-sn","Saint-Louis","SN","DSS","u"],["saly-sn","Saly","SN","DSS","b"],["mogadishu-so","Mogadishu","SO","MGQ","cb"],["hargeisa-so","Hargeisa","SO","HGA","u"],["paramaribo-sr","Paramaribo","SR","PBM","cu"],["brownsberg-sr","Brownsberg","SR","PBM","m"],["juba-ss","Juba","SS","JUB","c"],["nimule-ss","Nimule","SS","JUB","u"],["sao-tome-st","São Tomé","ST","TMS","b"],["principe-st","Príncipe","ST","PCP","b"],["san-salvador-sv","San Salvador","SV","SAL","c"],["el-tunco-sv","El Tunco","SV","SAL","b"],["suchitoto-sv","Suchitoto","SV","SAL","u"],["damascus-sy","Damascus","SY","DAM","uc"],["aleppo-sy","Aleppo","SY","ALP","u"],["latakia-sy","Latakia","SY","DAM","b"],["mbabane-sz","Mbabane","SZ","SHO","c"],["ezulwini-sz","Ezulwini","SZ","SHO","m"],["n-djamena-td","N'Djamena","TD","NDJ","c"],["zakouma-td","Zakouma","TD","NDJ","u"],["lome-tg","Lomé","TG","LFW","cb"],["kpalime-tg","Kpalimé","TG","LFW","m"],["bangkok-th","Bangkok","TH","BKK DMK","cfu"],["phuket-th","Phuket","TH","HKT","b"],["krabi-th","Krabi","TH","KBV","b"],["chiang-mai-th","Chiang Mai","TH","CNX","mu"],["dushanbe-tj","Dushanbe","TJ","DYU","c"],["khujand-tj","Khujand","TJ","LBD","u"],["iskanderkul-tj","Iskanderkul","TJ","DYU","m"],["dili-tl","Dili","TL","DIL","bc"],["atauro-tl","Atauro","TL","DIL","b"],["ashgabat-tm","Ashgabat","TM","ASB","c"],["mary-merv-tm","Mary (Merv)","TM","MYP","u"],["tunis-tn","Tunis","TN","TUN","cu"],["djerba-tn","Djerba","TN","DJE","b"],["sousse-tn","Sousse","TN","MIR NBE","b"],["nuku-alofa-to","Nuku'alofa","TO","TBU","b"],["vava-u-to","Vava'u","TO","VAV","b"],["istanbul-tr","Istanbul","TR","IST SAW","cfu"],["antalya-tr","Antalya","TR","AYT","b"],["cappadocia-tr","Cappadocia","TR","NAV ASR","um"],["port-of-spain-tt","Port of Spain","TT","POS","cf"],["tobago-tt","Tobago","TT","TAB","b"],["funafuti-tv","Funafuti","TV","FUN","b"],["taipei-tw","Taipei","TW","TPE","cf"],["kaohsiung-tw","Kaohsiung","TW","KHH","c"],["hualien-tw","Hualien","TW","HUN","m"],["zanzibar-tz","Zanzibar","TZ","ZNZ","bu"],["dar-es-salaam-tz","Dar es Salaam","TZ","DAR","cb"],["arusha-serengeti-tz","Arusha (Serengeti)","TZ","JRO","um"],["kyiv-ua","Kyiv","UA","KBP","cu"],["lviv-ua","Lviv","UA","LWO","u"],["odesa-ua","Odesa","UA","ODS","b"],["kampala-ug","Kampala","UG","EBB","c"],["entebbe-ug","Entebbe","UG","EBB","b"],["jinja-ug","Jinja","UG","EBB","u"],["new-york-us","New York","US","JFK EWR","cfu"],["san-francisco-us","San Francisco","US","SFO","cf"],["chicago-us","Chicago","US","ORD","cf"],["montevideo-uy","Montevideo","UY","MVD","c"],["punta-del-este-uy","Punta del Este","UY","PDP","b"],["colonia-del-sacramento-uy","Colonia del Sacramento","UY","MVD","u"],["tashkent-uz","Tashkent","UZ","TAS","c"],["samarkand-uz","Samarkand","UZ","SKD","u"],["bukhara-uz","Bukhara","UZ","BHK","u"],["namangan-uz","Namangan","UZ","NMA","u"],["vatican-city-va","Vatican City","VA","FCO","u"],["castel-gandolfo-va","Castel Gandolfo","VA","FCO","u"],["kingstown-vc","Kingstown","VC","SVD","b"],["bequia-vc","Bequia","VC","BQU","b"],["caracas-ve","Caracas","VE","CCS","c"],["isla-margarita-ve","Isla Margarita","VE","PMV","b"],["merida-ve","Mérida","VE","CCS","m"],["hanoi-vn","Hanoi","VN","HAN","cfu"],["ho-chi-minh-city-vn","Ho Chi Minh City","VN","SGN","cf"],["da-nang-vn","Da Nang","VN","DAD","bf"],["port-vila-vu","Port Vila","VU","VLI","b"],["espiritu-santo-vu","Espiritu Santo","VU","SON","b"],["apia-ws","Apia","WS","APW","b"],["savai-i-ws","Savai'i","WS","APW","b"],["pristina-xk","Pristina","XK","PRN","c"],["prizren-xk","Prizren","XK","PRN","u"],["aden-ye","Aden","YE","ADE","bc"],["sana-a-ye","Sana'a","YE","SAH","u"],["socotra-ye","Socotra","YE","SCT","bm"],["cape-town-za","Cape Town","ZA","CPT","cbf"],["johannesburg-za","Johannesburg","ZA","JNB","c"],["durban-za","Durban","ZA","DUR","b"],["lusaka-zm","Lusaka","ZM","LUN","c"],["livingstone-zm","Livingstone","ZM","LVI","um"],["south-luangwa-zm","South Luangwa","ZM","MFU","u"],["victoria-falls-zw","Victoria Falls","ZW","VFA","u"],["harare-zw","Harare","ZW","HRE","c"],["bulawayo-zw","Bulawayo","ZW","BUQ","u"],["hong-kong-hk","Hong Kong","HK","HKG","cf"],["lantau-hk","Lantau","HK","HKG","mb"]],"RT":{"BLR":{"AUH":["Air India Express, Akasa Air, Etihad Airways","active",""],"ADD":["Ethiopian Airlines","active",""],"AMS":["KLM","active",""],"BAH":["Gulf Air","active",""],"DMK":["Thai AirAsia, Thai Lion Air","active",""],"BKK":["Air India Express, IndiGo, Thai Airways","active",""],"CMB":["IndiGo, SriLankan Airlines","active",""],"DMM":["Air India Express","active",""],"DPS":["IndiGo","active",""],"DOH":["Air India Express, IndiGo, Qatar Airways","active",""],"DXB":["Air India Express, Emirates, IndiGo","active",""],"FRA":["Lufthansa","active",""],"HAN":["Vietnam Airlines","active",""],"SGN":["VietJet Air","active",""],"HKG":["Cathay Pacific","active",""],"JED":["Air India Express, Akasa Air, IndiGo","active",""],"KTM":["Air India Express, Nepal Airlines","active",""],"KUL":["AirAsia, Batik Air Malaysia, IndiGo","active",""],"KWI":["Air India Express, Jazeera Airways, Kuwait Airways","active",""],"LGK":["IndiGo","active",""],"LHR":["Air India, British Airways, Virgin Atlantic","active",""],"MLE":["IndiGo","active",""],"MRU":["IndiGo","active",""],"MUC":["Lufthansa","active",""],"MCT":["Oman Air, SalamAir","active",""],"CDG":["Air France","active",""],"HKT":["Air India Express, Akasa Air, IndiGo","active",""],"RUH":["Air India Express","active",""],"SHJ":["Air Arabia","active",""],"SIN":["IndiGo, Singapore Airlines","active",""],"SYD":["Qantas","active","2026-10-25"],"NRT":["Japan Airlines","active",""],"ZRH":["Swiss","active","2026-10-25"]},"BOM":{"AUH":["Air Arabia Abu Dhabi, Air India Express, Etihad Airways","active",""],"ADD":["Ethiopian Airlines","active",""],"ADE":["Yemenia","seasonal",""],"ALA":["Air Astana, IndiGo","active",""],"AMM":["Royal Jordanian","active",""],"AMS":["IndiGo, KLM","active",""],"ATH":["IndiGo","active",""],"BGW":["Iraqi Airways","active",""],"BAH":["Gulf Air, IndiGo","active",""],"GYD":["Azerbaijan Airlines","active",""],"DMK":["Thai Lion Air","active",""],"BKK":["Air India, IndiGo, Thai Airways","active",""],"CAI":["Egyptair","active",""],"CMB":["Air India, IndiGo, SriLankan Airlines","active",""],"CPH":["SAS","active",""],"DMM":["Air India, Air India Express, IndiGo","active",""],"DAR":["Air Tanzania, IndiGo","active",""],"DPS":["IndiGo","active","2027-03-01"],"DAC":["Air India, IndiGo","active",""],"DOH":["Akasa Air, Air India, IndiGo","active",""],"DXB":["Air India, Air India Express, Emirates","active",""],"EBB":["Uganda Airlines","active",""],"FJR":["IndiGo","active",""],"FRA":["Air India, Lufthansa","active",""],"HAN":["Akasa Air, IndiGo, Vietnam Airlines","active",""],"SGN":["VietJet Air, Vietnam Airlines","active",""],"HKG":["Cathay Pacific","active",""],"IST":["IndiGo","active",""],"CGK":["IndiGo","active",""],"JED":["Air India, Air India Express, Akasa Air","active",""],"KTM":["IndiGo, Nepal Airlines","active",""],"KUL":["Batik Air Malaysia, Malaysia Airlines","active",""],"KWI":["Air India Express, Akasa Air, IndiGo","active",""],"LHR":["Air India, British Airways, Virgin Atlantic","active",""],"SEZ":["IndiGo","active",""],"MLE":["IndiGo","active",""],"MNL":["Philippine Airlines","active","2026-12-16"],"MRU":["Air Mauritius, Air India","active",""],"MED":["IndiGo","active",""],"MUC":["Lufthansa","active",""],"MCT":["Air India Express, IndiGo, Oman Air","active",""],"NBO":["IndiGo, Kenya Airways","active",""],"JFK":["Air India","active",""],"EWR":["Air India","active",""],"CDG":["Air France","active",""],"PBH":["Bhutan Airlines","seasonal",""],"HKT":["Akasa Air, IndiGo, SpiceJet","active",""],"RKT":["IndiGo","active",""],"RUH":["Air India, Air India Express, Akasa Air","active",""],"SAH":["Yemenia","seasonal",""],"SHJ":["Air Arabia, Air India Express, IndiGo","active",""],"SIN":["Air India, IndiGo, Singapore Airlines","active",""],"TAS":["IndiGo, Uzbekistan Airways","active",""],"TBS":["IndiGo","active",""],"HND":["Air India","active",""],"NRT":["ANA","active",""],"YYZ":["Air India","seasonal",""],"ZRH":["Swiss","active",""]},"HYD":{"SHJ":["Air Arabia","active",""],"AUH":["Air India Express, Etihad Airways, IndiGo","active",""],"DXB":["Air India Express, Emirates, flydubai","active",""],"JED":["Air India Express, IndiGo, Saudia","active",""],"HKT":["Air India Express","active",""],"KUL":["AirAsia, Malaysia Airlines","active",""],"LHR":["British Airways","active",""],"HKG":["Cathay Pacific","active",""],"TAS":["Centrum Air","active",""],"ADD":["Ethiopian Airlines","active",""],"RUH":["flyadeal, flynas, IndiGo","active",""],"BAH":["Gulf Air, IndiGo","active",""],"BKK":["IndiGo, Thai Airways","active",""],"DMK":["Nok Air, Thai AirAsia","active",""],"CMB":["IndiGo, SriLankan Airlines","active",""],"DMM":["IndiGo","active",""],"DAC":["IndiGo","active",""],"DOH":["IndiGo, Qatar Airways","active",""],"KWI":["IndiGo, Jazeera Airways, Kuwait Airways","active",""],"MED":["IndiGo","active",""],"MCT":["IndiGo, Oman Air, SalamAir","active",""],"RKT":["IndiGo","active",""],"SIN":["IndiGo, Singapore Airlines","active",""],"AMS":["KLM","active",""],"FRA":["Lufthansa","active",""],"SGN":["VietJet Air","active",""],"HAN":["Vietnam Airlines","active",""]},"DEL":{"AMS":["Air India, KLM","active",""],"BKK":["Air India, IndiGo, Thai Airways","active",""],"DMK":["Thai AirAsia X, Thai Lion Air","active",""],"BHX":["Air India","active",""],"ORD":["Air India","active",""],"CMB":["Air India, IndiGo, SriLankan Airlines","active",""],"CPH":["Air India","active",""],"DPS":["Air India, IndiGo","active",""],"DAC":["IndiGo, Air India","active",""],"DOH":["Air India, IndiGo, Qatar Airways","active",""],"DXB":["Emirates, flydubai, IndiGo","active",""],"FRA":["Air India, Lufthansa","active",""],"HAN":["Air India, IndiGo, VietJet Air","active",""],"SGN":["Air India, VietJet Air, Vietnam Airlines","active",""],"HKG":["Air India, Cathay Pacific, IndiGo","active",""],"JED":["Saudia, IndiGo, Air India","active",""],"KTM":["Air India, IndiGo, Nepal Airlines","active",""],"KUL":["Air India, AirAsia X, Batik Air Malaysia","active",""],"LHR":["Air India, British Airways, IndiGo","active",""],"MLE":["Air India","active",""],"MNL":["Air India","active",""],"MEL":["Air India","active",""],"MXP":["Air India","active",""],"EWR":["Air India, United Airlines","active",""],"JFK":["Air India, American Airlines","active",""],"CDG":["Air India, Air France","active",""],"RUH":["Flynas, Saudia, IndiGo","active",""],"FCO":["Air India, ITA Airways","active",""],"SFO":["Air India","active",""],"ICN":["Air India, Korean Air","active",""],"PVG":["Air India, China Eastern","active",""],"SIN":["Singapore Airlines, IndiGo, Air India","active",""],"SYD":["Air India","unconfirmed",""],"TLV":["Air India","active",""],"HND":["Air India, ANA, Japan Airlines","active",""],"NRT":["Japan Airlines","active",""],"YYZ":["Air India, Air Canada","active",""],"YVR":["Air India","active",""],"VIE":["Air India","active",""],"RGN":["Myanmar Airways International, Air India","active",""],"ZRH":["Air India, Swiss","active",""],"AUH":["Etihad Airways, Air India Express","active",""],"DMM":["Air India Express, IndiGo","active",""],"KWI":["Air India Express, IndiGo, Jazeera Airways","active",""],"SHJ":["Air India Express, Air Arabia","active",""],"FRU":["Aero Nomad Airlines, TezJet","active",""],"SVO":["Aeroflot","active",""],"ALG":["Air Algérie","active","2026-10-26"],"ALA":["Air Astana","active",""],"PNH":["Air Cambodia","active",""],"YUL":["Air Canada","seasonal",""],"PEK":["Air China","active",""],"MRU":["Air Mauritius","active",""],"KBL":["Ariana Afghan Airlines, Kam Air","active",""],"GYD":["Azerbaijan Airlines, IndiGo","active",""],"MSQ":["Belavia","active",""],"TAS":["Centrum Air, Uzbekistan Airways","active",""],"PBH":["Drukair","active",""],"CAI":["Egyptair","active",""],"ADD":["Ethiopian Airlines","active",""],"HEL":["Finnair","active",""],"BAH":["Gulf Air","active",""],"ATH":["IndiGo","active",""],"CAN":["IndiGo","active",""],"IST":["IndiGo","active",""],"KBV":["IndiGo","active",""],"MAN":["IndiGo","active",""],"HKT":["IndiGo","active",""],"BGW":["Iraqi Airways","active",""],"BSR":["Iraqi Airways","active",""],"WAW":["LOT","active",""],"MUC":["Lufthansa","active",""],"IKA":["Mahan Air","active",""],"MCT":["Oman Air","active",""],"AMM":["Royal Jordanian","active","2026-09-17"],"DYU":["Somon Air","active",""],"ASB":["Turkmenistan Airlines","active",""],"NMA":["Uzbekistan Airways","unconfirmed",""]}},"AP":{"HIR":[-9.43,160.05],"GZO":[-8.1,156.86],"INU":[-0.55,166.92],"MAG":[-5.21,145.79],"POM":[-9.44,147.22],"AEY":[65.66,-18.07],"KEF":[63.99,-22.61],"PRN":[42.57,21.04],"SPR":[17.91,-87.97],"YUL":[45.47,-73.74],"YVR":[49.19,-123.18],"YYZ":[43.68,-79.63],"ALG":[36.69,3.21],"CZL":[36.28,6.62],"ORN":[35.62,-0.62],"COO":[6.36,2.38],"OUA":[12.35,-1.51],"BOY":[11.16,-4.33],"ACC":[5.61,-0.17],"KMS":[6.71,-1.59],"ABJ":[5.26,-3.93],"ABV":[9.01,7.26],"CBQ":[4.98,8.35],"LOS":[6.58,3.32],"NIM":[13.48,2.18],"MIR":[35.76,10.75],"NBE":[36.08,10.44],"TUN":[36.85,10.23],"DJE":[33.87,10.78],"LFW":[6.17,1.25],"BRU":[50.9,4.48],"BER":[52.36,13.5],"FRA":[50.03,8.56],"MUC":[48.35,11.79],"TLL":[59.41,24.83],"TAY":[58.31,26.69],"HEL":[60.32,24.96],"RVN":[66.56,25.83],"TKU":[60.51,22.26],"BHX":[52.45,-1.75],"MAN":[53.35,-2.28],"LGW":[51.15,-0.19],"LHR":[51.47,-0.46],"AMS":[52.31,4.76],"RTM":[51.96,4.44],"ORK":[51.84,-8.49],"DUB":[53.43,-6.26],"SNN":[52.7,-8.92],"AAR":[56.3,10.62],"BLL":[55.74,9.16],"CPH":[55.62,12.66],"LUX":[49.63,6.21],"BGO":[60.29,5.22],"OSL":[60.19,11.1],"TOS":[69.68,18.92],"GDN":[54.38,18.47],"KRK":[50.08,19.78],"WAW":[52.17,20.97],"GOT":[57.66,12.28],"KRN":[67.82,20.34],"ARN":[59.65,17.93],"RIX":[56.92,23.97],"KUN":[54.96,24.09],"PLQ":[55.97,21.09],"VNO":[54.63,25.29],"CPT":[-33.97,18.6],"DUR":[-29.61,31.12],"JNB":[-26.14,28.25],"BBK":[-17.83,25.17],"MUB":[-19.97,23.43],"GBE":[-24.56,25.92],"BZV":[-4.25,15.25],"PNR":[-4.82,11.89],"SHO":[-26.36,31.72],"BGF":[4.4,18.52],"BSG":[1.91,9.81],"SSG":[3.76,8.71],"MRU":[-20.43,57.68],"DLA":[4.01,9.72],"NSI":[3.72,11.55],"LVI":[-17.82,25.82],"LUN":[-15.33,28.45],"MFU":[-13.26,31.94],"HAH":[-11.53,43.27],"AJN":[-12.13,44.43],"TNR":[-18.8,47.48],"MOQ":[-20.28,44.32],"NOS":[-13.31,48.31],"NBJ":[-9.05,13.5],"CBT":[-12.48,13.49],"SDD":[-14.92,13.58],"POG":[-0.71,8.75],"LBV":[0.46,9.41],"PCP":[1.66,7.41],"TMS":[0.38,6.71],"MPM":[-25.92,32.57],"POL":[-12.99,40.52],"VNX":[-22.02,35.31],"SEZ":[-4.67,55.52],"PRI":[-4.32,55.69],"NDJ":[12.13,15.03],"BUQ":[-20.02,28.62],"VFA":[-18.1,25.84],"HRE":[-17.93,31.09],"BLZ":[-15.68,34.97],"LLW":[-13.79,33.78],"MSU":[-29.46,27.55],"WVB":[-22.98,14.65],"WDH":[-22.48,17.47],"FIH":[-4.39,15.44],"GOM":[-1.67,29.24],"FBM":[-11.59,27.53],"BKO":[12.53,-7.95],"BJL":[13.34,-16.65],"FNA":[8.62,-13.2],"OXB":[11.89,-15.65],"ROB":[6.23,-10.36],"FEZ":[33.93,-4.98],"CMN":[33.37,-7.59],"RAK":[31.6,-8.04],"DSS":[14.67,-17.07],"NKC":[18.31,-15.97],"CKY":[9.58,-13.61],"SID":[16.74,-22.95],"BVC":[16.14,-22.89],"RAI":[14.94,-23.48],"ADD":[8.98,38.8],"GDQ":[12.52,37.43],"BJM":[-3.32,29.32],"HGA":[9.51,44.08],"MGQ":[2.01,45.3],"JIB":[11.55,43.16],"CAI":[30.11,31.4],"HRG":[27.18,33.8],"LXR":[25.67,32.71],"ASM":[15.29,38.91],"JUB":[4.87,31.6],"NBO":[-1.32,36.93],"MBA":[-4.03,39.59],"BEN":[32.1,20.27],"MJI":[32.89,13.29],"KGL":[-1.97,30.14],"PZU":[19.43,37.23],"KRT":[15.59,32.55],"DAR":[-6.87,39.21],"JRO":[-3.43,37.07],"ZNZ":[-6.22,39.22],"EBB":[0.04,32.44],"EWR":[40.69,-74.17],"KTI":[11.36,104.92],"JFK":[40.64,-73.78],"ORD":[41.98,-87.9],"SFO":[37.62,-122.37],"TIA":[41.41,19.72],"SOF":[42.7,23.42],"VAR":[43.23,27.83],"LCA":[34.88,33.62],"PFO":[34.72,32.49],"DBV":[42.56,18.27],"SPU":[43.54,16.3],"ZAG":[45.74,16.07],"BCN":[41.3,2.08],"MAD":[40.49,-3.57],"SVQ":[37.42,-5.89],"LYS":[45.73,5.09],"NCE":[43.66,7.22],"CDG":[49.01,2.55],"ORY":[48.73,2.36],"ATH":[37.94,23.94],"HER":[35.34,25.18],"JTR":[36.4,25.48],"BUD":[47.43,19.26],"DEB":[47.49,21.62],"MXP":[45.63,8.73],"LIN":[45.45,9.28],"BLQ":[44.54,11.29],"RMI":[44.02,12.61],"VCE":[45.51,12.35],"FCO":[41.8,12.25],"LJU":[46.22,14.46],"PRG":[50.1,14.26],"BRQ":[49.15,16.69],"TLV":[32.01,34.89],"ETM":[29.73,35.01],"MLA":[35.85,14.49],"INN":[47.26,11.34],"SZG":[47.79,13.0],"VIE":[48.11,16.57],"FAO":[37.02,-7.97],"OPO":[41.25,-8.68],"LIS":[38.78,-9.14],"BNX":[44.94,17.3],"OMO":[43.28,17.85],"SJJ":[43.82,18.33],"CLJ":[46.79,23.69],"OTP":[44.57,26.1],"GVA":[46.24,6.11],"ZRH":[47.46,8.55],"AYT":[36.9,30.8],"ASR":[38.77,35.5],"NAV":[38.77,34.53],"SAW":[40.9,29.31],"IST":[41.27,28.73],"RMO":[46.93,28.93],"OHD":[41.18,20.74],"SKP":[41.96,21.62],"BEG":[44.82,20.31],"INI":[43.34,21.86],"TGD":[42.36,19.25],"TIV":[42.4,18.72],"BTS":[48.17,17.21],"TAT":[49.07,20.24],"PUJ":[18.57,-68.36],"POP":[19.76,-70.57],"SDQ":[18.43,-69.67],"GUA":[14.58,-90.53],"FRS":[16.91,-89.87],"SAP":[15.45,-87.92],"RTB":[16.32,-86.52],"TGU":[14.06,-87.22],"KIN":[17.94,-76.79],"MBJ":[18.5,-77.91],"MEX":[19.44,-99.07],"OAX":[17.0,-96.73],"CUN":[21.04,-86.87],"MGA":[12.14,-86.17],"BOC":[9.34,-82.25],"DAV":[8.39,-82.44],"PTY":[9.07,-79.38],"LIR":[10.59,-85.54],"SJO":[9.99,-84.21],"SAL":[13.44,-89.06],"CAP":[19.73,-72.2],"PAP":[18.58,-72.29],"HAV":[22.99,-82.41],"VRA":[23.03,-81.44],"GGT":[23.56,-75.88],"NAS":[25.04,-77.47],"BZE":[17.54,-88.3],"NAN":[-17.76,177.44],"SUV":[-18.04,178.56],"TBU":[-21.24,-175.15],"VAV":[-18.59,-173.96],"FUN":[-8.52,179.2],"TRW":[1.38,173.15],"APW":[-13.83,-172.01],"SON":[-15.51,167.22],"VLI":[-17.7,168.32],"AKL":[-37.01,174.79],"CHC":[-43.49,172.53],"ZQN":[-45.02,168.75],"HEA":[34.21,62.23],"KBL":[34.57,69.21],"MZR":[36.7,67.21],"BAH":[26.27,50.64],"ULH":[26.48,38.12],"DMM":[26.47,49.8],"JED":[21.68,39.16],"MED":[24.55,39.71],"RUH":[24.96,46.7],"IFN":[32.76,51.88],"IKA":[35.42,51.15],"SYZ":[29.54,52.59],"AMM":[31.72,35.99],"AQJ":[29.61,35.02],"KWI":[29.22,47.97],"BEY":[33.82,35.49],"AUH":[24.44,54.65],"DXB":[25.25,55.37],"FJR":[25.11,56.33],"RKT":[25.61,55.94],"SHJ":[25.33,55.52],"MCT":[23.6,58.29],"SLL":[17.04,54.09],"ISB":[33.55,72.83],"KHI":[24.91,67.16],"LHE":[31.52,74.4],"BGW":[33.26,44.23],"EBL":[36.24,43.95],"BSR":[30.55,47.66],"ALP":[36.18,37.23],"DAM":[33.41,36.52],"DOH":[25.27,51.61],"ADE":[12.83,45.03],"SAH":[15.48,44.22],"SCT":[12.63,53.91],"MAJ":[7.07,171.27],"KWA":[8.72,167.73],"CXI":[1.99,-157.35],"TKK":[7.46,151.84],"PNI":[6.99,158.21],"ROR":[7.37,134.54],"KHH":[22.58,120.35],"TPE":[25.08,121.23],"HUN":[24.02,121.62],"NRT":[35.77,140.39],"KIX":[34.43,135.24],"HND":[35.55,139.79],"CJU":[33.51,126.49],"PUS":[35.18,128.94],"ICN":[37.47,126.45],"GMP":[37.56,126.79],"ENI":[11.2,119.42],"MNL":[14.51,121.02],"CEB":[10.31,123.98],"PPS":[9.74,118.76],"AEP":[-34.56,-58.42],"EZE":[-34.82,-58.54],"MDZ":[-32.83,-68.79],"BRC":[-41.15,-71.16],"GIG":[-22.81,-43.25],"GRU":[-23.43,-46.47],"SSA":[-12.91,-38.32],"CJC":[-22.5,-68.9],"SCL":[-33.39,-70.79],"GPS":[-0.45,-90.27],"GYE":[-2.16,-79.88],"UIO":[-0.13,-78.35],"ASU":[-25.24,-57.52],"ENO":[-27.23,-55.84],"BOG":[4.7,-74.15],"CTG":[10.44,-75.51],"MDE":[6.16,-75.42],"LPB":[-16.51,-68.19],"UYU":[-20.44,-66.86],"VVI":[-17.64,-63.14],"PBM":[5.45,-55.19],"LIM":[-12.02,-77.11],"AQP":[-16.34,-71.57],"CUZ":[-13.54,-71.94],"PDP":[-34.86,-55.09],"MVD":[-34.84,-56.03],"PMV":[10.91,-63.97],"CCS":[10.6,-66.99],"GEO":[6.5,-58.25],"ANU":[17.14,-61.79],"BGI":[13.07,-59.49],"DOM":[15.55,-61.3],"GND":[12.0,-61.79],"SKB":[17.31,-62.72],"NEV":[17.21,-62.59],"SLU":[14.02,-60.99],"UVF":[13.73,-60.95],"TAB":[11.15,-60.83],"POS":[10.6,-61.34],"SVD":[13.16,-61.15],"BQU":[12.99,-61.26],"ALA":[43.35,77.04],"NQZ":[51.03,71.47],"BSZ":[43.06,74.48],"OSS":[40.61,72.79],"CIT":[42.37,69.48],"GYD":[40.47,50.05],"GBB":[40.81,47.73],"LWN":[40.75,43.86],"EVN":[40.15,44.4],"BUS":[41.61,41.6],"TBS":[41.67,44.95],"KBP":[50.35,30.89],"LWO":[49.81,23.96],"ODS":[46.43,30.67],"LED":[59.8,30.26],"BQT":[52.11,23.9],"MSQ":[53.89,28.04],"ASB":[37.99,58.36],"MYP":[37.62,61.9],"DYU":[38.54,68.82],"LBD":[40.22,69.69],"NMA":[40.98,71.56],"BHK":[39.78,64.48],"SKD":[39.7,66.98],"TAS":[41.26,69.28],"DME":[55.41,37.91],"SVO":[55.98,37.39],"KZN":[55.61,49.28],"BOM":[19.09,72.87],"CMB":[7.18,79.88],"PNH":[11.55,104.84],"SAI":[13.37,104.22],"KOS":[10.57,103.63],"CXB":[21.46,91.96],"DAC":[23.84,90.4],"ZYL":[24.96,91.86],"HKG":[22.31,113.91],"DEL":[28.56,77.1],"IXL":[34.14,77.55],"LPQ":[19.9,102.17],"VTE":[17.99,102.57],"BHR":[27.68,84.43],"KTM":[27.7,85.36],"PKR":[28.2,83.98],"BLR":[13.2,77.71],"GOX":[15.74,73.86],"GOI":[15.38,73.83],"HYD":[17.23,78.43],"IXZ":[11.64,92.73],"PBH":[27.4,89.42],"GAN":[-0.69,73.15],"MLE":[4.19,73.53],"DMK":[13.91,100.61],"BKK":[13.68,100.75],"CNX":[18.77,98.96],"KBV":[8.1,98.99],"HKT":[8.11,98.32],"DAD":[16.04,108.2],"HAN":[21.22,105.81],"SGN":[10.82,106.65],"NYU":[21.18,94.93],"MDL":[21.7,95.98],"RGN":[16.91,96.13],"DPS":[-8.75,115.17],"YIA":[-7.91,110.06],"BWN":[4.94,114.93],"CGK":[-6.13,106.66],"KUL":[2.75,101.71],"LGK":[6.33,99.73],"PEN":[5.3,100.28],"DIL":[-8.55,125.52],"SIN":[1.35,103.99],"CNS":[-16.88,145.75],"MEL":[-37.67,144.84],"SYD":[-33.95,151.18],"PEK":[40.08,116.6],"PKX":[39.5,116.41],"CAN":[23.39,113.3],"FNJ":[39.22,125.67],"UBN":[47.65,106.82],"DLZ":[43.61,104.37],"PVG":[31.14,121.81],"SHA":[31.2,121.33]},"CN":{"AF":"Afghanistan","AL":"Albania","DZ":"Algeria","AD":"Andorra","AO":"Angola","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BT":"Bhutan","BO":"Bolivia","BA":"Bosnia and Herzegovina","BW":"Botswana","BR":"Brazil","BN":"Brunei","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CO":"Colombia","KM":"Comoros","CG":"Congo","CR":"Costa Rica","HR":"Croatia","CU":"Cuba","CY":"Cyprus","CZ":"Czechia","CI":"Côte d'Ivoire","CD":"DR Congo","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FJ":"Fiji","FI":"Finland","FR":"France","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GR":"Greece","GD":"Grenada","GT":"Guatemala","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HN":"Honduras","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","XK":"Kosovo","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Laos","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MR":"Mauritania","MU":"Mauritius","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","KP":"North Korea","MK":"North Macedonia","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PL":"Poland","PT":"Portugal","QA":"Qatar","RO":"Romania","RU":"Russia","RW":"Rwanda","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","KR":"South Korea","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SE":"Sweden","CH":"Switzerland","SY":"Syria","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TM":"Turkmenistan","TV":"Tuvalu","TR":"Türkiye","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UZ":"Uzbekistan","VU":"Vanuatu","VA":"Vatican City","VE":"Venezuela","VN":"Vietnam","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe","HK":"Hong Kong"},"TIER":{"AF":0,"AL":1,"DZ":0,"AD":1,"AO":1,"AG":1,"AR":1,"AM":1,"AU":3,"AT":2,"AZ":1,"BS":1,"BH":2,"BD":0,"BB":1,"BY":1,"BE":2,"BZ":1,"BJ":1,"BT":0,"BO":1,"BA":1,"BW":1,"BR":1,"BN":1,"BG":1,"BF":1,"BI":1,"CV":1,"KH":0,"CM":1,"CA":2,"CF":1,"TD":1,"CL":1,"CN":1,"CO":1,"KM":1,"CG":1,"CR":1,"HR":1,"CU":1,"CY":2,"CZ":1,"CI":1,"CD":1,"DK":3,"DJ":1,"DM":1,"DO":1,"EC":1,"EG":0,"SV":1,"GQ":1,"ER":1,"EE":1,"SZ":1,"ET":0,"FJ":1,"FI":2,"FR":2,"GA":1,"GM":1,"GE":1,"DE":2,"GH":1,"GR":2,"GD":1,"GT":1,"GN":1,"GW":1,"GY":1,"HT":1,"HN":1,"HU":1,"IS":3,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":3,"IL":2,"IT":2,"JM":1,"JP":2,"JO":1,"KZ":1,"KE":0,"KI":1,"XK":1,"KW":2,"KG":0,"LA":0,"LV":1,"LB":1,"LS":1,"LR":1,"LY":1,"LI":3,"LT":1,"LU":3,"MG":1,"MW":1,"MY":1,"MV":3,"ML":1,"MT":2,"MH":1,"MR":1,"MU":2,"MX":1,"FM":1,"MD":1,"MC":3,"MN":0,"ME":1,"MA":1,"MZ":1,"MM":0,"NA":1,"NR":1,"NP":0,"NL":2,"NZ":2,"NI":1,"NE":1,"NG":1,"KP":1,"MK":1,"NO":3,"OM":2,"PK":0,"PW":1,"PS":1,"PA":1,"PG":1,"PY":1,"PE":1,"PH":1,"PL":1,"PT":2,"QA":2,"RO":1,"RU":1,"RW":1,"KN":1,"LC":1,"VC":1,"WS":1,"SM":1,"ST":1,"SA":2,"SN":1,"RS":1,"SC":3,"SL":1,"SG":2,"SK":1,"SI":1,"SB":1,"SO":1,"ZA":1,"KR":2,"SS":1,"ES":2,"LK":0,"SD":1,"SR":1,"SE":2,"CH":3,"SY":1,"TW":1,"TJ":0,"TZ":0,"TH":1,"TL":1,"TG":1,"TO":1,"TT":1,"TN":1,"TM":0,"TV":1,"TR":1,"UG":0,"UA":1,"AE":2,"GB":2,"US":3,"UY":1,"UZ":0,"VU":1,"VA":1,"VE":1,"VN":0,"YE":0,"ZM":1,"ZW":1,"HK":2}};
+    const ORIGINS = [['BLR', 'Bengaluru'], ['BOM', 'Mumbai'], ['HYD', 'Hyderabad'], ['DEL', 'Delhi']];
+    const OCODE = S.origin, ONAME = ORIGINS.find(o => o[0] === OCODE)[1];
+    const MOODMAP = { b: 'beach', c: 'city', m: 'mountains', f: 'food', u: 'culture' };
+    const hash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 100003; return h; };
+    const km = (a, b) => { const R0 = 6371, r = x => x * Math.PI / 180; const [la1, lo1] = a, [la2, lo2] = b; const d = Math.sin(r(la2 - la1) / 2) ** 2 + Math.cos(r(la1)) * Math.cos(r(la2)) * Math.sin(r(lo2 - lo1) / 2) ** 2; return 2 * R0 * Math.asin(Math.sqrt(d)); };
+    // Hand-written sample detail for places we have looked at; everything else uses country cost tiers.
+    const HAND = {
+      'phuket-th': { season: 'peak', daily: 12000, ht: [[14000, 4.2, 700, 3, 'Kata'], [15000, 4.0, 260, 3, 'Karon'], [16500, 4.6, 1900, 4, 'Kata'], [17200, 4.5, 980, 4, 'Patong'], [18000, 4.3, 540, 4, 'Kamala'], [19000, 4.7, 2600, 5, 'Kata Noi'], [12000, 3.9, 1200, 3, 'Patong']], reason: 'Peak dry season and no visa paperwork for most of the group.', weather: '32°C · dry · busy', days: ['Land, sunset at Kata beach', 'Phi Phi islands boat day', 'Old Phuket town and markets', 'Beach morning, fly out'] },
+      'bali-id': { season: 'low', daily: 10000, ht: [[11000, 4.3, 640, 3, 'Sanur'], [12000, 4.1, 300, 3, 'Seminyak'], [13500, 4.4, 880, 4, 'Sanur'], [14200, 4.6, 1400, 4, 'Ubud'], [15600, 4.5, 720, 4, 'Seminyak'], [9000, 3.6, 900, 3, 'Kuta'], [16800, 4.8, 2100, 5, 'Nusa Dua']], reason: 'Quiet beaches and temples; expect afternoon showers.', weather: '27°C · afternoon showers · quiet', days: ['Land, check in near Sanur beach', 'Ubud rice terraces', 'Uluwatu temple at sunset', 'Slow morning, fly out'] },
+      'kathmandu-np': { season: 'peak', daily: 7000, ht: [[6000, 4.1, 600, 3, 'Thamel'], [6800, 4.3, 900, 3, 'Thamel'], [7600, 4.0, 300, 3, 'Patan'], [9000, 4.5, 1200, 4, 'Lazimpat'], [11000, 4.6, 800, 4, 'Boudha'], [4800, 3.6, 400, 2, 'Thamel']], reason: 'Old squares, stupas and mountain day trips, a short flight away.', weather: '22°C · dry · clear', days: ['Land, Thamel evening', 'Durbar Square and Swayambhu', 'Bhaktapur day trip', 'Boudha at sunrise, fly out'] },
+      'bangkok-th': { season: 'peak', daily: 11000, ht: [[10000, 4.1, 1400, 3, 'Silom'], [10800, 4.3, 900, 3, 'Ari'], [12400, 4.5, 2200, 4, 'Sukhumvit'], [13600, 4.4, 800, 4, 'Riverside'], [15600, 4.7, 3100, 5, 'Riverside'], [8000, 3.8, 700, 2, 'Khao San']], reason: 'Short flight; street food at every corner.', weather: '33°C · dry · hot afternoons', days: ['Land, Chinatown food walk', 'Grand Palace and river boats', 'Floating market day trip', 'Markets, fly out'] },
+      'ho-chi-minh-city-vn': { season: 'shoulder', daily: 9500, ht: [[9000, 4.2, 800, 3, 'District 1'], [9600, 4.0, 240, 3, 'District 3'], [11200, 4.5, 1300, 4, 'District 1'], [12400, 4.3, 500, 4, 'District 1'], [14400, 4.6, 1900, 4, 'District 1']], reason: 'Dry season and some of Asia\'s best street food.', weather: '31°C · dry · humid', days: ['Land, Ben Thanh market', 'Street-food tour by scooter', 'Mekong Delta day trip', 'Coffee and shopping, fly out'] },
+      'galle-lk': { season: 'peak', daily: 9000, ht: [[10500, 4.3, 700, 3, 'Fort'], [11800, 4.1, 320, 3, 'Unawatuna'], [13200, 4.5, 980, 4, 'Fort'], [15800, 4.4, 450, 4, 'Unawatuna'], [18000, 4.7, 1300, 4, 'Fort']], reason: 'Dry season on the south coast and a walled old town.', weather: '30°C · dry · calm sea', days: ['Land in Colombo, drive to Galle', 'Fort walls and old lanes', 'Unawatuna beach day', 'Turtle hatchery, fly out'] },
+      'langkawi-my': { season: 'peak', daily: 9000, ht: [[9000, 4.2, 600, 3, 'Cenang'], [10000, 4.4, 900, 3, 'Cenang'], [12000, 4.1, 300, 3, 'Tengah'], [15000, 4.5, 800, 4, 'Pantai Kok'], [22000, 4.6, 1100, 5, 'Datai Bay']], reason: 'Calm beaches and rainforest, duty-free island.', weather: '31°C · dry · calm sea', days: ['Land, Cenang beach', 'Cable car and Sky Bridge', 'Mangrove boat tour', 'Beach morning, fly out'] },
+      'dubai-ae': { season: 'peak', daily: 16000, ht: [[24000, 4.3, 2100, 4, 'Deira'], [27000, 4.4, 1800, 4, 'Bur Dubai'], [31000, 4.5, 2600, 4, 'Marina'], [36000, 4.6, 3100, 5, 'Downtown'], [42000, 4.7, 4000, 5, 'Downtown'], [18000, 3.9, 900, 3, 'Deira']], reason: 'Warm spring days, old souks and desert.', weather: '28°C · dry · pleasant evenings', days: ['Land, Creek and old souks', 'Downtown and the Burj', 'Desert evening', 'Beach morning, fly out'] },
+      'singapore-sg': { season: 'shoulder', daily: 15000, ht: [[30000, 4.2, 1500, 3, 'Geylang'], [34000, 4.3, 2200, 4, 'Bugis'], [38000, 4.4, 1900, 4, 'Clarke Quay'], [44000, 4.6, 3000, 4, 'Marina'], [52000, 4.7, 3500, 5, 'Marina'], [26000, 3.8, 800, 3, 'Little India']], reason: 'Hawker food and gardens, easy to get around.', weather: '31°C · showers some afternoons', days: ['Land, hawker dinner', 'Gardens by the Bay', 'Sentosa or Pulau Ubin', 'Little India, fly out'] },
+      'maafushi-mv': { season: 'peak', daily: 12000, transfers: 4500, ht: [[28000, 4.4, 700, 3, 'Maafushi'], [32000, 4.5, 900, 3, 'Maafushi'], [36000, 4.3, 400, 4, 'Thulusdhoo'], [65000, 4.7, 1200, 5, 'South Malé Atoll'], [90000, 4.8, 1600, 5, 'North Malé Atoll']], reason: 'Peak dry season; guesthouse islands keep it within reach.', weather: '30°C · dry · clear water', days: ['Speedboat to the island', 'Snorkel trip to a sandbank', 'Dolphin cruise at sunset', 'Slow morning, fly out'] },
+      'mauritius-mu': { season: 'shoulder', daily: 13000, ht: [[30000, 4.3, 800, 3, 'Flic en Flac'], [34000, 4.4, 1100, 4, 'Grand Baie'], [39000, 4.5, 1400, 4, 'Trou aux Biches'], [46000, 4.6, 900, 4, 'Belle Mare'], [60000, 4.7, 2000, 5, 'Le Morne']], reason: 'Warm water and quiet beaches before the cooler months.', weather: '29°C · end of summer · some rain', days: ['Land, west-coast sunset', 'Le Morne and Chamarel', 'Island boat day', 'Port Louis market, fly out'] }
+    };
+    const TIERS = [{ room: 9000, daily: 7500, transfers: 900 }, { room: 15000, daily: 10500, transfers: 1300 }, { room: 27000, daily: 16000, transfers: 2200 }, { room: 40000, daily: 22000, transfers: 3200 }];
+    const SKETCH = { beach: ['Land, sunset by the water', 'Beach and swim day', 'Boat trip or snorkelling', 'Slow morning, fly out'], city: ['Land, old-town walk', 'Museums and markets', 'Neighbourhood food crawl', 'Last coffee, fly out'], mountains: ['Land and settle in', 'Viewpoint hike', 'Lake or valley day trip', 'Slow morning, fly out'], culture: ['Land, evening walk', 'Main heritage sites', 'Day trip to a nearby site', 'Markets, fly out'], food: ['Land, street-food dinner', 'Food market and cooking class', 'Neighbourhood food crawl', 'Last breakfast, fly out'] };
+    const SCENE = m => m.includes('beach') ? 'coast' : m.includes('mountains') ? 'hills' : m.includes('culture') ? 'temple' : 'city';
+    const fmtDur = m => Math.floor(m / 60) + 'h ' + String(Math.round(m % 60)).padStart(2, '0') + 'm';
+    const D = GW.PL.map(([id, name, cc, aps, mo]) => {
+      const moods = mo.split('').map(c => MOODMAP[c]);
+      const airports = aps.split(' ');
+      const hand = HAND[id] || {};
+      const tierN = GW.TIER[cc] ?? 1, tr = TIERS[tierN];
+      const h = hash(id);
+      // Direct route from the chosen origin, on the departure date.
+      const rows = airports.map(a => [a, GW.RT[OCODE][a]]).filter(x => x[1]);
+      const live = rows.find(([, r]) => r[1] === 'active' && (!r[2] || pd(r[2]) <= dep));
+      let route = live ? { ok: true, airport: live[0], airlines: live[1][0] } : rows.length === 0 ? { ok: false, why: 'none' } : rows.some(([, r]) => r[1] === 'active') ? { ok: false, why: 'later', from: rows.find(([, r]) => r[1] === 'active')[1][2] } : { ok: false, why: 'unverified', status: rows[0][1][1] };
+      let dist = 0, fare = 0, flight = '', bagFee = 0;
+      if (route.ok) {
+        const a = GW.AP[route.airport] || GW.AP[airports.find(x => GW.AP[x])];
+        dist = km(GW.AP[OCODE], a);
+        fare = Math.round((5200 + 6.2 * dist) * (1 + ((hash(id + OCODE) % 15) - 7) / 100) / 100) * 100;
+        flight = 'Direct · ' + fmtDur(dist / 13.3 + 35);
+        bagFee = dist > 4500 ? 0 : 2400 + (h % 5) * 200;
+      }
+      const base = tr.room * (0.9 + (h % 7) / 20);
+      const r5 = x => Math.round(x / 100) * 100;
+      const ht = hand.ht || [[r5(base * 0.85), 4.2, 300 + h % 900, 3, 'Centre'], [r5(base * 0.95), 4.0, 120 + h % 400, 3, 'Old town'], [r5(base * 1.05), 4.4, 600 + h % 1500, 4, 'Centre'], [r5(base * 1.25), 4.5, 400 + h % 1200, 4, 'Waterfront'], [r5(base * 1.55), 4.7, 900 + h % 2500, 5, 'Centre'], [r5(base * 0.7), 3.7, 500, 2, 'Station area']];
+      const daily = hand.daily || r5(tr.daily * (0.9 + (h % 5) / 20));
+      return {
+        id, name, cc, country: GW.CN[cc] || cc, airports, moods, scene: SCENE(moods), route, dist, fare, flight, bagFee,
+        season: hand.season || 'unrated', transfers: hand.transfers || tr.transfers, ins: dist > 5000 ? 1200 : 600, daily, fx: Math.round(daily * 0.07 / 50) * 50, ht,
+        reason: hand.reason || moods.map(cap).join(' and ') + ' · direct from ' + ONAME + '.', weather: hand.weather || 'Season data not added for this place yet.',
+        days: hand.days || SKETCH[moods[0]], hand: !!hand.ht
+      };
+    });
+
+    // Sample entry rules: country -> passport -> [type, fee INR, label, note, working days to issue]. Missing pair = not verified yet.
+    const myIN = dep >= pd('2027-01-01') ? ['required', 0, 'Full visa needed', 'Visa-free entry for Indian passports ended on 31 Dec 2026.', 0] : ['free', 0, 'Visa-free, up to 30 days', 'Free entry runs until 31 Dec 2026.', 0];
+    const R = {
+      VN: { IN: ['evisa', 2100, 'e-Visa', 'We allow the embassy\'s upper figure of 30 working days plus 2 days\' buffer.', 32], GB: ['free', 0, 'Visa-free, up to 45 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0] },
+      TH: { IN: ['free', 0, 'Visa-free', 'Bring a return ticket.', 0], GB: ['free', 0, 'Visa-free', 'Bring a return ticket.', 0], SG: ['free', 0, 'Visa-free', 'Bring a return ticket.', 0] },
+      ID: { IN: ['arrival', 2700, 'Visa on arrival · about ₹2,700', 'Pay at the airport or online before you fly.', 0], GB: ['arrival', 2700, 'Visa on arrival · about ₹2,700', 'Pay at the airport or online before you fly.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0] },
+      NP: { IN: ['free', 0, 'No visa needed', 'Carry your passport or voter ID.', 0], GB: ['arrival', 2500, 'Visa on arrival · about ₹2,500', 'Pay on arrival at the airport.', 0], SG: ['arrival', 2500, 'Visa on arrival · about ₹2,500', 'Pay on arrival at the airport.', 0] },
+      LK: { IN: ['evisa', 1700, 'ETA', 'Online travel authorisation; we allow 3 working days.', 3], GB: ['evisa', 4200, 'ETA', 'Online travel authorisation; we allow 3 working days.', 3], SG: ['evisa', 4200, 'ETA', 'Online travel authorisation; we allow 3 working days.', 3] },
+      MY: { IN: myIN, GB: ['free', 0, 'Visa-free, up to 90 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0] },
+      AE: { IN: ['evisa', 7400, 'e-Visa', 'We allow 4 working days for approval.', 4], GB: ['free', 0, 'Visa-free on arrival, 30 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free on arrival, 30 days', 'Rule checked for your entry date.', 0] },
+      SG: { IN: ['evisa', 2700, 'e-Visa via an agent', 'We allow 4 working days for approval.', 4], GB: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Home country', 'Citizens enter freely.', 0] },
+      MV: { IN: ['arrival', 0, 'Free visa on arrival', 'Show your hotel booking at immigration.', 0], GB: ['arrival', 0, 'Free visa on arrival', 'Show your hotel booking at immigration.', 0], SG: ['arrival', 0, 'Free visa on arrival', 'Show your hotel booking at immigration.', 0] },
+      MU: { IN: ['free', 0, 'Visa-free, up to 60 days', 'Rule checked for your entry date.', 0], GB: ['free', 0, 'Visa-free', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free', 'Rule checked for your entry date.', 0] }
+    };
+    const RANK = { free: 0, arrival: 1, evisa: 2 };
+    const gv = d => {
+      const keys = Object.keys(pax); const v = R[d.cc] || {};
+      const missing = keys.filter(k => !v[k]);
+      if (missing.length) return { fail: 'unknown', who: missing };
+      const req = keys.filter(k => v[k][0] === 'required');
+      if (req.length) return { fail: 'required', who: req, note: v[req[0]][3] };
+      const ab = {}; keys.filter(k => v[k][0] === 'evisa').forEach(k => { ab[k] = subWD(dep, v[k][4]); });
+      const late = Object.keys(ab).filter(k => ab[k] < today);
+      if (late.length) return { fail: 'late', who: late, days: Math.max(...late.map(k => v[k][4])) };
+      const worst = keys.reduce((w, k) => RANK[v[k][0]] > RANK[w] ? v[k][0] : w, 'free');
+      const n = keys.filter(k => v[k][0] === worst).reduce((a, k) => a + pax[k], 0);
+      const abs = Object.values(ab); const by = abs.length ? new Date(Math.min(...abs)) : null;
+      const fees = keys.map(k => v[k][1]);
+      const word = worst === 'free' ? 'Visa-free' : worst === 'evisa' ? (d.cc === 'LK' ? 'ETA' : 'e-Visa') : (fees.every(f => f === 0) ? 'Free visa on arrival' : 'On arrival');
+      const label = worst === 'free' ? (keys.length > 1 ? 'Visa-free for all' : 'Visa-free') : word + (n === P ? ' for all' : ' for ' + n + ' of ' + P) + (by ? ' · apply by ' + dshort(by) : '');
+      return { type: worst, label, min: Math.min(...fees), max: Math.max(...fees), rows: keys.map(k => ({ who: PNAME[k] + ' × ' + pax[k], rule: v[k][0] === 'evisa' ? v[k][2] + ' · apply by ' + dl(ab[k]) : v[k][2], note: 'Rule in force on ' + dl(dep) + '. ' + v[k][3] })) };
+    };
+
+    const blocked = [...new Set(S.travellers.filter(t => t.p !== 'IN' && !t.re).map(t => t.p))];
+    const budgetInr = S.cur === 'USD' ? S.budget * RATE : S.budget;
+    const B = S.basis === 'each' ? budgetInr : budgetInr / P;
+    const rooms = Math.ceil(P / 2);
+    const share = tot => Math.round(tot * N / 5 * rooms / P / 100) * 100;
+    const quals = t => t.ht.filter(h => h[1] >= S.minRating && h[2] >= 50 && h[3] >= S.minClass).sort((x, y) => x[0] - y[0]);
+    const ratingLabel = S.minRating.toFixed(1) + '+';
+    const classLabel = S.minClass ? S.minClass + '★+' : 'any';
+    const MIN_CITY_HINT = 3;
+    const SPEN = { peak: 0, shoulder: 0.05, low: 0.12, unrated: 0.06 };
+    const check = d => {
+      if (!d.route.ok) return { d, g: {}, st: 'route' };
+      const g = gv(d);
+      if (g.fail) return { d, g, st: 'entry' };
+      const q = quals(d);
+      if (q.length < 3) return { d, g, st: 'hotels', n: q.length };
+      const base = d.fare + (S.bag ? d.bagFee : 0) + d.transfers + d.ins + d.daily / 5 * N;
+      const lo = base + g.min + share(q[0][0]);
+      const hi = base + g.max + share(q.at(Math.min(4, q.length - 1))[0]) + d.fx;
+      const st = hi <= B ? 'in' : (lo + hi) / 2 <= B ? 'close' : 'out';
+      // Lower is better: how much budget is left unused, plus a small penalty for off-peak seasons.
+      return { d, g, q, lo, hi, st, score: (1 - Math.min(1, hi / B)) + SPEN[d.season] };
+    };
+    const ALL = D.map(check);
+    const fits = x => x.st === 'in' || x.st === 'close';
+
+    let surpriseMood = null;
+    let pool;
+    if (S.mode === 'surprise') {
+      for (let k = 0; k < MOODS.length; k++) { const m = MOODS[(S.surpriseIdx + k) % MOODS.length]; const p = ALL.filter(x => x.d.moods.includes(m)); if (p.some(fits) || k === MOODS.length - 1) { surpriseMood = m; pool = p; break; } }
+    } else pool = S.mood === 'any' ? ALL : ALL.filter(x => x.d.moods.includes(S.mood));
+    // Places the user marked "been there" or "not for me" never come back until unhidden.
+    const isHidden = x => !!S.hidden[x.d.id];
+    const hiddenHere = pool.filter(isHidden);
+    const hiddenFits = hiddenHere.filter(fits);
+    pool = pool.filter(x => !isHidden(x));
+    const within = pool.filter(x => x.st === 'in').sort((a, b) => a.score - b.score);
+    const close = pool.filter(x => x.st === 'close').sort((a, b) => a.hi - b.hi);
+    // One place per country first, so three cards are three real choices; repeats only fill empty slots.
+    const diverse = L => { const seen = new Set(), first = [], rest = []; L.forEach(x => (seen.has(x.d.cc) ? rest : (seen.add(x.d.cc), first)).push(x)); return first.concat(rest); };
+    // Ranked list of everything that passes: within budget first (one per country before repeats), then close to budget.
+    const ranked = diverse(within).concat(close);
+    const qkey = [S.mode, S.surpriseIdx, S.origin, S.mood, S.depart, S.ret, S.cur, S.budget, S.basis, S.minRating, S.minClass, S.bag, S.travellers.map(t => t.p + (t.re ? 1 : 0)).join('')].join('|');
+    const page = S.pageKey === qkey ? S.page : 1;
+    const shown = ranked.slice(0, 3 * page);
+    const remaining = ranked.length - shown.length;
+    const moodFor = d => d.moods.map(cap).join(' · ');
+    const why = x => {
+      if (x.st === 'close') return 'Fits only at the middle estimate. Check prices before deciding.';
+      const room = B - x.hi; const pct = Math.round(x.hi / B * 100);
+      const lead = (S.mode === 'surprise' || S.mood !== 'any') ? 'Matches your ' + (surpriseMood || S.mood) + ' mood. ' : '';
+      return lead + (room < 1500 ? 'Fits, close to your limit at the upper estimate.' : 'Uses about ' + pct + '% of your budget, leaving ' + fmt(room) + ' spare.');
+    };
+    const hide = (d, kind) => { const h = Object.assign({}, S.hidden, { [d.id]: kind }); this.setHidden(h, { lastHidden: { id: d.id, name: d.name, kind }, page: page, pageKey: qkey }); };
+    const sceneFlags = s => ({ isCoast: s === 'coast', isHills: s === 'hills', isTemple: s === 'temple', isCity: s === 'city' });
+    const cards = blocked.length ? [] : shown.map((x, i) => Object.assign({
+      name: x.d.name, country: x.d.country, moodLabel: moodFor(x.d), lo: fmt(x.lo), hiShort: short(x.hi), fare: fmt(x.d.fare),
+      rank: x.st === 'close' ? 'CLOSE TO BUDGET' : i === 0 ? '✦ BEST FIT' : 'OPTION ' + String(i + 1).padStart(2, '0'), rankInk: x.st === 'close' ? '#7A4A00' : '#0E5A57',
+      bg: i === 0 && x.st === 'in' ? '#F2F8F7' : '#FFFFFF', border: i === 0 && x.st === 'in' ? '#B9D3CE' : '#E4DED3',
+      visaLabel: x.g.label, visaBg: VISA[x.g.type][0], visaInk: VISA[x.g.type][1], seasonLabel: SEASON[x.d.season],
+      meta: pl(N, 'night', 'nights') + ' · ' + x.d.flight + ' · sample fare' + (N >= 2 * MIN_CITY_HINT && D.some(p => p.cc === x.d.cc && p.id !== x.d.id && !S.hidden[p.id]) ? ' · room for a 2nd city' : ''), why: why(x), aria: 'Open ' + x.d.name + ' trip details',
+      open: () => this.setState({ screen: 'detail', sel: x.d.id, showFeedback: false, thanked: false, expandOpen: false, multi: S.multi && S.multi.base === x.d.id ? S.multi : null }),
+      been: () => hide(x.d, 'been'), skip: () => hide(x.d, 'skip')
+    }, sceneFlags(x.d.scene)));
+
+    // What we checked: grouped reasons for every place left out.
+    const outOf = pool.filter(x => !shown.includes(x));
+    const names = L => L.length <= 6 ? L.map(x => x.d.name).join(', ') : L.slice(0, 5).map(x => x.d.name).join(', ') + ' and ' + (L.length - 5) + ' more';
+    const by = f => outOf.filter(f);
+    const noRouteL = by(x => x.st === 'route' && x.d.route.why === 'none');
+    const laterL = by(x => x.st === 'route' && x.d.route.why === 'later');
+    const unvRouteL = by(x => x.st === 'route' && x.d.route.why === 'unverified');
+    const unknownL = by(x => x.st === 'entry' && x.g.fail === 'unknown');
+    const reqL = by(x => x.st === 'entry' && x.g.fail === 'required');
+    const lateL = by(x => x.st === 'entry' && x.g.fail === 'late');
+    const hotelL = by(x => x.st === 'hotels');
+    const overL = by(x => x.st === 'out');
+    const unknownKeys = [...new Set(unknownL.flatMap(x => x.g.who))]; const unknownWho = unknownKeys.length === Object.keys(pax).length ? '' : ' for ' + unknownKeys.map(k => PNAME[k]).join(' and ') + ' passports';
+    const outRows = [
+      noRouteL.length && { n: noRouteL.length, text: 'No direct flight from ' + ONAME + '. We only show direct flights for now.' },
+      laterL.length && { n: laterL.length, text: 'Direct flights from ' + ONAME + ' start after your dates: ' + laterL.map(x => x.d.name + ' (from ' + dl(pd(x.d.route.from)) + ')').join(', ') + '.' },
+      unvRouteL.length && { n: unvRouteL.length, text: 'Direct flight is seasonal or unconfirmed, not checked for your dates: ' + names(unvRouteL) + '.' },
+      unknownL.length && { n: unknownL.length, text: 'No verified entry rule yet' + unknownWho + ': ' + names(unknownL) + '. These pairs go to the top of our verification queue.' },
+      reqL.length && { n: reqL.length, text: 'Needs a full visa for someone in the group: ' + names(reqL) + '. ' + reqL[0].g.note },
+      lateL.length && { n: lateL.length, text: 'Visa can\'t arrive before ' + dshort(dep) + ': ' + names(lateL) + '.' },
+      hotelL.length && { n: hotelL.length, text: 'Fewer than 3 hotels rated ' + ratingLabel + (S.minClass ? ', ' + classLabel + ' class' : '') + ' with 50+ reviews free on your dates: ' + names(hotelL) + '.' },
+      overL.length && { n: overL.length, text: 'Over budget at the upper estimate: ' + names(overL) + '.' },
+      hiddenHere.length && { n: hiddenHere.length, text: 'Hidden by you (been there or not for you): ' + hiddenHere.map(x => x.d.name).slice(0, 6).join(', ') + (hiddenHere.length > 6 ? ' and more' : '') + '.' }
+    ].filter(Boolean).filter(() => !blocked.length);
+    const checkedTitle = 'We checked ' + pl(pool.length + hiddenHere.length, 'place', 'places') + (S.mode === 'surprise' ? ' for ' + surpriseMood : S.mood !== 'any' ? ' for ' + S.mood : '') + ': ' + (blocked.length ? 'none can work for this group' : ranked.length + ' fit, ' + cards.length + ' shown');
+
+    const priced = pool.filter(x => x.hi);
+    const strict = S.minRating > 4 || S.minClass > 0;
+    const minHi = priced.length ? Math.min(...priced.map(x => x.hi)) : 0;
+    const suggestB = S.cur === 'USD' ? Math.ceil(minHi / RATE / 10) * 10 : Math.ceil(minHi / 1000) * 1000;
+    const suggestInr = S.cur === 'USD' ? suggestB * RATE : suggestB;
+    const fitAt = priced.filter(x => x.hi <= suggestInr).length;
+    const routeOnly = !priced.length && pool.length > 0 && pool.every(x => x.st === 'route');
+    const entryOnly = !priced.length && pool.length > 0 && !routeOnly && pool.every(x => x.st === 'entry' || x.st === 'route');
+    const useHotelFix = strict && (hotelL.length > 0 || !priced.length);
+    const allHidden = !blocked.length && !ranked.length && hiddenFits.length > 0;
+    const noneText = allHidden ? 'Every place that fits is one you\'ve hidden (' + hiddenFits.map(x => x.d.name).slice(0, 4).join(', ') + (hiddenFits.length > 4 ? '…' : '') + '). Unhide one, or change the dates, budget or airport.' : blocked.length ? blocked.map(k => PNAME[k]).join(' and ') + ' passport holders may not be able to re-enter India after the trip, so no trip from Hyderabad works for the whole group. A multiple-entry Indian visa or OCI card fixes this.'
+      : routeOnly ? 'Nothing ' + (S.mood !== 'any' && S.mode === 'search' ? 'with a ' + S.mood + ' mood ' : '') + 'has a direct flight from ' + ONAME + ' on these dates. Another airport may have more.'
+      : entryOnly ? 'None of these places has an entry rule we can confirm for everyone in the group on these dates. We won\'t guess.'
+      : useHotelFix ? 'With hotels rated ' + ratingLabel + (S.minClass ? ' and ' + classLabel + ' class' : '') + ', no place has 3 qualifying hotels free on these dates within budget.'
+      : 'At ' + money(S.budget) + (S.basis === 'each' ? ' each' : ' total') + ', every trip goes over once the bag, hotel and local costs are added. We won\'t show trips you can\'t afford.';
+    const FX = (title, sub, act, main) => ({ title, sub, act, border: main ? '#0E5A57' : '#E4DED3' });
+    const fixes = [
+      allHidden ? FX('Manage hidden places', pl(Object.keys(S.hidden).length, 'place', 'places') + ' hidden', () => this.setState({ manageOpen: true }), true) : null,
+      !blocked.length && routeOnly ? FX('Fly from Delhi or Mumbai', 'They have the most direct international flights', () => this.setState({ origin: OCODE === 'DEL' ? 'BOM' : 'DEL' }), true) : null,
+      blocked.length || entryOnly ? FX('Edit who\'s going', blocked.length ? 'Change the travellers or confirm re-entry' : 'Different passports or dates may work', () => this.setState({ screen: 'home' }), true) : null,
+      !blocked.length && useHotelFix ? FX('Hotels 4.0+, any class', 'Loosen the hotel filters; budget stays the same', () => this.setState({ minRating: 4.0, minClass: 0 }), true) : null,
+      !blocked.length && !useHotelFix && priced.length ? FX('Budget ' + money(suggestB) + ' each', pl(fitAt, 'trip fits', 'trips fit') + ' at that budget', () => this.setState({ basis: 'each', budget: suggestB }), true) : null,
+      !blocked.length && S.bag && priced.length ? FX('Try without a checked bag', 'Saves the bag fee on every flight', () => this.setState({ bag: false }), false) : null,
+      S.mode === 'search' && S.mood !== 'any' ? FX('Any mood', 'Look beyond ' + S.mood, () => this.setState({ mood: 'any' }), false) : null,
+      FX('Change the dates', 'Some direct routes start later; visas need time too', () => this.setState({ screen: 'home' }), false)
+    ].filter(Boolean).slice(0, 3);
+
+    const sel = ALL.find(x => x.d.id === S.sel && x.q) || shown[0] || ALL.find(x => x.q) || ALL[0];
+    const dt = sel.d, dq = sel.q || [], sg = sel.g && sel.g.type ? sel.g : { type: 'free', label: '', min: 0, max: 0, rows: [] };
+    const dlo = sel.lo || 0, dhi = sel.hi || 0;
+    const rows = [
+      { label: 'Return flight', sub: 'Direct · sample fare', val: fmt(dt.fare) },
+      { label: 'Checked bag, 15 kg', sub: S.bag ? (dt.bagFee ? 'Estimate for this airline' : 'Included in fare') : 'Not added', val: S.bag ? fmt(dt.bagFee) : fmt(0) },
+      { label: 'Hotel share, ' + pl(N, 'night', 'nights'), sub: pl(rooms, 'room', 'rooms') + ', 2 per room · live prices', val: dq.length ? fmt(share(dq[0][0])) + '–' + short(share(dq.at(Math.min(4, dq.length - 1))[0])) : '—' },
+      { label: 'Daily spend', sub: pl(N, 'day', 'days') + ' · your setting', val: fmt(dt.daily / 5 * N) },
+      { label: 'Visa fee', sub: sg.max ? (sg.min === sg.max ? 'Official fee' : 'Depends on passport') : 'None', val: sg.min === sg.max ? fmt(sg.max) : fmt(sg.min) + '–' + short(sg.max) },
+      { label: 'Airport transfers', sub: 'Estimate', val: fmt(dt.transfers) },
+      { label: 'Travel insurance', sub: 'Optional · estimate', val: fmt(dt.ins) },
+      { label: 'Card forex markup', sub: fmt(0) + ' with a zero-markup card', val: fmt(0) + '–' + short(dt.fx) }
+    ];
+    const hotels = dq.slice(0, 5).map((h, i) => ({ name: 'Hotel ' + 'ABCDE'.charAt(i) + ' · ' + h[4], meta: h[1].toFixed(1) + ' ★ · ' + h[2].toLocaleString('en-IN') + ' reviews · ' + h[3] + '★ class', price: fmt(h[0] * N / 5) }));
+    // ---- Multi-city in one country. A city needs at least MIN_CITY nights; moving between cities costs about half a day.
+    const MIN_CITY = 3;
+    const maxCities = Math.min(3, Math.floor(N / MIN_CITY));
+    const shareN = (tot, n) => Math.round(tot * n / 5 * rooms / P / 100) * 100;
+    const apOf = p => GW.AP[p.route.ok ? p.route.airport : p.airports[0]] || GW.AP[p.airports.find(a => GW.AP[a])];
+    // Getting between two cities: road or rail under 350 km (or the same airport), otherwise a domestic flight. Sample estimates per person, one way.
+    const leg = (a, b) => {
+      const same = a.airports.some(x => b.airports.includes(x));
+      const k = same ? 120 : km(apOf(a), apOf(b));
+      if (same || k < 350) return { mode: 'road', km: k, cost: Math.round((800 + 4 * k) / 100) * 100, time: fmtDur(Math.max(90, k / 55 * 60)), label: 'By road or rail' };
+      return { mode: 'flight', km: k, cost: Math.round((2400 + 3.1 * k) / 100) * 100 + (S.bag ? 1200 : 0), time: fmtDur(k / 11 + 60), label: 'Domestic flight' };
+    };
+    const splitNights = k => Array.from({ length: k }, (_, i) => Math.floor(N / k) + (i < N % k ? 1 : 0));
+    // Price a chain of cities [A, B, (C)]: fly into A; fly home from the last city if it has a direct flight, else go back to A.
+    const plan = chain => {
+      const nights = splitNights(chain.length);
+      const legs = chain.slice(1).map((p, i) => leg(chain[i], p));
+      const last = chain.at(-1), first = chain[0];
+      const openJaw = chain.length > 1 && last.route.ok;
+      const back = openJaw || chain.length === 1 ? null : leg(last, first);
+      const flights = openJaw ? Math.round((first.fare + last.fare) / 2 / 100) * 100 : first.fare;
+      const qs = chain.map(quals);
+      if (qs.some(q => q.length < 3)) return { ok: false, why: chain.find((p, i) => qs[i].length < 3).name + ' has fewer than 3 hotels that pass your filters' };
+      const hotelLo = qs.reduce((a, q, i) => a + shareN(q[0][0], nights[i]), 0);
+      const hotelHi = qs.reduce((a, q, i) => a + shareN(q.at(Math.min(4, q.length - 1))[0], nights[i]), 0);
+      const daily = chain.reduce((a, p, i) => a + p.daily / 5 * nights[i], 0);
+      const inside = legs.reduce((a, l) => a + l.cost, 0) + (back ? back.cost : 0);
+      const transfers = chain.reduce((a, p) => a + p.transfers, 0);
+      const bag = S.bag ? first.bagFee : 0;
+      const g = sel.g && sel.g.type ? sel.g : { min: 0, max: 0 };
+      const fx = Math.max(...chain.map(p => p.fx));
+      const base = flights + bag + inside + transfers + first.ins + daily;
+      return { ok: true, chain, nights, legs, back, openJaw, flights, inside, hotelLo, hotelHi, daily, transfers, bag, fx, lo: base + g.min + hotelLo, hi: base + g.max + hotelHi + fx, qs };
+    };
+    const multiOn = !!(S.multi && S.multi.base === dt.id && sel.hi);
+    const chain = multiOn ? [dt].concat(S.multi.extra.map(id => D.find(p => p.id === id)).filter(Boolean)) : [dt];
+    const cur = sel.hi ? plan(chain) : null;
+    const candidates = D.filter(p => p.cc === dt.cc && !chain.includes(p) && !S.hidden[p.id]);
+    const expandOptions = (sel.hi && chain.length < maxCities) ? candidates.map(p => {
+      const pp = plan(chain.concat([p]));
+      if (!pp.ok) return { name: p.name, sub: pp.why, extra: '', fits: 'Not available', fitsInk: '#5F5B53', disabled: true, opacity: 0.55, border: '#E4DED3', pick: () => {} };
+      const l = pp.legs.at(-1);
+      const homeNote = pp.openJaw ? 'Fly home direct from ' + (p.airports.some(a => dt.airports.includes(a)) ? 'the same airport (' + p.route.airport + ')' : p.name + ' (' + p.route.airport + ')') : 'No direct flight home from ' + p.name + ': back to ' + dt.name + ' first';
+      const fitsB = pp.hi <= B;
+      return {
+        name: p.name, sub: l.label + ' · ~' + l.time + ' · ' + fmt(l.cost) + ' each. ' + homeNote + '.',
+        extra: (pp.hi - cur.hi >= 0 ? '+' : '−') + fmt(Math.abs(pp.hi - cur.hi)) + ' each', fits: fitsB ? 'Still within budget' : 'Over budget by ' + fmt(pp.hi - B), fitsInk: fitsB ? '#14532D' : '#8A1C0C',
+        disabled: false, opacity: 1, border: '#E4DED3', pick: () => this.setState({ multi: { base: dt.id, extra: (multiOn ? S.multi.extra : []).concat([p.id]) }, expandOpen: false })
+      };
+    }) : [];
+    const canExpand = expandOptions.some(o => !o.disabled);
+    const mrows = multiOn && cur.ok ? [
+      { label: 'Flights from ' + ONAME, sub: cur.openJaw ? 'Into ' + dt.name + ', home from ' + chain.at(-1).name + ' · direct both ways' : 'Return to ' + dt.name + ' · direct', val: fmt(cur.flights) },
+      { label: 'Getting between cities', sub: cur.legs.map((l, i) => chain[i].name + ' → ' + chain[i + 1].name + ' (' + (l.mode === 'flight' ? 'flight' : 'road/rail') + ')').concat(cur.back ? [chain.at(-1).name + ' → ' + dt.name + ' to fly home'] : []).join(' · '), val: fmt(cur.inside) },
+      { label: 'Checked bag, 15 kg', sub: S.bag ? 'International flights; domestic bags counted above' : 'Not added', val: fmt(cur.bag) },
+      { label: 'Hotel share, ' + pl(N, 'night', 'nights'), sub: chain.map((p, i) => p.name + ' ' + cur.nights[i]).join(' + ') + ' · ' + pl(rooms, 'room', 'rooms'), val: fmt(cur.hotelLo) + '–' + short(cur.hotelHi) },
+      { label: 'Daily spend', sub: pl(N, 'day', 'days') + ' · your setting', val: fmt(cur.daily) },
+      { label: 'Visa fee', sub: 'One country, one entry', val: sg.min === sg.max ? fmt(sg.max) : fmt(sg.min) + '–' + short(sg.max) },
+      { label: 'Airport and station transfers', sub: pl(chain.length, 'city', 'cities') + ' · estimate', val: fmt(cur.transfers) },
+      { label: 'Travel insurance', sub: 'Optional · estimate', val: fmt(dt.ins) },
+      { label: 'Card forex markup', sub: fmt(0) + ' with a zero-markup card', val: fmt(0) + '–' + short(cur.fx) }
+    ] : null;
+    const itinerary = multiOn && cur.ok ? chain.flatMap((p, i) => {
+      const start = cur.nights.slice(0, i).reduce((a, b) => a + b, 0);
+      const stay = { isLeg: false, dot: '10px', dotBg: '#0E5A57', size: '15px', weight: 700, ink: '#1B1A17', title: p.name, sub: pl(cur.nights[i], 'night', 'nights') + ' · days ' + (start + 1) + '–' + (start + cur.nights[i]) + ' · ' + p.moods.map(cap).join(', ') };
+      const out = i < chain.length - 1 ? [{ isLeg: true, dot: '6px', dotBg: '#B9CFCB', size: '13px', weight: 600, ink: '#4A463F', title: '→ ' + chain[i + 1].name, sub: cur.legs[i].label + ' · ~' + cur.legs[i].time + ' · ' + fmt(cur.legs[i].cost) + ' each' }] : [];
+      return [stay].concat(out);
+    }).concat([{ isLeg: true, dot: '6px', dotBg: '#B9CFCB', size: '13px', weight: 600, ink: '#0E5A57', title: cur.openJaw ? '✈ Home direct from ' + chain.at(-1).name + ' (' + chain.at(-1).route.airport + ')' : '→ ' + dt.name + ', then home', sub: cur.openJaw ? 'Direct to ' + ONAME + ' · no backtracking' : cur.back.label + ' · ~' + cur.back.time + ' · ' + fmt(cur.back.cost) + ' each, then direct to ' + ONAME }]) : [];
+    const mDays = multiOn && cur.ok ? chain.flatMap((p, i) => {
+      const lastCity = i === chain.length - 1;
+      let ds = p.days.filter(t => lastCity || !/fly out/i.test(t)).slice(0, Math.max(1, cur.nights[i] - (i ? 1 : 0)));
+      if (i > 0) { const rest = ds[0].replace(/^land(,| and)?\s*/i, ''); ds = ['Travel to ' + p.name + (rest ? ', then ' + rest.charAt(0).toLowerCase() + rest.slice(1) : '')].concat(ds.slice(1)); }
+      return ds.map(t => p.name + ': ' + t);
+    }) : null;
+    const mo = multiOn && cur.ok ? {
+      name: chain.map(p => p.name).join(' + '), rows: mrows, lo: fmt(cur.lo), hiShort: short(cur.hi), hi: fmt(cur.hi), groupLo: fmt(cur.lo * P), groupHi: short(cur.hi * P),
+      fitNote: cur.hi <= B ? 'Within budget even at the upper estimate.' : 'Over budget by ' + fmt(cur.hi - B) + ' each at the upper estimate. Your call.', fitInk: cur.hi <= B ? '#14532D' : '#8A1C0C',
+      hotels: chain.flatMap((p, i) => cur.qs[i].slice(0, 2).map((h, j) => ({ name: p.name + ' · Hotel ' + 'AB'.charAt(j) + ' · ' + h[4], meta: h[1].toFixed(1) + ' ★ · ' + h[2].toLocaleString('en-IN') + ' reviews · ' + h[3] + '★ class', price: fmt(h[0] * cur.nights[i] / 5) }))),
+      hotelsNote: 'Two hotels per city that pass your filters, priced per room for your nights there.',
+      days: mDays.map((text, i, a) => ({ n: i === a.length - 1 ? 'Last' : 'D' + (i + 1), text })),
+      flight: 'Direct into ' + dt.name + (cur.openJaw ? ', direct home from ' + chain.at(-1).name : ' and home from ' + dt.name),
+      route: 'One entry to ' + dt.country + ', so the same visa covers every city. Internal travel is a sample estimate.'
+    } : {};
+    const selIdx = cards.findIndex(c => c.name === dt.name);
+    const chip = (on) => ({ border: on ? '#0E5A57' : '#D6D0C4', bg: on ? '#0E5A57' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1B1A17' });
+    const moods = ['any'].concat(MOODS).map(m => Object.assign({ label: cap(m), on: S.mood === m, pick: () => this.setState({ mood: m }) }, chip(S.mood === m)));
+    const ratings = [4.0, 4.5].map(r => Object.assign({ label: r.toFixed(1) + '+', on: S.minRating === r, pick: () => this.setState({ minRating: r }) }, chip(S.minRating === r)));
+    const classes = [0, 3, 4].map(c => Object.assign({ label: c ? c + '★+' : 'Any', on: S.minClass === c, pick: () => this.setState({ minClass: c }) }, chip(S.minClass === c)));
+    const BUDGETS = S.cur === 'USD' ? [350, 550, 900, 1600] : [30000, 50000, 80000, 150000];
+    const budgetLong = money(S.budget) + (S.basis === 'each' ? ' each' : ' total');
+    const step = S.cur === 'USD' ? 10 : 1000;
+    const listing = S.screen === 'results';
+    return {
+      isHome: S.screen === 'home', isThinking: S.screen === 'thinking', isList: listing, isResults: listing && cards.length > 0, isNone: listing && cards.length === 0, isDetail: S.screen === 'detail',
+      isQuick: S.inputMode === 'quick', isWords: S.inputMode === 'words', quickBg: S.inputMode === 'quick' ? '#FFFFFF' : 'transparent', wordsBg: S.inputMode === 'words' ? '#FFFFFF' : 'transparent',
+      setQuick: () => this.setState({ inputMode: 'quick' }), setWords: () => this.setState({ inputMode: 'words', parsedNote: '' }),
+      prompt: S.prompt, setPrompt: e => this.setState({ prompt: e.target.value }), parse: () => this.parsePrompt(),
+      hasParsedNote: !!S.parsedNote, parsedNote: S.parsedNote,
+      isSurprise: S.mode === 'surprise', surpriseMood: surpriseMood ? cap(surpriseMood) : '',
+      thinkingEyebrow: S.mode === 'surprise' ? 'FINDING A SURPRISE' : 'FINDING YOUR NEXT POSSIBILITY', thinkingTitle: 'Checking ' + D.length + ' places…',
+      originName: ONAME, origins: ORIGINS.map(([c, n]) => ({ code: c, label: n, on: c === OCODE, bg: c === OCODE ? '#FFFFFF' : 'transparent', weight: c === OCODE ? 700 : 500, pick: () => this.setState({ origin: c }) })),
+      people: P, peopleLabel: pl(P, 'person', 'people'),
+      budgetLong, budgetChip: budgetLong,
+      isEach: S.basis === 'each', isTotal: S.basis === 'total',
+      eachBg: S.basis === 'each' ? '#FFFFFF' : 'transparent', totalBg: S.basis === 'total' ? '#FFFFFF' : 'transparent',
+      prefsOpen: S.prefsOpen, prefsAction: S.prefsOpen ? 'Hide' : 'Edit',
+      prefsSummary: (S.mood === 'any' ? 'Any mood' : cap(S.mood)) + ' · Hotels ' + ratingLabel + (S.minClass ? ', ' + classLabel : '') + (S.bag ? ' · 15 kg bag' : ' · No bag'),
+      moods, ratings, classes, ratingLabel, classLabel, bag: S.bag, bagChip: S.bag ? 'Bag ✓' : 'No bag',
+      moodChip: S.mode === 'surprise' ? 'Mood: ' + cap(surpriseMood) : S.mood === 'any' ? 'Any mood' : cap(S.mood),
+      summaryLine: 'From ' + ONAME + ' · ' + range + ' · ' + pl(N, 'night', 'nights') + ' · ' + pl(P, 'person', 'people') + ' · ' + budgetLong,
+      resultsTitle: S.mode === 'surprise' ? (cards.length ? 'Somewhere you didn\'t expect' : 'No surprise fits yet') : cards.length === 0 ? 'No matches yet' : shown.every(x => x.st === 'in') && cards.length >= 3 ? pl(cards.length, 'trip', 'trips') + ' you can take' : pl(cards.length, 'trip', 'trips') + ' to consider',
+      cards, outRows, checkedTitle, noneText, fixes,
+      d: Object.assign({ name: dt.name, country: dt.country, reason: dt.reason, rank: selIdx === 0 && sel.st === 'in' ? '✦ BEST FIT' : sel.st === 'close' ? 'CLOSE TO BUDGET' : 'A TRIP WORTH EXPLORING',
+        visaLabel: sg.label, visaBg: (VISA[sg.type] || VISA.free)[0], visaInk: (VISA[sg.type] || VISA.free)[1], seasonLabel: SEASON[dt.season],
+        visaRows: sg.rows, hasForeign: Object.keys(pax).some(k => k !== 'IN'), reentry: Object.keys(pax).filter(k => k !== 'IN').map(k => PNAME[k]).join(', ') + ' passport holders said they can re-enter India (multiple-entry visa or OCI).',
+        flight: dt.flight || 'No direct flight', route: dt.route.ok ? 'Direct from ' + ONAME + ' to ' + dt.route.airport + ' · ' + dt.route.airlines : 'No direct flight from ' + ONAME, weather: dt.weather, rows, lo: fmt(dlo), hiShort: short(dhi), hi: fmt(dhi), groupLo: fmt(dlo * P), groupHi: short(dhi * P),
+        fitNote: dhi <= B ? 'Within budget even at the upper estimate.' : 'Over budget at the upper estimate.', fitInk: dhi <= B ? '#14532D' : '#8A1C0C',
+        hotels, hotelsNote: dq.length + ' hotels pass your filters (' + ratingLabel + (S.minClass ? ', ' + classLabel : '') + ', 50+ reviews) and are free on these dates · checked 2 h ago',
+        findHotels: 'Find hotels for ' + P + ' · ' + range, fare: fmt(dt.fare),
+        days: dt.days.slice(0, Math.max(1, Math.min(dt.days.length, usable + 1))).map((text, i, a) => ({ n: i === a.length - 1 ? 'Last' : 'D' + (i + 1), text })) }, sceneFlags(dt.scene), mo),
+      hasMore: remaining > 0 && cards.length > 0, moreLabel: remaining >= 3 ? 'Show 3 more' : 'Show the last ' + remaining, moreSub: pl(remaining, 'more trip fits', 'more trips fit') + ' these settings',
+      allShown: remaining === 0 && cards.length > 3, loadMore: () => this.setState({ page: page + 1, pageKey: qkey }),
+      hasUndo: !!(S.lastHidden && S.hidden[S.lastHidden.id]), undoText: S.lastHidden ? (S.lastHidden.kind === 'been' ? 'Marked ' + S.lastHidden.name + ' as been there' : 'Won\'t suggest ' + S.lastHidden.name + ' again') : '',
+      undo: () => { const h = Object.assign({}, S.hidden); delete h[S.lastHidden.id]; this.setHidden(h, { lastHidden: null, page: page, pageKey: qkey }); },
+      hiddenCount: Object.keys(S.hidden).length, hasHidden: Object.keys(S.hidden).length > 0, hiddenLabel: 'Hidden places (' + Object.keys(S.hidden).length + ')',
+      manageOpen: S.manageOpen, openManage: () => this.setState({ manageOpen: true }), closeManage: () => this.setState({ manageOpen: false }),
+      hiddenRows: Object.keys(S.hidden).map(id => { const d = D.find(z => z.id === id); return { name: d ? d.name : id, sub: (d ? d.country + ' · ' : '') + (S.hidden[id] === 'been' ? 'Been there' : 'Not for me'), unhide: () => { const h = Object.assign({}, S.hidden); delete h[id]; this.setHidden(h, { lastHidden: null }); } }; }),
+      unhideAll: () => this.setHidden({}, { lastHidden: null }),
+      dBeen: () => { hide(dt, 'been'); this.setState({ screen: 'results' }); }, dSkip: () => { hide(dt, 'skip'); this.setState({ screen: 'results' }); },
+      dHidden: !!S.hidden[dt.id],
+      isMulti: multiOn && !!(cur && cur.ok), itinerary, cityCount: pl(chain.length, 'city', 'cities'),
+      removeLast: () => { const ex = S.multi.extra.slice(0, -1); this.setState({ multi: ex.length ? { base: dt.id, extra: ex } : null }); }, lastCity: chain.at(-1).name,
+      canExpand, expandOpen: S.expandOpen && canExpand, toggleExpand: () => this.setState({ expandOpen: !S.expandOpen }), expandOptions,
+      expandTitle: chain.length === 1 ? pl(N, 'night', 'nights') + ' is enough for two cities' : 'Room for a third city', expandSub: 'Add another city in ' + dt.country + '. We keep at least ' + MIN_CITY + ' nights in each and show what it adds.',
+      expandAction: S.expandOpen ? 'Hide' : 'See options',
+      expandHint: !canExpand && chain.length === 1 && !!sel.hi && N < 2 * MIN_CITY && candidates.length > 0, expandHintText: 'Stay ' + (2 * MIN_CITY) + '+ nights to add a second city in ' + dt.country + '.',
+      showFeedback: S.showFeedback, thanked: S.thanked,
+      cycleBudget: () => { const L = S.basis === 'each' ? BUDGETS : BUDGETS.map(b => b * P); const i = L.indexOf(S.budget); this.setState({ budget: L.at((i + 1) % L.length) }); },
+      cycleOrigin: () => { const L = ORIGINS.map(o => o[0]); this.setState({ origin: L.at((L.indexOf(OCODE) + 1) % L.length) }); },
+      cycleMood: () => { if (S.mode === 'surprise') { this.setState({ surpriseIdx: S.surpriseIdx + 1 }); return; } const L = ['any'].concat(MOODS); this.setState({ mood: L.at((L.indexOf(S.mood) + 1) % L.length) }); },
+      depart: S.depart, ret: S.ret,
+      setDepart: e => this.setState({ depart: e.target.value, parsedNote: '' }), setRet: e => this.setState({ ret: e.target.value, parsedNote: '' }),
+      lengthLine: datesOk ? pl(N, 'night', 'nights') + ' · ~' + pl(usable, 'day', 'days') + ' to explore' : nights < 1 ? 'Return must be after departure' : dep <= today ? 'Departure must be after today' : 'Keep trips to 14 nights or fewer',
+      lengthInk: datesOk ? '#4A463F' : '#A3271A',
+      tripLine: dl(dep) + ' – ' + dl(ret) + ' · ' + pl(P, 'person', 'people'),
+      nightsLabel: pl(N, 'night', 'nights'),
+      ppLine: 'Passports valid until at least ' + dl(ppUntil),
+      budgetInput: S.budget, budgetStep: step,
+      setBudget: e => { const v = Number(e.target.value); this.setState({ budget: Number.isFinite(v) && v > 0 ? v : 0 }); },
+      isINR: S.cur === 'INR', isUSD: S.cur === 'USD', inrBg: S.cur === 'INR' ? '#FFFFFF' : 'transparent', usdBg: S.cur === 'USD' ? '#FFFFFF' : 'transparent',
+      setINR: () => { if (S.cur !== 'INR') this.setState({ cur: 'INR', budget: Math.round(S.budget * RATE / 1000) * 1000 }); },
+      setUSD: () => { if (S.cur !== 'USD') this.setState({ cur: 'USD', budget: Math.round(S.budget / RATE / 10) * 10 }); },
+      fxLine: 'Prices in ' + S.cur + ' · $1 = ₹' + RATE + ' (sample rate, ' + FX_AS_OF + ')',
+      findDisabled: !datesOk || S.budget <= 0, findBg: datesOk && S.budget > 0 ? '#0E5A57' : '#C9C3B8', findInk: datesOk && S.budget > 0 ? '#FFFFFF' : '#2E2C28', findLabel: !datesOk ? 'Fix the dates' : S.budget <= 0 ? 'Add a budget' : 'Find my trips →',
+      travRows: S.travellers.map((t, i) => ({ n: i + 1, p: t.p, selLabel: 'Passport of traveller ' + (i + 1), rmLabel: 'Remove traveller ' + (i + 1), setP: e => { const L = S.travellers.slice(); L[i] = { p: e.target.value, re: true }; this.setState({ travellers: L }); }, remove: () => { if (P > 1) this.setState({ travellers: S.travellers.filter((_, j) => j !== i) }); }, askRe: t.p !== 'IN', reOn: !!t.re, reText: t.re ? 'Can re-enter India after the trip' : 'Can\'t re-enter India yet · trips blocked', reInk: t.re ? '#4A463F' : '#8A1C0C', toggleRe: () => { const L = S.travellers.slice(); L[i] = { p: t.p, re: !t.re }; this.setState({ travellers: L }); } })),
+      canAdd: P < 5, addTraveller: () => { if (P < 5) this.setState({ travellers: S.travellers.concat([{ p: 'IN', re: true }]) }); },
+      setEach: () => this.setState({ basis: 'each', budget: S.basis === 'each' ? S.budget : Math.round(S.budget / P / step) * step }),
+      setTotal: () => this.setState({ basis: 'total', budget: S.basis === 'total' ? S.budget : S.budget * P }),
+      togglePrefs: () => this.setState({ prefsOpen: !S.prefsOpen }),
+      toggleBag: () => this.setState({ bag: !S.bag }),
+      cycleRating: () => this.setState({ minRating: S.minRating === 4.0 ? 4.5 : 4.0 }),
+      cycleClass: () => this.setState({ minClass: S.minClass === 0 ? 3 : S.minClass === 3 ? 4 : 0 }),
+      find: () => { if (datesOk && S.budget > 0) this.go('search'); },
+      surprise: () => { if (datesOk && S.budget > 0) this.go('surprise'); },
+      reroll: () => this.setState({ surpriseIdx: S.surpriseIdx + 1 }),
+      goHome: () => this.setState({ screen: 'home' }),
+      backToResults: () => this.setState({ screen: 'results' }),
+      checkLive: () => this.setState({ showFeedback: true, thanked: false }),
+      answer: () => this.setState({ showFeedback: false, thanked: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

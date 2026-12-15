@@ -5,7 +5,7 @@ A working Kotlin + Jetpack Compose app that runs the trip checks on sample data,
 ## Get the app
 
 - **Phone:** open the repo's Releases page and download `getaway-sample.apk` from **Getaway sample app (latest build)**. Allow installs from your browser when Android asks. Needs Android 8 or newer.
-- Every push that changes `android/` rebuilds it (GitHub Actions, `.github/workflows/android.yml`). Each build is signed with a fresh debug key, so uninstall the old one before installing a new build.
+- Builds run only when the `Android APK` workflow (`.github/workflows/android.yml`) is started by hand. Each build is signed with a fresh debug key, so uninstall the old one before installing a new build.
 - **Android Studio:** open the `android/` folder and run `app`. From a terminal: `./gradlew assembleDebug` (JDK 17).
 
 ## What works
