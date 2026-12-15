@@ -36,6 +36,7 @@ class Data:
     local_costs: dict
     fx: dict
     routes: dict = field(default_factory=dict)
+    airports: dict = field(default_factory=dict)  # IATA -> [lat, lon]; pre-ranking only
 
     @property
     def known_passports(self) -> set[str]:
@@ -75,4 +76,5 @@ def load(base: Path = DATA_DIR) -> Data:
         local_costs=_read("local_costs.json", base),
         fx=_read("fx.json", base),
         routes=_read("direct_routes.json", base)["origins"],
+        airports=_read("airports.json", base)["airports"] if (base / "airports.json").exists() else {},
     )

@@ -16,7 +16,7 @@ from pathlib import Path
 
 from app import data_loader
 from app.cache import FileCache
-from app.providers.serpapi import SerpApiClient
+from app.providers.serpapi import SerpApiClient, fare_params, hotel_params
 
 QUESTIONS = [
     "Does each flight option carry a round-trip price, or only the outbound?",
@@ -52,11 +52,10 @@ def main() -> None:
             print(d["id"], "skipped:", route.reason)
             continue
         d = {**d, "airport": airport}
-        flights = client.get({"engine": "google_flights", "departure_id": args.origin, "arrival_id": d["airport"],
-                              "outbound_date": str(args.depart), "return_date": str(args.ret), "type": 1, "adults": 1,
-                              "currency": "INR", "gl": "in", "hl": "en"})
-        hotels = client.get({"engine": "google_hotels", "q": d["hotel_query"], "check_in_date": str(args.depart),
-                             "check_out_date": str(args.ret), "adults": 2, "currency": "INR", "gl": "in", "hl": "en", "sort_by": 3})
+        # Same parameters as the engine (nonstop only), so the API reuses the spike's cache entries.
+        # Each fetch also counts against the monthly limit in .cache/usage.json.
+        flights = client.get(fare_params(args.origin, d["airport"], args.depart, args.ret))
+        hotels = client.get(hotel_params(d["hotel_query"], args.depart, args.ret, 4.0))
         (out / f"{d['id']}_flights.json").write_text(json.dumps(flights, indent=2))
         (out / f"{d['id']}_hotels.json").write_text(json.dumps(hotels, indent=2))
 

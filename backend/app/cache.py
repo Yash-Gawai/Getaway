@@ -22,10 +22,18 @@ class FileCache:
         digest = hashlib.sha256(json.dumps(key, sort_keys=True, default=str).encode()).hexdigest()[:32]
         return self.dir / f"{digest}.json"
 
-    def get_or_set(self, key: dict, produce: Callable[[], Any]) -> Any:
+    def peek(self, key: dict) -> Any | None:
+        """The cached value if it is still fresh, else None. Never produces."""
         path = self._path(key)
         if path.exists() and time.time() - path.stat().st_mtime < self.ttl:
             return json.loads(path.read_text(encoding="utf-8"))
+        return None
+
+    def get_or_set(self, key: dict, produce: Callable[[], Any]) -> Any:
+        path = self._path(key)
+        cached = self.peek(key)
+        if cached is not None:
+            return cached
         value = produce()
         path.write_text(json.dumps(value, default=str), encoding="utf-8")
         return value

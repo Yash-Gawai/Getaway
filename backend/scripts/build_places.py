@@ -14,6 +14,7 @@ import json
 import re
 import sys
 import unicodedata
+from datetime import date
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "app" / "data"
@@ -73,6 +74,36 @@ def validate(places: list[dict], airports_csv: Path) -> list[str]:
     return problems
 
 
+ORIGIN_AIRPORTS = ("BLR", "BOM", "HYD", "DEL")
+ALIASES = {"FRU": "BSZ"}  # Bishkek: airlines and Wikipedia use FRU, OurAirports lists BSZ
+
+
+def write_airports(places: list[dict], airports_csv: Path) -> None:
+    """airports.json: coordinates for the search's free pre-ranking (rough fare by distance). Never shown."""
+    need = set(ORIGIN_AIRPORTS) | {a for p in places for a in p["airports"]}
+    coords: dict[str, list[float]] = {}
+    with airports_csv.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            c = r["iata_code"]
+            if c in need | set(ALIASES.values()) and c not in coords and r["type"] in ("large_airport", "medium_airport", "small_airport"):
+                coords[c] = [round(float(r["latitude_deg"]), 2), round(float(r["longitude_deg"]), 2)]
+    for alias, code in ALIASES.items():
+        if alias not in coords and code in coords:
+            coords[alias] = coords[code]
+    missing = sorted(need - set(coords))
+    if missing:
+        raise SystemExit(f"no coordinates for {missing}")
+    out = {
+        "_about": "Airport coordinates [lat, lon], rounded to 0.01 degrees. Used only to pre-rank places by a rough fare "
+                  "estimate before any paid search; never shown and never used for eligibility. FRU uses BSZ (same airport, Bishkek).",
+        "source": "https://ourairports.com/data/ (airports.csv)",
+        "as_of": date.today().isoformat(),
+        "airports": {c: coords[c] for c in sorted(need)},
+    }
+    (DATA / "airports.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print(len(out["airports"]), "airport coordinates written")
+
+
 def main() -> None:
     places = parse(DATA / "places_src.txt")
     if len(sys.argv) > 1:
@@ -82,6 +113,7 @@ def main() -> None:
         if problems:
             raise SystemExit(1)
         print("airports checked against", sys.argv[1])
+        write_airports(places, Path(sys.argv[1]))
     out = {
         "_about": "Places catalog: 2–3 places for each of the 197 passport countries, plus Hong Kong. "
                   "Built from places_src.txt by scripts/build_places.py. Airport codes checked against OurAirports.",

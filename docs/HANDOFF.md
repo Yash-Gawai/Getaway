@@ -11,7 +11,7 @@
 | Part | State |
 | --- | --- |
 | Product and design | PRD v2 is current. The prototype is v5: our palette, 527 places, 4 origins, direct only, INR/USD, groups up to 5 with any passport, hide places, show 3 more, add a second or third city in the same country. |
-| Backend | The engine and API are built; 49 tests pass. It covers 4 origins, direct-only route check, catalog, hidden places, paging (offset/limit ≤3, has_more), INR/USD and groups. Multi-city is **not** in the backend. **Live data has never run:** the spike was blocked by the build sandbox's network, so SerpApi responses are untested. |
+| Backend | The engine and API are built; 96 tests pass (P0-1 search budgeting included). It covers 4 origins, direct-only route check, catalog, hidden places, paging (offset/limit ≤3, has_more), INR/USD and groups. Multi-city is **not** in the backend. **Live data has never run:** the spike was blocked by the build sandbox's network, so SerpApi responses are untested. |
 | Data | Catalog: 527 places, airport codes checked against OurAirports. Direct routes: from Wikipedia airline tables (read 7–14 Dec 2026), about 114 places reachable. Hand-verified visa rules: 3 rows (Malaysia before and after 1 Jan 2027, Vietnam e-visa). Seasons and local costs: **sample, 5 places only**. FX: sample 92.86 INR per USD (4 Dec). So live searches will return almost nothing until the data work in P0-3 is done. That's by design. |
 | Android | A Kotlin + Compose app on sample data with editable dates, INR/USD and 5 travellers. **Behind the prototype:** it uses the redesign palette (to revert), the old 7-destination sample with HYD only, and has no origin picker, hidden places, show more or multi-city. The APK workflow is manual only. |
 
@@ -47,9 +47,20 @@ LLM (later): parses free text into the request and explains results. It never de
 
 ## Backlog, in priority order
 
-### P0-1 Search budgeting (before any live run)
+### P0-1 Search budgeting (before any live run): implemented 16 Dec 2026, tests in `backend/tests/test_budget.py`
 
-Today `search.py` prices every place that passes the table checks: up to about 100 places at 2 searches each per request. That would burn the 250-searches-a-month quota within a few runs.
+What was built:
+
+- **Pre-rank, then batches of 6.** Places that pass the free checks are ordered by estimated within-budget first, then season fit, then estimated upper cost. The estimate is a rough fare by great-circle distance (`backend/app/data/airports.json`, from OurAirports) plus local costs. Hotels aren't estimated. The estimate never reaches a user or a check. They're priced 6 at a time (`PRICE_BATCH`), only until the page is filled.
+- **Why not the cached fare:** the pre-rank deliberately uses static data only. If it used the cache, page 1 would change the order page 2 sees, and the pages would no longer line up.
+- **Stable paging.** Each batch is ranked on real prices and appended after the earlier batches (one place per country carries across batches). So a later page never reorders an earlier one. A "show more" request re-prices the earlier batches from the 6-hour cache for free.
+- **Close-to-budget trips wait** until every candidate is priced, to keep the rule that they come after every within-budget trip.
+- **Nonstop at the source.** `fare_params` sends `stops=1`, which is nonstop only per SerpApi's google_flights docs, read 16 Dec 2026. The engine still keeps only `stops == 0`.
+- **Caps.** `SearchMeter`: 12 paid searches per request, which is one fresh batch. `MonthlyCounter`: 250 a month in `.cache/usage.json`, or `SERPAPI_MONTHLY_LIMIT`; the spike counts against it too. Both are checked before each fetch, and cache hits are free. When a limit stops pricing, the batch it cut short isn't shown (no partial pass), and a note says so.
+- **New response fields:** `searches_spent`, `unpriced` and `stopped_by` (`request_cap` | `monthly_cap`). `total_fits` now means the trips found so far. `has_more` is also true while places remain unpriced, so a "show more" page can come back short or empty. That's honest; it never pads.
+- **Open:** the ₹4,000 + ₹4.5/km fare rule is a placeholder for ordering only. Revisit it with real fares after P0-2.
+
+Original brief: today `search.py` prices every place that passes the table checks: up to about 100 places at 2 searches each per request. That would burn the 250-searches-a-month quota within a few runs.
 
 - Pre-rank candidates on free data (sample fare estimate by distance or the cached fare, local costs, season), and price only the top *K* (start with 6) per request. Price more only when "show more" needs them.
 - Ask SerpApi for nonstop flights directly (google_flights `stops` parameter; check the docs for the exact value) instead of filtering afterwards.

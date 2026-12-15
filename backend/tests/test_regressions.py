@@ -46,13 +46,22 @@ def make_data(**override) -> Data:
 
 
 class Fares:
+    """Test double. Behaves like a cached provider: the first call per key is a paid search
+    (charged to the request's meter), repeats are free. `paid` lists every paid key."""
+
     def __init__(self, by_dest=None, default=None):
         self.by_dest = by_dest or {}
         self.default = default if default is not None else [FareOffer(price_inr=20000, stops=0, seen_at=NOW)]
         self.calls = 0
+        self.paid: list[tuple] = []
 
-    def search(self, origin, destination, depart, return_date, adults):
+    def search(self, origin, destination, depart, return_date, adults, meter=None):
         self.calls += 1
+        key = (origin, destination, depart, return_date)
+        if key not in self.paid:
+            if meter is not None:
+                meter.charge()
+            self.paid.append(key)
         return self.by_dest.get(destination, self.default)
 
 
@@ -68,9 +77,15 @@ class Hotels:
         self.by_query = by_query or {}
         self.default = default if default is not None else GOOD_HOTELS
         self.calls = 0
+        self.paid: list[tuple] = []
 
-    def search(self, query, check_in, check_out, adults, rooms, min_rating):
+    def search(self, query, check_in, check_out, adults, rooms, min_rating, meter=None):
         self.calls += 1
+        key = (query, check_in, check_out, min_rating)
+        if key not in self.paid:
+            if meter is not None:
+                meter.charge()
+            self.paid.append(key)
         return self.by_query.get(query, self.default)
 
 

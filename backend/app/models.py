@@ -169,3 +169,9 @@ class SearchResponse(BaseModel):
     total_fits: int = 0
     has_more: bool = False
     next_offset: int | None = None
+    # Search budgeting (P0-1). Places are priced a batch at a time in pre-rank order, so
+    # total_fits counts the trips found so far; it can grow as "show more" prices more places.
+    searches_spent: int = Field(default=0, description="Paid searches this request made; cache hits are free")
+    unpriced: int = Field(default=0, description="Places that passed the free checks but aren't priced yet")
+    stopped_by: Literal["request_cap", "monthly_cap"] | None = Field(
+        default=None, description="Set when a search limit stopped pricing before enough trips were found")

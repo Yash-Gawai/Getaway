@@ -26,8 +26,9 @@ Getaway answers one question: **where can this group actually go?** It returns u
 | --- | --- |
 | `backend/app/engine/` | `checks.py` (each rule as a pure function), `search.py` (the orchestrator, check order, ranking, paging) |
 | `backend/app/models.py` | Request and response models (pydantic) |
-| `backend/app/data/` | Tables: `places.json` (built from `places_src.txt`), `direct_routes.json`, `visa_rules.json` (hand-checked) and `visa_dataset.csv` (unverified base layer), `seasons.json` and `local_costs.json` (SAMPLE), `fx.json` (SAMPLE), `passport_rules.json`, `countries.json` |
-| `backend/app/providers/serpapi.py` | Fares (google_flights) and hotels (google_hotels), with a 6-hour file cache |
+| `backend/app/data/` | Tables: `places.json` (built from `places_src.txt`), `direct_routes.json`, `visa_rules.json` (hand-checked) and `visa_dataset.csv` (unverified base layer), `seasons.json` and `local_costs.json` (SAMPLE), `fx.json` (SAMPLE), `passport_rules.json`, `countries.json`, `airports.json` (coordinates, pre-ranking only; written by `build_places.py`) |
+| `backend/app/providers/serpapi.py` | Fares (google_flights, nonstop only) and hotels (google_hotels), with a 6-hour file cache |
+| `backend/app/budget.py` | Search budgeting: batch size, per-request cap, monthly counter (`.cache/usage.json`) |
 | `backend/tests/` | Regression suite. Every product rule has a test, and every new rule needs one. |
 | `android/` | Kotlin + Compose app on sample data. It's behind the prototype; see HANDOFF. |
 | `design/prototype/` | Prototype file, a logic-check script and a data generator |
