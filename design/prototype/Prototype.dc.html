@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Getaway — clickable prototype</title>
+<title>Getaway: clickable prototype</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -19,14 +19,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @keyframes gw-rise{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes gw-shimmer{to{background-position-x:-200%}}
 .gw-spin{animation:gw-spin .9s linear infinite}
-.gw-orbit{animation:gw-spin 5s linear infinite}
+
 .gw-pop{animation:gw-pop .45s ease-out}
 .gw-rise{animation:gw-rise .3s ease-out}
-.gw-sk{height:12px;border-radius:12px;background:linear-gradient(90deg,#EFEAE1 25%,#E4DED3 50%,#EFEAE1 75%);background-size:200% 100%;animation:gw-shimmer 1.3s infinite}
+.gw-sk{height:12px;border-radius:12px;background:linear-gradient(90deg,#E4DED3 25%,#F1EDE5 50%,#E4DED3 75%);background-size:200% 100%;animation:gw-shimmer 1.3s infinite}
 .gw-card{transition:transform .15s,box-shadow .15s}
 .gw-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,26,23,.10)}
 .gw-scroll::-webkit-scrollbar{display:none}
 .gw-scroll>*{flex-shrink:0}
+.gw-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1)}
+[data-open="true"] .gw-fold{grid-template-rows:1fr}
+.gw-fold-in>*{opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s}
+[data-open="true"] .gw-fold-in>*{opacity:1;transform:none;transition:opacity .35s ease-out,transform .45s cubic-bezier(.2,.8,.2,1)}
+[data-open="true"] .gw-fold-in>*:nth-child(2){transition-delay:.06s}
+[data-open="true"] .gw-fold-in>*:nth-child(3){transition-delay:.12s}
+[data-open="true"] .gw-fold-in>*:nth-child(n+4){transition-delay:.18s}
+.gw-chev{flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+[data-open="true"] .gw-chev{transform:rotate(180deg)}
+.gw-shut{display:grid;grid-template-rows:1fr;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .3s ease-out}
+.gw-shut[data-shown="false"]{grid-template-rows:0fr;opacity:0}
+@keyframes gw-deal{from{opacity:0;transform:translateX(56px) scale(.96)}to{opacity:1;transform:none}}
+.gw-deal{animation:gw-deal .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gw-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gw-up{animation:gw-up .45s cubic-bezier(.2,.8,.2,1) .12s both}
+.gw-tile{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.gw-tile:active{transform:scale(.98)}
+.gw-dot{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
@@ -44,21 +63,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">YOUR NEXT ESCAPE STARTS HERE</span>
         <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 1.06; font-weight: 700; letter-spacing: -0.03em">Where can we <span style="color: #0E5A57">actually</span> go?</h1>
-        <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #4A463F">Up to 3 trips your whole group can take: inside budget, entry rules that fit the dates, a good season.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #4A463F">Up to 3 trips your whole group can take. Five quick questions.</p>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #EFEAE1">
-        <span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E5A57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><strong style="font-size: 13px; font-weight: 600">Flying from</strong><span style="font-size: 12px; color: #5F5B53">· direct flights only for now</span></span>
-        <div role="group" aria-label="Departure airport" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: #E2DCCF">
-          <sc-for list="{{origins}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 34px; border: 0; border-radius: 8px; background: {{o.bg}}; font: {{o.weight}} 12px Inter, sans-serif; color: #1B1A17">{{o.label}}</button></sc-for>
-        </div>
-      </div>
-
-      <div role="tablist" aria-label="How to enter your trip" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #E9E4DA">
-        <button role="tab" aria-selected="{{isQuick}}" onClick="{{setQuick}}" style="height: 36px; border: 0; border-radius: 9px; background: {{quickBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Quick details</button>
-        <button role="tab" aria-selected="{{isWords}}" onClick="{{setWords}}" style="height: 36px; border: 0; border-radius: 9px; background: {{wordsBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Describe it ✦</button>
+      <div role="group" aria-label="How to enter your trip" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #E9E4DA">
+        <button aria-pressed="{{isQuick}}" onClick="{{setQuick}}" style="min-height: 44px; border: 0; border-radius: 8px; background: {{quickBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Quick details</button>
+        <button aria-pressed="{{isWords}}" onClick="{{setWords}}" style="min-height: 44px; border: 0; border-radius: 8px; background: {{wordsBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Describe it</button>
       </div>
 
       <sc-if value="{{isWords}}" hint-placeholder-val="{{ false }}">
@@ -71,249 +82,336 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       </sc-if>
 
       <sc-if value="{{isQuick}}" hint-placeholder-val="{{ true }}">
-        <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column">
           <sc-if value="{{hasParsedNote}}" hint-placeholder-val="{{ false }}">
-            <div class="gw-pop" style="padding: 10px 12px; border-radius: 12px; background: #F2F8F7; font-size: 13px; color: #0E5A57; font-weight: 600">{{parsedNote}}</div>
+            <div class="gw-pop" style="margin-bottom: 8px; padding: 10px 12px; border-radius: 12px; background: #F2F8F7; font-size: 13px; color: #0E5A57; font-weight: 600">{{parsedNote}}</div>
           </sc-if>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #4A463F">Leaving on<input type="date" value="{{depart}}" onChange="{{setDepart}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 10px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #1B1A17"></label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #4A463F">Returning on<input type="date" value="{{ret}}" onChange="{{setRet}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 10px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #1B1A17"></label>
-          </div>
-          <div style="margin-top: -6px; font-size: 13px; font-weight: 600; color: {{lengthInk}}">{{lengthLine}}</div>
-
-          <div style="display: flex; flex-direction: column; gap: 6px">
-            <label for="p-budget" style="font-size: 12px; font-weight: 600; color: #4A463F">Your budget</label>
-            <div style="display: flex; gap: 8px">
-              <input id="p-budget" type="number" inputmode="numeric" min="0" step="{{budgetStep}}" value="{{budgetInput}}" onChange="{{setBudget}}" style="box-sizing: border-box; flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 16px Inter, sans-serif; color: #1B1A17">
-              <div role="group" aria-label="Currency" style="display: grid; grid-template-columns: 1fr 1fr; width: 116px; height: 46px; box-sizing: border-box; padding: 4px; gap: 3px; border-radius: 12px; background: #E9E4DA">
-                <button onClick="{{setINR}}" aria-pressed="{{isINR}}" style="border: 0; border-radius: 8px; background: {{inrBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">₹ INR</button>
-                <button onClick="{{setUSD}}" aria-pressed="{{isUSD}}" style="border: 0; border-radius: 8px; background: {{usdBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">$ USD</button>
+          <sc-if value="{{hasDoneChips}}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="Your answers" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px">
+              <sc-for list="{{doneChips}}" as="c" hint-placeholder-count="2"><button class="gw-pop" onClick="{{c.open}}" aria-label="{{c.aria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid #B9D3CE; border-radius: 999px; background: #F2F8F7; font: 600 13px Inter, sans-serif; color: #0E5A57"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{c.label}}</button></sc-for>
+            </div>
+          </sc-if>
+          <div class="gw-shut" data-shown="{{st.from.shown}}" inert="{{st.from.gone}}">
+            <div style="min-height: 0; overflow: hidden"><div style="padding-bottom: 8px">
+          <section class="gw-up" data-open="{{st.from.open}}" style="border-radius: 16px; background: #FFFFFF; border: 1px solid {{st.from.border}}; box-shadow: {{st.from.shadow}}; transition: border-color .3s, box-shadow .3s; animation-delay: 0ms">
+            <button onClick="{{st.from.toggle}}" aria-expanded="{{st.from.expanded}}" aria-controls="step-from" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
+              <span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: {{st.from.badgeBg}}; color: {{st.from.badgeInk}}; font: 700 12px Inter, sans-serif; transition: background-color .3s, color .3s">{{st.from.badge}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: {{st.from.tFont}}; font-size: {{st.from.tSize}}; line-height: 1.2; font-weight: 700; letter-spacing: {{st.from.tTrack}}">{{st.from.title}}</span><span style="font-size: 13px; line-height: 1.4; color: {{st.from.sumInk}}; {{st.from.sumWrap}}">{{st.from.summary}}</span></span>
+              <svg class="gw-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F5B53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self: flex-start; margin-top: 4px"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="step-from" class="gw-fold" inert="{{st.from.inert}}">
+              <div style="min-height: 0; overflow: hidden">
+                <div class="gw-fold-in" style="display: flex; flex-direction: column; gap: 12px; padding: 0 14px 16px">
+                  <div role="group" aria-label="Departure airport" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+                    <sc-for list="{{origins}}" as="o" hint-placeholder-count="4"><button class="gw-tile" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 64px; padding: 10px 14px; border: 1px solid {{o.border}}; border-radius: 12px; background: {{o.bg}}; box-shadow: {{o.ring}}; font: inherit; color: #1B1A17; text-align: left; transition: border-color .2s, background-color .2s, box-shadow .2s, transform .2s"><span style="font-size: 15px; font-weight: 700">{{o.label}}</span><span style="font-size: 12px; font-weight: 600; color: #5F5B53">{{o.code}}</span></button></sc-for>
+                  </div>
+                </div>
               </div>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: #E9E4DA">
-              <button onClick="{{setEach}}" aria-pressed="{{isEach}}" style="height: 34px; border: 0; border-radius: 9px; background: {{eachBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Per person</button>
-              <button onClick="{{setTotal}}" aria-pressed="{{isTotal}}" style="height: 34px; border: 0; border-radius: 9px; background: {{totalBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Total for the group</button>
-            </div>
-            <span style="font-size: 11px; color: #5F5B53">{{fxLine}}</span>
+          </section>
+            </div></div>
           </div>
+          <div class="gw-shut" data-shown="{{st.when.shown}}" inert="{{st.when.gone}}">
+            <div style="min-height: 0; overflow: hidden"><div style="padding-bottom: 8px">
+          <section class="gw-up" data-open="{{st.when.open}}" style="border-radius: 16px; background: #FFFFFF; border: 1px solid {{st.when.border}}; box-shadow: {{st.when.shadow}}; transition: border-color .3s, box-shadow .3s; animation-delay: 60ms">
+            <button onClick="{{st.when.toggle}}" aria-expanded="{{st.when.expanded}}" aria-controls="step-when" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
+              <span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: {{st.when.badgeBg}}; color: {{st.when.badgeInk}}; font: 700 12px Inter, sans-serif; transition: background-color .3s, color .3s">{{st.when.badge}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: {{st.when.tFont}}; font-size: {{st.when.tSize}}; line-height: 1.2; font-weight: 700; letter-spacing: {{st.when.tTrack}}">{{st.when.title}}</span><span style="font-size: 13px; line-height: 1.4; color: {{st.when.sumInk}}; {{st.when.sumWrap}}">{{st.when.summary}}</span></span>
+              <svg class="gw-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F5B53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self: flex-start; margin-top: 4px"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="step-when" class="gw-fold" inert="{{st.when.inert}}">
+              <div style="min-height: 0; overflow: hidden">
+                <div class="gw-fold-in" style="display: flex; flex-direction: column; gap: 12px; padding: 0 14px 16px">
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+                    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #4A463F">Leaving on<input type="date" value="{{depart}}" onChange="{{setDepart}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 10px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #1B1A17"></label>
+                    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: #4A463F">Returning on<input type="date" value="{{ret}}" onChange="{{setRet}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 10px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #1B1A17"></label>
+                  </div>
+                  <div style="margin-top: -6px; font-size: 13px; font-weight: 600; color: {{lengthInk}}">{{lengthLine}}</div>
+                </div>
+              </div>
+            </div>
+          </section>
+            </div></div>
+          </div>
+          <div class="gw-shut" data-shown="{{st.budget.shown}}" inert="{{st.budget.gone}}">
+            <div style="min-height: 0; overflow: hidden"><div style="padding-bottom: 8px">
+          <section class="gw-up" data-open="{{st.budget.open}}" style="border-radius: 16px; background: #FFFFFF; border: 1px solid {{st.budget.border}}; box-shadow: {{st.budget.shadow}}; transition: border-color .3s, box-shadow .3s; animation-delay: 120ms">
+            <button onClick="{{st.budget.toggle}}" aria-expanded="{{st.budget.expanded}}" aria-controls="step-budget" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
+              <span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: {{st.budget.badgeBg}}; color: {{st.budget.badgeInk}}; font: 700 12px Inter, sans-serif; transition: background-color .3s, color .3s">{{st.budget.badge}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: {{st.budget.tFont}}; font-size: {{st.budget.tSize}}; line-height: 1.2; font-weight: 700; letter-spacing: {{st.budget.tTrack}}">{{st.budget.title}}</span><span style="font-size: 13px; line-height: 1.4; color: {{st.budget.sumInk}}; {{st.budget.sumWrap}}">{{st.budget.summary}}</span></span>
+              <svg class="gw-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F5B53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self: flex-start; margin-top: 4px"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="step-budget" class="gw-fold" inert="{{st.budget.inert}}">
+              <div style="min-height: 0; overflow: hidden">
+                <div class="gw-fold-in" style="display: flex; flex-direction: column; gap: 12px; padding: 0 14px 16px">
+                  <div style="display: flex; flex-direction: column; gap: 6px">
+                  <label for="p-budget" style="font-size: 12px; font-weight: 600; color: #4A463F">Your budget</label>
+                  <div style="display: flex; gap: 8px">
+                    <input id="p-budget" type="number" inputmode="numeric" min="0" step="{{budgetStep}}" value="{{budgetInput}}" onChange="{{setBudget}}" style="box-sizing: border-box; flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 16px Inter, sans-serif; color: #1B1A17">
+                    <div role="group" aria-label="Currency" style="display: grid; grid-template-columns: 1fr 1fr; width: 116px; height: 46px; box-sizing: border-box; padding: 4px; gap: 3px; border-radius: 12px; background: #E9E4DA">
+                      <button onClick="{{setINR}}" aria-pressed="{{isINR}}" style="border: 0; border-radius: 8px; background: {{inrBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">₹ INR</button>
+                      <button onClick="{{setUSD}}" aria-pressed="{{isUSD}}" style="border: 0; border-radius: 8px; background: {{usdBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">$ USD</button>
+                    </div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: #E9E4DA">
+                    <button onClick="{{setEach}}" aria-pressed="{{isEach}}" style="min-height: 44px; border: 0; border-radius: 8px; background: {{eachBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Per person</button>
+                    <button onClick="{{setTotal}}" aria-pressed="{{isTotal}}" style="min-height: 44px; border: 0; border-radius: 8px; background: {{totalBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Total for the group</button>
+                  </div>
+                  <span style="font-size: 11px; color: #5F5B53">{{fxLine}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+            </div></div>
+          </div>
+          <div class="gw-shut" data-shown="{{st.who.shown}}" inert="{{st.who.gone}}">
+            <div style="min-height: 0; overflow: hidden"><div style="padding-bottom: 8px">
+          <section class="gw-up" data-open="{{st.who.open}}" style="border-radius: 16px; background: #FFFFFF; border: 1px solid {{st.who.border}}; box-shadow: {{st.who.shadow}}; transition: border-color .3s, box-shadow .3s; animation-delay: 180ms">
+            <button onClick="{{st.who.toggle}}" aria-expanded="{{st.who.expanded}}" aria-controls="step-who" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
+              <span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: {{st.who.badgeBg}}; color: {{st.who.badgeInk}}; font: 700 12px Inter, sans-serif; transition: background-color .3s, color .3s">{{st.who.badge}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: {{st.who.tFont}}; font-size: {{st.who.tSize}}; line-height: 1.2; font-weight: 700; letter-spacing: {{st.who.tTrack}}">{{st.who.title}}</span><span style="font-size: 13px; line-height: 1.4; color: {{st.who.sumInk}}; {{st.who.sumWrap}}">{{st.who.summary}}</span></span>
+              <svg class="gw-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F5B53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self: flex-start; margin-top: 4px"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="step-who" class="gw-fold" inert="{{st.who.inert}}">
+              <div style="min-height: 0; overflow: hidden">
+                <div class="gw-fold-in" style="display: flex; flex-direction: column; gap: 12px; padding: 0 14px 16px">
+                  <sc-for list="{{travRows}}" as="r" hint-placeholder-count="4">
+                    <div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-top: 1px solid #E4DED3">
+                      <div style="display: flex; align-items: center; gap: 8px">
+                        <span style="width: 22px; font-size: 12px; font-weight: 700; color: #5F5B53">{{r.n}}</span>
+                        <select value="{{r.p}}" onChange="{{r.setP}}" aria-label="{{r.selLabel}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: #F1EDE5; font: 600 14px Inter, sans-serif; color: #1B1A17"><option value="AF">Afghanistan</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AG">Antigua and Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia and Herzegovina</option><option value="BW">Botswana</option><option value="BR">Brazil</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="CV">Cabo Verde</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo</option><option value="CR">Costa Rica</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="CI">Côte d'Ivoire</option><option value="CD">DR Congo</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GR">Greece</option><option value="GD">Grenada</option><option value="GT">Guatemala</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HN">Honduras</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="XK">Kosovo</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MH">Marshall Islands</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="MX">Mexico</option><option value="FM">Micronesia</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG">Nigeria</option><option value="KP">North Korea</option><option value="MK">North Macedonia</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PW">Palau</option><option value="PS">Palestine, State of</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="QA">Qatar</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="KN">Saint Kitts and Nevis</option><option value="LC">Saint Lucia</option><option value="VC">Saint Vincent and the Grenadines</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">Sao Tome and Principe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="KR">South Korea</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="SY">Syria</option><option value="TW">Taiwan</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TO">Tonga</option><option value="TT">Trinidad and Tobago</option><option value="TN">Tunisia</option><option value="TM">Turkmenistan</option><option value="TV">Tuvalu</option><option value="TR">Türkiye</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select>
+                        <sc-if value="{{r.canRemove}}" hint-placeholder-val="{{ true }}"><button onClick="{{r.remove}}" aria-label="{{r.rmLabel}}" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; font: 600 18px Inter, sans-serif; color: #5F5B53">×</button></sc-if>
+                      </div>
+                      <sc-if value="{{r.askRe}}" hint-placeholder-val="{{ false }}">
+                        <div role="group" aria-label="{{r.reGroupLabel}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-left: 30px">
+                          <span style="font-size: 12px; line-height: 1.35; color: {{r.reInk}}">{{r.reText}}</span>
+                          <span style="flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 12px; background: #E9E4DA">
+                            <button onClick="{{r.reYes}}" aria-pressed="{{r.yesOn}}" style="min-width: 52px; height: 44px; border: 0; border-radius: 8px; background: {{r.yesBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">Yes</button>
+                            <button onClick="{{r.reNo}}" aria-pressed="{{r.noOn}}" style="min-width: 52px; height: 44px; border: 0; border-radius: 8px; background: {{r.noBg}}; font: 600 13px Inter, sans-serif; color: #1B1A17">No</button>
+                          </span>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{addTraveller}}" style="min-height: 44px; margin-top: 4px; border: 1px dashed #CFC8BA; border-radius: 12px; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57">+ Add traveller</button>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </section>
+            </div></div>
+          </div>
+          <div class="gw-shut" data-shown="{{st.prefs.shown}}" inert="{{st.prefs.gone}}">
+            <div style="min-height: 0; overflow: hidden"><div style="padding-bottom: 8px">
+          <section class="gw-up" data-open="{{st.prefs.open}}" style="border-radius: 16px; background: #FFFFFF; border: 1px solid {{st.prefs.border}}; box-shadow: {{st.prefs.shadow}}; transition: border-color .3s, box-shadow .3s; animation-delay: 240ms">
+            <button onClick="{{st.prefs.toggle}}" aria-expanded="{{st.prefs.expanded}}" aria-controls="step-prefs" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 14px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
+              <span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: {{st.prefs.badgeBg}}; color: {{st.prefs.badgeInk}}; font: 700 12px Inter, sans-serif; transition: background-color .3s, color .3s">{{st.prefs.badge}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: {{st.prefs.tFont}}; font-size: {{st.prefs.tSize}}; line-height: 1.2; font-weight: 700; letter-spacing: {{st.prefs.tTrack}}">{{st.prefs.title}}</span><span style="font-size: 13px; line-height: 1.4; color: {{st.prefs.sumInk}}; {{st.prefs.sumWrap}}">{{st.prefs.summary}}</span></span>
+              <svg class="gw-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F5B53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="align-self: flex-start; margin-top: 4px"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="step-prefs" class="gw-fold" inert="{{st.prefs.inert}}">
+              <div style="min-height: 0; overflow: hidden">
+                <div class="gw-fold-in" style="display: flex; flex-direction: column; gap: 12px; padding: 0 14px 16px">
+                  <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">What sounds good?</span>
+                    <div style="display: flex; flex-wrap: wrap; gap: 7px"><sc-for list="{{moods}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">Hotel rating</span>
+                    <div style="display: flex; gap: 7px"><sc-for list="{{ratings}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">Hotel class</span>
+                    <div style="display: flex; gap: 7px"><sc-for list="{{classes}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
+                    <span style="font-size: 11px; color: #5F5B53">Hotels only for now. They need 50+ reviews, and at least 3 must be free on your dates.</span>
+                  </div>
+                  <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 600"><span style="display: flex; flex-direction: column; gap: 1px">Include a checked bag<span style="font-size: 12px; font-weight: 400; color: #5F5B53">15 kg, priced per airline</span></span><input type="checkbox" checked="{{bag}}" onChange="{{toggleBag}}" style="width: 20px; height: 20px; accent-color: #0E5A57"></label>
+                </div>
+              </div>
+            </div>
+          </section>
+            </div></div>
+          </div>
+          <sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
+            <section class="gw-up" aria-labelledby="review-title" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 8px; border-radius: 16px; background: #FFFFFF; border: 1px solid #B9D3CE; box-shadow: 0 10px 24px rgba(14,90,87,0.10)">
+              <h2 id="review-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">Ready to check</h2>
+              <p style="margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: #4A463F">We check direct flights, entry rules for every passport, season, fares, hotels and your budget. Only trips that pass all of them show.</p>
+              <sc-for list="{{reviewRows}}" as="r" hint-placeholder-count="5"><button onClick="{{r.open}}" aria-label="{{r.aria}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 0; border: 0; border-top: 1px solid #E4DED3; background: transparent; font: inherit; color: inherit; text-align: left"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12px; font-weight: 600; color: #5F5B53">{{r.label}}</span><span style="font-size: 14px; font-weight: 600; color: #1B1A17">{{r.value}}</span></span><span style="font-size: 13px; font-weight: 600; color: #0E5A57">Change</span></button></sc-for>
+            </section>
+          </sc-if>
         </div>
       </sc-if>
 
-      <section style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4DED3">
-        <div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 14px; font-weight: 700">Who's going</span><span style="font-size: 12px; color: #5F5B53">{{peopleLabel}} · up to 5</span></div>
-        <span style="font-size: 12px; line-height: 1.4; color: #5F5B53; margin-bottom: 4px">Each person picks their own passport. Entry rules are checked for everyone.</span>
-        <sc-for list="{{travRows}}" as="r" hint-placeholder-count="4">
-          <div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-top: 1px solid #EFEAE1">
-            <div style="display: flex; align-items: center; gap: 8px">
-              <span style="width: 22px; font-size: 12px; font-weight: 700; color: #5F5B53">{{r.n}}</span>
-              <select value="{{r.p}}" onChange="{{r.setP}}" aria-label="{{r.selLabel}}" style="flex: 1; min-width: 0; height: 40px; padding: 0 8px; border: 0; border-radius: 10px; background: #F1EDE5; font: 600 14px Inter, sans-serif; color: #1B1A17"><option value="AF">Afghanistan</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AG">Antigua and Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia and Herzegovina</option><option value="BW">Botswana</option><option value="BR">Brazil</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="CV">Cabo Verde</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo</option><option value="CR">Costa Rica</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="CI">Côte d'Ivoire</option><option value="CD">DR Congo</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GR">Greece</option><option value="GD">Grenada</option><option value="GT">Guatemala</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HN">Honduras</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="XK">Kosovo</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MH">Marshall Islands</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="MX">Mexico</option><option value="FM">Micronesia</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG">Nigeria</option><option value="KP">North Korea</option><option value="MK">North Macedonia</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PW">Palau</option><option value="PS">Palestine, State of</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="QA">Qatar</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="KN">Saint Kitts and Nevis</option><option value="LC">Saint Lucia</option><option value="VC">Saint Vincent and the Grenadines</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">Sao Tome and Principe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="KR">South Korea</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="SY">Syria</option><option value="TW">Taiwan</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TO">Tonga</option><option value="TT">Trinidad and Tobago</option><option value="TN">Tunisia</option><option value="TM">Turkmenistan</option><option value="TV">Tuvalu</option><option value="TR">Türkiye</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select>
-              <button onClick="{{r.remove}}" aria-label="{{r.rmLabel}}" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; font: 600 18px Inter, sans-serif; color: #5F5B53">×</button>
-            </div>
-            <sc-if value="{{r.askRe}}" hint-placeholder-val="{{ false }}">
-              <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding-left: 30px; font-size: 12px; color: {{r.reInk}}"><span>{{r.reText}}</span><input type="checkbox" checked="{{r.reOn}}" onChange="{{r.toggleRe}}" style="width: 20px; height: 20px; accent-color: #0E5A57"></label>
-            </sc-if>
-          </div>
-        </sc-for>
-        <sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{addTraveller}}" style="height: 40px; margin-top: 4px; border: 1px dashed #CFC8BA; border-radius: 10px; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57">+ Add traveller</button>
-        </sc-if>
-      </section>
-
-      <button onClick="{{togglePrefs}}" aria-expanded="{{prefsOpen}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 14px; border: 1px solid #E4DED3; border-radius: 14px; background: #FFFFFF; font: 14px Inter, sans-serif; color: #1B1A17; text-align: left">
-        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">✧ Travel preferences</span><span style="font-size: 12px; color: #5F5B53">{{prefsSummary}}</span></span>
-        <span style="font-size: 13px; font-weight: 600; color: #0E5A57">{{prefsAction}}</span>
-      </button>
-      <sc-if value="{{prefsOpen}}" hint-placeholder-val="{{ false }}">
-        <div class="gw-pop" style="display: flex; flex-direction: column; gap: 14px; padding: 2px 4px">
-          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">What sounds good?</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 7px"><sc-for list="{{moods}}" as="m" hint-placeholder-count="6"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">Hotel rating</span>
-            <div style="display: flex; gap: 7px"><sc-for list="{{ratings}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 700; color: #4A463F">Hotel class</span>
-            <div style="display: flex; gap: 7px"><sc-for list="{{classes}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{m.border}}; background: {{m.bg}}; font: 600 13px Inter, sans-serif; color: {{m.ink}}">{{m.label}}</button></sc-for></div>
-            <span style="font-size: 11px; color: #5F5B53">Hotels only for now. They need 50+ reviews, and at least 3 must be free on your dates.</span>
-          </div>
-          <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600"><span style="display: flex; flex-direction: column; gap: 1px">Include a checked bag<span style="font-size: 12px; font-weight: 400; color: #5F5B53">15 kg, priced per airline</span></span><input type="checkbox" checked="{{bag}}" onChange="{{toggleBag}}" style="width: 20px; height: 20px; accent-color: #0E5A57"></label>
-        </div>
-      </sc-if>
       <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{openManage}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; border: 1px solid #E4DED3; border-radius: 14px; background: #FFFFFF; font: 14px Inter, sans-serif; color: #1B1A17; text-align: left"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{hiddenLabel}}</span><span style="font-size: 12px; color: #5F5B53">Been there or not for you. They won't come back.</span></span><span style="font-size: 13px; font-weight: 600; color: #0E5A57">Manage</span></button>
+        <button onClick="{{openManage}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 14px; border: 1px solid #E4DED3; border-radius: 12px; background: #FFFFFF; font: 14px Inter, sans-serif; color: #1B1A17; text-align: left"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{hiddenLabel}}</span><span style="font-size: 12px; color: #5F5B53">Been there or not for you. They won't come back.</span></span><span style="font-size: 13px; font-weight: 600; color: #0E5A57">Manage</span></button>
       </sc-if>
-      <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5F5B53">3 trips at a time, never padded. Load more if you want them. If we can't verify an entry rule, the trip stays out.</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5F5B53">Up to 3 trips at a time. If we can't verify something, the trip stays out.</p>
     </div>
-    <div style="flex: none; display: grid; grid-template-columns: 1.6fr 1fr; gap: 9px; padding: 12px 20px 18px; background: #F6F3EE; border-top: 1px solid #E4DED3; box-shadow: 0 -6px 18px rgba(27,26,23,0.05)">
-      <button onClick="{{find}}" aria-disabled="{{findDisabled}}" style="height: 52px; border: 0; border-radius: 14px; background: {{findBg}}; color: {{findInk}}; font: 600 16px Inter, sans-serif">{{findLabel}}</button>
-      <button onClick="{{surprise}}" aria-disabled="{{findDisabled}}" style="height: 52px; border: 1px solid #D6D0C4; border-radius: 14px; background: #FFFFFF; color: #1B1A17; font: 600 15px Inter, sans-serif">✦ Surprise me</button>
+    <div style="flex: none; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 20px 18px; background: #F6F3EE; border-top: 1px solid #E4DED3; box-shadow: 0 -6px 18px rgba(27,26,23,0.05)">
+      <button class="gw-tile" onClick="{{primary}}" aria-disabled="{{primaryDisabled}}" style="height: 52px; border: 0; border-radius: 12px; background: {{primaryBg}}; color: {{primaryInk}}; font: 600 16px Inter, sans-serif; transition: background-color .3s, color .3s, transform .2s">{{primaryLabel}}</button>
+      <button onClick="{{secondary}}" aria-disabled="{{findDisabled}}" style="height: 52px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: {{surpriseInk}}; opacity: {{surpriseOpacity}}; font: 600 15px Inter, sans-serif">{{secondaryLabel}}</button>
     </div>
   </div>
 </sc-if>
 
 <sc-if value="{{isThinking}}" hint-placeholder-val="{{ false }}">
   <div style="height: 844px; box-sizing: border-box; padding: 64px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
-    <div class="gw-orbit" style="display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; border: 2px dashed #B9CFCB; font-size: 30px; color: #0E5A57">✧</div>
-    <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">{{thinkingEyebrow}}</span>
-    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700">{{thinkingTitle}}</h1>
+    <div role="status"><h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700">{{thinkingTitle}}</h1></div>
     <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A463F">Direct flights from {{originName}} first, then entry rules for every passport, season, fares, hotels and your budget.</p>
-    <div role="status" style="align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
-      <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4DED3"><div class="gw-sk" style="width: 40%"></div><div class="gw-sk" style="width: 85%"></div><div class="gw-sk" style="width: 62%"></div></div>
-      <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4DED3"><div class="gw-sk" style="width: 36%"></div><div class="gw-sk" style="width: 80%"></div><div class="gw-sk" style="width: 66%"></div></div>
+    <div aria-hidden="true" style="align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+      <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3"><div class="gw-sk" style="width: 40%"></div><div class="gw-sk" style="width: 85%"></div><div class="gw-sk" style="width: 62%"></div></div>
+      <div style="display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3"><div class="gw-sk" style="width: 36%"></div><div class="gw-sk" style="width: 80%"></div><div class="gw-sk" style="width: 66%"></div></div>
     </div>
     <p style="margin: 0; font-size: 12px; color: #5F5B53">Only trips that pass every check will show.</p>
   </div>
 </sc-if>
 
 <sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
-  <div class="gw-rise gw-scroll" style="height: 844px; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 14px">
+  <div class="gw-rise gw-scroll" data-keep-scroll="results" style="height: 844px; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin-left: -10px">
-      <span style="display: flex; align-items: center; gap: 2px"><button onClick="{{goHome}}" aria-label="Back to trip details" style="display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span style="font-size: 13px; font-weight: 600; color: #5F5B53">Your escapes</span></span>
-      <button onClick="{{goHome}}" style="height: 36px; padding: 0 4px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57">Edit trip</button>
+      <button onClick="{{goHome}}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 4px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Edit trip</button>
     </div>
 
     <sc-if value="{{isSurprise}}" hint-placeholder-val="{{ false }}">
-      <div style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 20px; background: #0E5A57; color: #FFFFFF">
-        <span style="font-size: 12px; font-weight: 600; opacity: .8">✦ Your surprise vibe</span>
+      <div style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 16px; background: #0E5A57; color: #FFFFFF">
+        <span style="font-size: 12px; font-weight: 600; opacity: .8">Surprise mood</span>
         <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700">{{surpriseMood}}</span>
-        <span style="font-size: 13px; line-height: 1.4; opacity: .85; max-width: 250px">A little unpredictability, with every hard check still in place.</span>
-        <span style="position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 24px rgba(255,255,255,.05)"></span>
+        <span style="font-size: 13px; line-height: 1.4; opacity: .85; max-width: 250px">A mood picked at random. Every check still applies.</span>
       </div>
     </sc-if>
 
     <div style="display: flex; flex-direction: column; gap: 6px">
-      <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">MADE FOR YOUR TIME OFF</span>
       <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">{{resultsTitle}}</h1>
       <span style="font-size: 13px; line-height: 1.4; color: #4A463F">{{summaryLine}}</span>
+      <span style="font-size: 13px; line-height: 1.4; color: #1B1A17; font-weight: 600">{{checkedTitle}}</span>
+      <span role="status" style="font-size: 13px; font-weight: 600; color: #0E5A57">{{updateLine}}</span>
     </div>
 
     <div class="gw-scroll" style="display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 2px">
-      <button onClick="{{cycleOrigin}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #0E5A57; background: #F2F8F7; font: 600 13px Inter, sans-serif; color: #0E5A57">From {{originName}} ▾</button>
-      <button onClick="{{cycleBudget}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #0E5A57; background: #F2F8F7; font: 600 13px Inter, sans-serif; color: #0E5A57">{{budgetChip}} ▾</button>
-      <button onClick="{{cycleMood}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">{{moodChip}} ▾</button>
-      <button onClick="{{cycleRating}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">Hotels {{ratingLabel}} ▾</button>
-      <button onClick="{{cycleClass}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">Class {{classLabel}} ▾</button>
-      <button onClick="{{toggleBag}}" style="flex: none; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6D0C4; background: #FFFFFF; font: 500 13px Inter, sans-serif; color: #1B1A17">{{bagChip}}</button>
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.open}}" aria-haspopup="dialog" aria-label="{{c.aria}}" style="flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; font: 600 13px Inter, sans-serif; border: 1px solid #D6D0C4; background: #FFFFFF; color: #1B1A17">{{c.label}} <span aria-hidden="true" style="color: #5F5B53">▾</span></button>
+      </sc-for>
     </div>
 
     <div style="padding: 10px 12px; border-radius: 12px; background: #FCEFD6; font-size: 12px; line-height: 1.45; color: #7A4A00"><strong style="font-weight: 700">Sample data.</strong> Fares, hotels and visa rules are placeholders until live checks are connected.</div>
 
-    <sc-if value="{{hasUndo}}" hint-placeholder-val="{{ false }}">
-      <div class="gw-pop" role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 12px; background: #1B1A17; color: #FFFFFF; font-size: 13px"><span>{{undoText}}</span><button onClick="{{undo}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font: 700 13px Inter, sans-serif; color: #9FD8CF">Undo</button></div>
-    </sc-if>
     <sc-if value="{{isResults}}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; flex-direction: column; gap: 12px">
-        <sc-for list="{{cards}}" as="t" hint-placeholder-count="3">
-          <div class="gw-card" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid {{t.border}}; background: {{t.bg}}; overflow: hidden">
-          <button onClick="{{t.open}}" aria-label="{{t.aria}}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 12px; border: 0; background: transparent; font: inherit; color: inherit; text-align: left">
-            <span style="display: flex; align-items: flex-start; gap: 12px; width: 100%">
-              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-                <span style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: {{t.rankInk}}">{{t.rank}}</span>
-                <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">{{t.name}}</span>
-                <span style="font-size: 13px; color: #5F5B53">{{t.country}} · {{t.moodLabel}}</span>
-              </span>
-              <span style="flex: none; width: 72px; height: 72px; border-radius: 16px; overflow: hidden">
-                <sc-if value="{{t.isCoast}}" hint-placeholder-val="{{ true }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DCEDE8"/><circle cx="65" cy="23" r="13" fill="#F0C27D"/><path d="M0 48Q20 37 45 49T90 48V90H0Z" fill="#9FCFC5"/><path d="M0 59q23-16 45 0t45 0v31H0Z" fill="#3F8F85"/><path d="M17 77c10-13 17-21 29-21" stroke="#F6F3EE" fill="none" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
-                <sc-if value="{{t.isHills}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#E6ECE2"/><circle cx="68" cy="23" r="13" fill="#E9B97E"/><path d="M-20 88 25 30 51 64 69 42 112 88Z" fill="#9DBFAE"/><path d="M-20 90 26 52 55 77 70 61 105 88Z" fill="#3F7F72"/><path d="m14 44 11-14 11 14" stroke="#F6F3EE" stroke-width="3" fill="none"/></svg></sc-if>
-                <sc-if value="{{t.isTemple}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#EFEAE1"/><circle cx="62" cy="28" r="13" fill="#EFC38A"/><path d="M0 81h90v9H0" fill="#7FA597"/><path d="M20 80V49h52v31" fill="#4F8577"/><path d="M13 50 46 26 79 50Z" fill="#B08766"/><path d="M40 80V61h13v19" fill="#F1EDE5"/></svg></sc-if>
-                <sc-if value="{{t.isCity}}" hint-placeholder-val="{{ false }}"><svg width="72" height="72" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DFEAE8"/><circle cx="65" cy="26" r="14" fill="#EFC38A"/><path d="M14 83V42h20v41M32 83V23h22v60M56 83V48h23v35" fill="#7FB0A4"/><path d="M22 54v7m17-22v8m9-8v8m14 13v7" stroke="#FFFFFF" stroke-width="3"/><rect y="82" width="90" height="8" fill="#3F8F85"/></svg></sc-if>
-              </span>
-            </span>
-            <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; width: 100%; padding-top: 12px; border-top: 1px solid #EFEAE1">
-              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5F5B53">Est. total, each</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{t.lo}}–{{t.hiShort}}</span></span>
-              <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{t.fare}}</span><span style="font-size: 11px; color: #5F5B53">return fare</span></span>
-            </span>
-            <span style="display: flex; flex-wrap: wrap; gap: 6px">
-              <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: {{t.visaBg}}; font-size: 12px; font-weight: 600; color: {{t.visaInk}}">{{t.visaLabel}}</span>
-              <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #F1EDE5; font-size: 12px; font-weight: 600; color: #4A463F">☀ {{t.seasonLabel}}</span>
-            </span>
-            <span style="font-size: 12px; color: #4A463F">{{t.meta}}</span>
-            <span style="display: flex; align-items: center; gap: 10px; width: 100%; padding-top: 12px; border-top: 1px solid #EFEAE1">
-              <span style="flex: 1; font-size: 13px; line-height: 1.45; color: #4A463F"><strong style="font-weight: 600; color: #1B1A17">Why it fits:</strong> {{t.why}}</span>
-              <span style="flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #F2F8F7; color: #0E5A57; font-size: 15px">→</span>
-            </span>
-          </button>
-          <div style="display: flex; border-top: 1px solid #EFEAE1">
-            <button onClick="{{t.been}}" style="flex: 1; height: 42px; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #4A463F">✓ Been there</button>
-            <span style="width: 1px; background: #EFEAE1"></span>
-            <button onClick="{{t.skip}}" style="flex: 1; height: 42px; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #4A463F">Not for me</button>
-          </div>
-          </div>
-        </sc-for>
-        <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{loadMore}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; border-radius: 14px; border: 1px solid #0E5A57; background: #FFFFFF; font: inherit; color: #0E5A57"><span style="font-size: 15px; font-weight: 700">{{moreLabel}}</span><span style="font-size: 12px; color: #4A463F">{{moreSub}}</span></button>
-        </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="gw-scroll" role="list" aria-label="Trips that fit" data-keep-scroll="carousel" onScroll="{{onCarousel}}" style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 50px; margin: 0 -20px; padding: 6px 50px 10px">
+          <sc-for list="{{cards}}" as="t" hint-placeholder-count="3">
+            <div role="listitem" class="gw-deal" style="flex: none; width: 290px; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; animation-delay: {{t.delay}}">
+              <button onClick="{{t.open}}" class="gw-tile" style="position: relative; display: block; width: 290px; height: 410px; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: #DCEDE8; text-align: left; font: inherit; color: inherit; box-shadow: 0 14px 30px rgba(14,90,87,0.16)">
+                <span style="position: absolute; inset: 0; view-transition-name: {{t.vt}}">
+<sc-if value="{{t.isCoast}}" hint-placeholder-val="{{ true }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#DCEDE8"/><g transform="translate(0 -50)"><circle cx="214" cy="122" r="34" fill="#F0C27D"/><path d="M0 206c40-14 70-18 104-8 20 6 40 6 64 0v10H0Z" fill="#9FCFC5"/><rect y="204" width="300" height="196" fill="#3F8F85"/><path d="M0 236c50-10 100-10 150 0s100 10 150 0" stroke="#9FD8CF" stroke-width="3" fill="none" opacity=".5"/><path d="M0 276c50-10 100-10 150 0s100 10 150 0" stroke="#9FD8CF" stroke-width="3" fill="none" opacity=".35"/><path d="M96 252h64l-10 12h-46Z" fill="#F6F3EE"/><path d="M128 250V176l30 70Z" fill="#F6F3EE"/><path d="M124 250v-62l-20 58Z" fill="#E4DED3"/><path d="M0 330c70-30 150-34 300-6v76H0Z" fill="#EFC38A"/><path d="M0 352c80-22 170-22 300 0v48H0Z" fill="#E9B97E" opacity=".6"/></g><rect y="340" width="300" height="60" fill="#E9B97E"/></svg></sc-if>
+<sc-if value="{{t.isHills}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#E6ECE2"/><g transform="translate(0 -50)"><circle cx="92" cy="118" r="30" fill="#E9B97E"/><path d="M0 214 70 150l56 44 62-70 112 98v178H0Z" fill="#B9D3CE"/><path d="M0 250 84 190l60 40 70-54 86 64v160H0Z" fill="#7FA597"/><rect y="236" width="300" height="20" fill="#F6F3EE" opacity=".45"/><path d="M0 300 96 244l72 34 132-60v182H0Z" fill="#3F7F72"/><path d="M0 352 120 300l90 28 90-34v106H0Z" fill="#0E5A57"/><path d="M146 400c10-30 30-52 66-72" stroke="#F6F3EE" stroke-width="3" fill="none" stroke-dasharray="6 8"/></g><rect y="340" width="300" height="60" fill="#0E5A57"/></svg></sc-if>
+<sc-if value="{{t.isTemple}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#F1EDE5"/><g transform="translate(0 -50)"><circle cx="212" cy="112" r="36" fill="#EFC38A"/><path d="M84 300V214h132v86Z" fill="#4F8577"/><path d="M98 214v-26h104v26Z" fill="#B08766"/><path d="M112 188v-24h76v24Z" fill="#4F8577"/><path d="M126 164l24-52 24 52Z" fill="#B08766"/><path d="M138 300v-44a12 12 0 0 1 24 0v44Z" fill="#F1EDE5"/><path d="M0 296h300v104H0Z" fill="#7FA597"/><path d="M60 300h180l14 22H46Z" fill="#B08766" opacity=".7"/><path d="M30 300c0-40 2-70 8-96" stroke="#3F7F72" stroke-width="5" fill="none"/><path d="M38 206c-20-6-34 0-42 12 16-4 28-4 42-12Zm0 0c18-10 32-8 42 2-16-2-28 0-42-2Zm0 0c-6-16-2-28 8-36-2 14-2 24-8 36Z" fill="#3F7F72"/><path d="M270 300c0-34-2-58-8-80" stroke="#3F7F72" stroke-width="5" fill="none"/><path d="M262 222c18-6 32 0 40 12-16-4-28-4-40-12Zm0 0c-18-10-32-8-42 2 16-2 28 0 42-2Z" fill="#3F7F72"/></g><rect y="340" width="300" height="60" fill="#7FA597"/></svg></sc-if>
+<sc-if value="{{t.isCity}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#DFEAE8"/><g transform="translate(0 -50)"><circle cx="220" cy="104" r="32" fill="#EFC38A"/><path d="M10 300V190h40v110M60 300V150h44v150M200 300V170h36v130M246 300V136h44v164" fill="#B9D3CE"/><path d="M34 320V214h48v106M112 320V120h52v200M178 320V196h50v124M236 320V232h40v88" fill="#7FB0A4"/><path d="M128 140h20M128 164h20M128 188h20M128 212h20M128 236h20M48 234h20M48 258h20M192 216h22M192 240h22M192 264h22" stroke="#DCEDE8" stroke-width="6"/><path d="M0 318h300v82H0Z" fill="#3F8F85"/><path d="M0 344c50-8 100-8 150 0s100 8 150 0" stroke="#9FD8CF" stroke-width="3" fill="none" opacity=".45"/><path d="M0 372h300v28H0Z" fill="#0E5A57"/></g><rect y="340" width="300" height="60" fill="#0E5A57"/></svg></sc-if>
+                </span>
+                <sc-if value="{{t.hasRank}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(246,243,238,0.92); font-size: 12px; font-weight: 700; color: {{t.rankInk}}">{{t.rank}}</span></sc-if>
+                <span style="position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: rgba(246,243,238,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px)">
+                  <span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px">
+                    <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">{{t.name}}</span>
+                      <span style="font-size: 12px; color: #5F5B53">{{t.country}} · {{t.moodLabel}}</span>
+                    </span>
+                    <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0E5A57; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                  </span>
+                  <span style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{t.hi}}</span><span style="font-size: 12px; color: #5F5B53">up to, each · from {{t.lo}}</span></span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: {{t.visaBg}}; font-size: 12px; font-weight: 600; color: {{t.visaInk}}">{{t.visaLabel}}</span><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #F1EDE5; font-size: 12px; font-weight: 600; color: #4A463F">{{t.seasonLabel}}</span></span>
+                  <span style="font-size: 12px; color: #4A463F">{{t.meta}}</span>
+                </span>
+              </button>
+              <p style="margin: 0; padding: 0 4px; font-size: 13px; line-height: 1.45; color: #4A463F"><strong style="font-weight: 600; color: #1B1A17">Why it fits:</strong> {{t.why}}</p>
+              <div style="display: flex; gap: 8px">
+                <button onClick="{{t.been}}" style="flex: 1; min-height: 44px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #4A463F"><span aria-hidden="true">✓ </span>Been there</button>
+                <button onClick="{{t.skip}}" style="flex: 1; min-height: 44px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #4A463F">Not for me</button>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+            <div role="listitem" style="flex: none; width: 200px; scroll-snap-align: center">
+              <button onClick="{{loadMore}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 200px; height: 410px; padding: 20px; border: 1.5px dashed #0E5A57; border-radius: 24px; background: rgba(242,248,247,0.6); font: inherit; color: #0E5A57; text-align: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">{{moreLabel}}</span><span style="font-size: 13px; line-height: 1.4; color: #4A463F">{{moreSub}}</span></button>
+            </div>
+          </sc-if>
+        </div>
+        <div aria-hidden="true" style="display: flex; justify-content: center; gap: 6px">
+          <span style="position: relative; display: flex; gap: 6px">
+            <sc-for list="{{dots}}" as="o" hint-placeholder-count="3"><span style="width: 8px; height: 8px; border-radius: 999px; background: #D6D0C4"></span></sc-for>
+            <span class="gw-dot" style="position: absolute; top: 0; left: -6px; width: 20px; height: 8px; border-radius: 999px; background: #0E5A57; transform: translateX({{dotX}})"></span>
+          </span>
+        </div>
         <sc-if value="{{allShown}}" hint-placeholder-val="{{ false }}">
-          <div style="padding: 6px 0; font-size: 13px; color: #4A463F; text-align: center">That's every trip that fits these settings.</div>
+          <div style="padding: 2px 0; font-size: 13px; color: #4A463F; text-align: center">That's every trip that fits these settings.</div>
         </sc-if>
       </div>
     </sc-if>
 
     <sc-if value="{{isNone}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E4DED3; text-align: center">
-          <span style="display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: #F2F8F7; font-size: 28px; color: #0E5A57">◌</span>
-          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700">Not quite the right fit.</h2>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3; text-align: center">
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A463F">{{noneText}}</p>
         </div>
-        <h3 style="margin: 8px 0 0; font-size: 16px; font-weight: 700">Try one small change</h3>
+        <h3 style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700">Try one small change</h3>
         <sc-for list="{{fixes}}" as="f" hint-placeholder-count="3">
-          <button onClick="{{f.act}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 14px; border: 1px solid {{f.border}}; background: #FFFFFF; font: inherit; color: #1B1A17; text-align: left">
+          <button onClick="{{f.act}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 12px; border: 1px solid {{f.border}}; background: #FFFFFF; font: inherit; color: #1B1A17; text-align: left">
             <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">{{f.title}}</span><span style="font-size: 12px; color: #5F5B53">{{f.sub}}</span></span>
-            <span style="color: #0E5A57; font-size: 16px">→</span>
+            <span aria-hidden="true" style="color: #0E5A57; font-size: 16px">→</span>
           </button>
         </sc-for>
       </div>
     </sc-if>
 
-    <section style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #EFEAE1">
-      <span style="font-size: 13px; font-weight: 700">{{checkedTitle}}</span>
+    <section style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #F1EDE5">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700">{{outTitle}}</h2>
       <sc-for list="{{outRows}}" as="o" hint-placeholder-count="3">
         <div style="display: flex; gap: 10px; font-size: 12px; line-height: 1.45; color: #4A463F"><span style="flex: none; min-width: 22px; font-weight: 700; color: #1B1A17">{{o.n}}</span><span>{{o.text}}</span></div>
       </sc-for>
     </section>
 
     <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{openManage}}" style="height: 40px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57; text-align: left; padding: 0">{{hiddenLabel}} · Manage</button>
+      <button onClick="{{openManage}}" style="min-height: 44px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #0E5A57; text-align: left; padding: 0">{{hiddenLabel}} · Manage</button>
     </sc-if>
     <sc-if value="{{isSurprise}}" hint-placeholder-val="{{ false }}">
-      <button onClick="{{reroll}}" style="height: 48px; border-radius: 14px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #0E5A57">✦ Another surprise</button>
+      <button onClick="{{reroll}}" style="height: 48px; border-radius: 12px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 15px Inter, sans-serif; color: #0E5A57">Another surprise</button>
     </sc-if>
     <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #5F5B53">Per person: fare, bag, hotel share (2 per room), transfers, insurance, visa fee, daily spend and card forex. Ranked by how well each trip fits your budget and the season. Fares are sample estimates by distance.</p>
   </div>
+  <sc-if value="{{hasUndo}}" hint-placeholder-val="{{ false }}">
+    <div class="gw-pop" role="status" style="position: absolute; left: 16px; right: 16px; bottom: 20px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 14px; border-radius: 12px; background: #1B1A17; color: #FFFFFF; font-size: 13px; box-shadow: 0 8px 24px rgba(27,26,23,0.25)"><span>{{undoText}}</span><button onClick="{{undo}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; font: 700 14px Inter, sans-serif; color: #9FD8CF">Undo</button></div>
+  </sc-if>
 </sc-if>
 
 <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
-  <div class="gw-rise" style="height: 844px; display: flex; flex-direction: column">
-    <div class="gw-scroll" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 12px">
-      <div style="display: flex; align-items: center; height: 44px; margin-left: -10px"><button onClick="{{backToResults}}" aria-label="Back to results" style="display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: #1B1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span style="font-size: 13px; font-weight: 600; color: #5F5B53">Trip details</span></div>
-
-      <div style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 20px; border-radius: 22px; background: linear-gradient(135deg, #E3EFEA, #F1EDE5)">
-        <span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
-          <span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0E5A57">{{d.rank}}</span>
-          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em">{{d.name}}</span>
-          <span style="font-size: 13px; color: #4A463F">{{d.country}} · {{nightsLabel}}</span>
+  <div style="position: relative; height: 844px; display: flex; flex-direction: column">
+    <button onClick="{{backToResults}}" aria-label="Back to results" style="position: absolute; top: 14px; left: 14px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(246,243,238,0.92); box-shadow: 0 4px 14px rgba(27,26,23,0.12); color: #1B1A17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="gw-scroll" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px">
+      <div style="position: relative; flex: none; height: 320px; margin: 0 -20px">
+        <span style="position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 16px 64px; view-transition-name: {{d.vt}}">
+<sc-if value="{{d.isCoast}}" hint-placeholder-val="{{ true }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#DCEDE8"/><g transform="translate(0 -50)"><circle cx="214" cy="122" r="34" fill="#F0C27D"/><path d="M0 206c40-14 70-18 104-8 20 6 40 6 64 0v10H0Z" fill="#9FCFC5"/><rect y="204" width="300" height="196" fill="#3F8F85"/><path d="M0 236c50-10 100-10 150 0s100 10 150 0" stroke="#9FD8CF" stroke-width="3" fill="none" opacity=".5"/><path d="M0 276c50-10 100-10 150 0s100 10 150 0" stroke="#9FD8CF" stroke-width="3" fill="none" opacity=".35"/><path d="M96 252h64l-10 12h-46Z" fill="#F6F3EE"/><path d="M128 250V176l30 70Z" fill="#F6F3EE"/><path d="M124 250v-62l-20 58Z" fill="#E4DED3"/><path d="M0 330c70-30 150-34 300-6v76H0Z" fill="#EFC38A"/><path d="M0 352c80-22 170-22 300 0v48H0Z" fill="#E9B97E" opacity=".6"/></g><rect y="340" width="300" height="60" fill="#E9B97E"/></svg></sc-if>
+<sc-if value="{{d.isHills}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#E6ECE2"/><g transform="translate(0 -50)"><circle cx="92" cy="118" r="30" fill="#E9B97E"/><path d="M0 214 70 150l56 44 62-70 112 98v178H0Z" fill="#B9D3CE"/><path d="M0 250 84 190l60 40 70-54 86 64v160H0Z" fill="#7FA597"/><rect y="236" width="300" height="20" fill="#F6F3EE" opacity=".45"/><path d="M0 300 96 244l72 34 132-60v182H0Z" fill="#3F7F72"/><path d="M0 352 120 300l90 28 90-34v106H0Z" fill="#0E5A57"/><path d="M146 400c10-30 30-52 66-72" stroke="#F6F3EE" stroke-width="3" fill="none" stroke-dasharray="6 8"/></g><rect y="340" width="300" height="60" fill="#0E5A57"/></svg></sc-if>
+<sc-if value="{{d.isTemple}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#F1EDE5"/><g transform="translate(0 -50)"><circle cx="212" cy="112" r="36" fill="#EFC38A"/><path d="M84 300V214h132v86Z" fill="#4F8577"/><path d="M98 214v-26h104v26Z" fill="#B08766"/><path d="M112 188v-24h76v24Z" fill="#4F8577"/><path d="M126 164l24-52 24 52Z" fill="#B08766"/><path d="M138 300v-44a12 12 0 0 1 24 0v44Z" fill="#F1EDE5"/><path d="M0 296h300v104H0Z" fill="#7FA597"/><path d="M60 300h180l14 22H46Z" fill="#B08766" opacity=".7"/><path d="M30 300c0-40 2-70 8-96" stroke="#3F7F72" stroke-width="5" fill="none"/><path d="M38 206c-20-6-34 0-42 12 16-4 28-4 42-12Zm0 0c18-10 32-8 42 2-16-2-28 0-42-2Zm0 0c-6-16-2-28 8-36-2 14-2 24-8 36Z" fill="#3F7F72"/><path d="M270 300c0-34-2-58-8-80" stroke="#3F7F72" stroke-width="5" fill="none"/><path d="M262 222c18-6 32 0 40 12-16-4-28-4-40-12Zm0 0c-18-10-32-8-42 2 16-2 28 0 42-2Z" fill="#3F7F72"/></g><rect y="340" width="300" height="60" fill="#7FA597"/></svg></sc-if>
+<sc-if value="{{d.isCity}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block"><rect width="300" height="400" fill="#DFEAE8"/><g transform="translate(0 -50)"><circle cx="220" cy="104" r="32" fill="#EFC38A"/><path d="M10 300V190h40v110M60 300V150h44v150M200 300V170h36v130M246 300V136h44v164" fill="#B9D3CE"/><path d="M34 320V214h48v106M112 320V120h52v200M178 320V196h50v124M236 320V232h40v88" fill="#7FB0A4"/><path d="M128 140h20M128 164h20M128 188h20M128 212h20M128 236h20M48 234h20M48 258h20M192 216h22M192 240h22M192 264h22" stroke="#DCEDE8" stroke-width="6"/><path d="M0 318h300v82H0Z" fill="#3F8F85"/><path d="M0 344c50-8 100-8 150 0s100 8 150 0" stroke="#9FD8CF" stroke-width="3" fill="none" opacity=".45"/><path d="M0 372h300v28H0Z" fill="#0E5A57"/></g><rect y="340" width="300" height="60" fill="#0E5A57"/></svg></sc-if>
         </span>
-        <span style="flex: none; width: 84px; height: 84px; border-radius: 18px; overflow: hidden">
-          <sc-if value="{{d.isCoast}}" hint-placeholder-val="{{ true }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DCEDE8"/><circle cx="65" cy="23" r="13" fill="#F0C27D"/><path d="M0 48Q20 37 45 49T90 48V90H0Z" fill="#9FCFC5"/><path d="M0 59q23-16 45 0t45 0v31H0Z" fill="#3F8F85"/><path d="M17 77c10-13 17-21 29-21" stroke="#F6F3EE" fill="none" stroke-width="3" stroke-linecap="round"/></svg></sc-if>
-          <sc-if value="{{d.isHills}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#E6ECE2"/><circle cx="68" cy="23" r="13" fill="#E9B97E"/><path d="M-20 88 25 30 51 64 69 42 112 88Z" fill="#9DBFAE"/><path d="M-20 90 26 52 55 77 70 61 105 88Z" fill="#3F7F72"/><path d="m14 44 11-14 11 14" stroke="#F6F3EE" stroke-width="3" fill="none"/></svg></sc-if>
-          <sc-if value="{{d.isTemple}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#EFEAE1"/><circle cx="62" cy="28" r="13" fill="#EFC38A"/><path d="M0 81h90v9H0" fill="#7FA597"/><path d="M20 80V49h52v31" fill="#4F8577"/><path d="M13 50 46 26 79 50Z" fill="#B08766"/><path d="M40 80V61h13v19" fill="#F1EDE5"/></svg></sc-if>
-          <sc-if value="{{d.isCity}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="#DFEAE8"/><circle cx="65" cy="26" r="14" fill="#EFC38A"/><path d="M14 83V42h20v41M32 83V23h22v60M56 83V48h23v35" fill="#7FB0A4"/><path d="M22 54v7m17-22v8m9-8v8m14 13v7" stroke="#FFFFFF" stroke-width="3"/><rect y="82" width="90" height="8" fill="#3F8F85"/></svg></sc-if>
-        </span>
+        <sc-if value="{{d.hasRank}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(246,243,238,0.92); font-size: 12px; font-weight: 700; color: #0E5A57">{{d.rank}}</span></sc-if>
       </div>
+      <div class="gw-up" style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em">{{d.name}}</h1>
+        <span style="font-size: 13px; color: #4A463F">{{d.country}} · {{nightsLabel}}</span>
+      </div>
+      <div class="gw-up" style="padding: 8px 12px; border-radius: 12px; background: #FCEFD6; font-size: 12px; line-height: 1.4; color: #7A4A00; animation-delay: 60ms"><strong style="font-weight: 700">Sample data.</strong> Fares, hotels and entry rules here aren't live yet. The picture is an illustration.</div>
       <div style="display: flex; flex-wrap: wrap; gap: 6px">
         <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: {{d.visaBg}}; font-size: 12px; font-weight: 600; color: {{d.visaInk}}">{{d.visaLabel}}</span>
-        <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #F1EDE5; font-size: 12px; font-weight: 600; color: #4A463F">☀ {{d.seasonLabel}}</span>
+        <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #F1EDE5; font-size: 12px; font-weight: 600; color: #4A463F">{{d.seasonLabel}}</span>
       </div>
       <div style="display: flex; gap: 8px">
-        <button onClick="{{dBeen}}" style="flex: 1; height: 38px; border: 1px solid #D6D0C4; border-radius: 10px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1B1A17">✓ I've been here</button>
-        <button onClick="{{dSkip}}" style="flex: 1; height: 38px; border: 1px solid #D6D0C4; border-radius: 10px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1B1A17">Not for me</button>
+        <button onClick="{{dBeen}}" style="flex: 1; min-height: 44px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1B1A17"><span aria-hidden="true">✓ </span>I've been here</button>
+        <button onClick="{{dSkip}}" style="flex: 1; min-height: 44px; border: 1px solid #D6D0C4; border-radius: 12px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1B1A17">Not for me</button>
       </div>
       <p style="margin: 0; font-size: 15px; line-height: 1.45">{{d.reason}}</p>
       <span style="font-size: 13px; color: #5F5B53">{{tripLine}}</span>
 
       <sc-if value="{{isMulti}}" hint-placeholder-val="{{ false }}">
         <section class="gw-pop" style="display: flex; flex-direction: column; gap: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #B9D3CE">
-          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px"><strong style="font-size: 14px; font-weight: 700">Your route · {{cityCount}}</strong><button onClick="{{removeLast}}" style="height: 30px; padding: 0; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #8A1C0C">Remove {{lastCity}}</button></div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px"><strong style="font-size: 14px; font-weight: 700">Your route · {{cityCount}}</strong><button onClick="{{removeLast}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: 600 13px Inter, sans-serif; color: #8A1C0C">Remove {{lastCity}}</button></div>
           <sc-for list="{{itinerary}}" as="s" hint-placeholder-count="4">
             <div style="display: flex; gap: 10px; padding: 7px 0">
               <span style="flex: none; width: 10px; display: flex; justify-content: center; padding-top: 5px"><span style="width: {{s.dot}}; height: {{s.dot}}; border-radius: 50%; background: {{s.dotBg}}"></span></span>
@@ -326,7 +424,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <sc-if value="{{canExpand}}" hint-placeholder-val="{{ false }}">
         <section style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: #F2F8F7; border: 1px solid #B9D3CE">
           <button onClick="{{toggleExpand}}" aria-expanded="{{expandOpen}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border: 0; background: transparent; font: inherit; color: #1B1A17; text-align: left">
-            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700">✦ {{expandTitle}}</span><span style="font-size: 12px; line-height: 1.4; color: #4A463F">{{expandSub}}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700">{{expandTitle}}</span><span style="font-size: 12px; line-height: 1.4; color: #4A463F">{{expandSub}}</span></span>
             <span style="flex: none; font-size: 13px; font-weight: 600; color: #0E5A57">{{expandAction}}</span>
           </button>
           <sc-if value="{{expandOpen}}" hint-placeholder-val="{{ false }}">
@@ -344,89 +442,99 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         </section>
       </sc-if>
       <sc-if value="{{expandHint}}" hint-placeholder-val="{{ false }}">
-        <span style="font-size: 12px; color: #4A463F">✦ {{expandHintText}}</span>
+        <span style="font-size: 12px; color: #4A463F">{{expandHintText}}</span>
       </sc-if>
 
-      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Before you book</h2><span style="font-size: 12px; color: #5F5B53">Checked for every passport</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700">Before you book</h2><span style="font-size: 12px; color: #5F5B53">Checked for every passport</span></div>
       <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
-        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: {{d.visaBg}}; color: {{d.visaInk}}; font-size: 15px">⚑</span>
         <span style="flex: 1; display: flex; flex-direction: column; gap: 8px">
           <strong style="font-size: 14px; font-weight: 700">Entry rules</strong>
           <sc-for list="{{d.visaRows}}" as="v" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">{{v.who}}: {{v.rule}}</strong><span style="color: #4A463F">{{v.note}}</span></span></sc-for>
-          <sc-if value="{{d.hasForeign}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">Everyone can return to India</strong><span style="color: #4A463F">{{d.reentry}}</span></span></sc-if>
+          <sc-if value="{{d.hasForeign}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">Return to India</strong><span style="color: #4A463F">{{d.reentry}}</span></span></sc-if>
         </span>
       </section>
       <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
-        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #F2F8F7; color: #0E5A57; font-size: 15px">▣</span>
         <span style="display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4"><strong style="font-size: 14px; font-weight: 700">{{ppLine}}</strong><span style="color: #4A463F">Every passport in the group needs 6 months left after you return.</span></span>
       </section>
       <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
-        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #F2F8F7; color: #0E5A57; font-size: 15px">↪</span>
         <span style="display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4"><strong style="font-size: 14px; font-weight: 700">Flight &amp; transit</strong><span style="color: #4A463F">{{d.flight}}. {{d.route}}.</span></span>
       </section>
       <section style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
-        <span style="flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #F2F8F7; color: #0E5A57; font-size: 15px">☀</span>
         <span style="display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4"><strong style="font-size: 14px; font-weight: 700">Season outlook</strong><span style="color: #4A463F">{{d.weather}}</span></span>
       </section>
 
-      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">What it may cost</h2><span style="font-size: 12px; color: #5F5B53">Per person</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700">What it may cost</h2><span style="font-size: 12px; color: #5F5B53">Per person</span></div>
       <section style="display: flex; flex-direction: column; gap: 2px; padding: 8px 14px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
         <sc-for list="{{d.rows}}" as="r" hint-placeholder-count="8">
           <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #E4DED3; font-size: 13px"><span style="display: flex; flex-direction: column"><span>{{r.label}}</span><span style="font-size: 11px; color: #5F5B53">{{r.sub}}</span></span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{r.val}}</span></div>
         </sc-for>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px; border-radius: 12px; background: #F2F8F7">
-          <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #4A463F">Estimated, each</span><span style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.lo}}–{{d.hiShort}}</span></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #4A463F">Up to, each</span><span style="font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.hi}}</span><span style="font-size: 11px; color: #4A463F">from {{d.lo}}</span></span>
           <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 11px; color: #4A463F">Group of {{people}}</span><span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{d.groupLo}}–{{d.groupHi}}</span></span>
         </div>
         <div style="margin-top: 8px; font-size: 12px; color: {{d.fitInk}}; font-weight: 600">{{d.fitNote}}</div>
       </section>
 
-      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">Hotels that qualify</h2><span style="font-size: 12px; color: #5F5B53">Per room</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700">Hotels that qualify</h2><span style="font-size: 12px; color: #5F5B53">Per room</span></div>
       <section style="display: flex; flex-direction: column; gap: 2px; padding: 8px 14px 6px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
         <span style="padding: 4px 0; font-size: 12px; line-height: 1.4; color: #5F5B53">{{d.hotelsNote}}</span>
         <sc-for list="{{d.hotels}}" as="h" hint-placeholder-count="5">
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #EFEAE1"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{h.name}}</span><span style="font-size: 12px; color: #5F5B53">{{h.meta}}</span></span><span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{h.price}}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #E4DED3"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{h.name}}</span><span style="font-size: 12px; color: #5F5B53">{{h.meta}}</span></span><span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{h.price}}</span></div>
         </sc-for>
-        <a href="https://www.google.com/travel/hotels" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 600">{{d.findHotels}}</a>
+        <a href="{{d.hotelsUrl}}" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 600">{{d.findHotels}}<span aria-hidden="true">&nbsp;↗</span></a>
       </section>
 
-      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">A taste of the trip</h2><span style="font-size: 12px; color: #5F5B53">Just a sketch</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700">A taste of the trip</h2><span style="font-size: 12px; color: #5F5B53">Just a sketch</span></div>
       <section style="display: flex; flex-direction: column; padding: 4px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4DED3">
         <sc-for list="{{d.days}}" as="x" hint-placeholder-count="4">
-          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFEAE1; font-size: 13px; line-height: 1.4"><span style="flex: none; display: grid; place-items: center; width: 38px; height: 28px; border-radius: 8px; border: 1px solid #E4DED3; font-size: 11px; font-weight: 700; color: #0E5A57">{{x.n}}</span><span style="color: #4A463F">{{x.text}}</span></div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E4DED3; font-size: 13px; line-height: 1.4"><span style="flex: none; display: grid; place-items: center; width: 38px; height: 28px; border-radius: 8px; border: 1px solid #E4DED3; font-size: 11px; font-weight: 700; color: #0E5A57">{{x.n}}</span><span style="color: #4A463F">{{x.text}}</span></div>
         </sc-for>
       </section>
     </div>
     <div style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 18px; background: #F6F3EE; border-top: 1px solid #E4DED3; box-shadow: 0 -6px 18px rgba(27,26,23,0.06)">
       <sc-if value="{{showFeedback}}" hint-placeholder-val="{{ false }}">
         <div class="gw-pop" style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #F2F8F7">
-          <span style="font-size: 14px; font-weight: 600">Back from the airline. Was the fare close to {{d.fare}}?</span>
-          <span style="display: flex; gap: 8px"><button onClick="{{answer}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">Yes, close</button><button onClick="{{answer}}" style="flex: 1; height: 40px; border-radius: 10px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">No, it changed</button></span>
+          <span style="font-size: 14px; font-weight: 600">After you check: was the live fare close to {{d.fare}}?</span>
+          <span style="display: flex; gap: 8px"><button onClick="{{answerYes}}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">Yes, close</button><button onClick="{{answerNo}}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #0E5A57; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #0E5A57">No, it changed</button></span>
         </div>
       </sc-if>
       <sc-if value="{{thanked}}" hint-placeholder-val="{{ false }}">
-        <div style="font-size: 13px; color: #14532D; font-weight: 600">Thanks. That helps us keep estimates honest.</div>
+        <div style="font-size: 13px; color: #14532D; font-weight: 600">{{thanksText}}</div>
       </sc-if>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-        <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5F5B53">Est. range, each</span><span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.lo}}–{{d.hiShort}}</span></span>
-        <a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer" onClick="{{checkLive}}" style="display: inline-flex; align-items: center; height: 48px; padding: 0 18px; border-radius: 14px; background: #0E5A57; color: #FFFFFF; font: 600 15px Inter, sans-serif; text-decoration: none">Check live fares ↗</a>
+        <span style="display: flex; flex-direction: column"><span style="font-size: 11px; color: #5F5B53">Up to, each (sample)</span><span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.hi}}</span></span>
+        <a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer" onClick="{{checkLive}}" style="display: inline-flex; align-items: center; height: 48px; padding: 0 18px; border-radius: 12px; background: #0E5A57; color: #FFFFFF; font: 600 15px Inter, sans-serif; text-decoration: none">Check live fares ↗</a>
       </div>
       <span style="font-size: 11px; color: #5F5B53">Opens flight search. It doesn't book hotels or confirm entry.</span>
     </div>
   </div>
 </sc-if>
 
-<sc-if value="{{manageOpen}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
   <div style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(27,26,23,0.45)">
-    <div role="dialog" aria-label="Hidden places" class="gw-rise" style="display: flex; flex-direction: column; gap: 10px; max-height: 600px; padding: 20px 20px 24px; border-radius: 24px 24px 0 0; background: #F6F3EE">
-      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Hidden places</span><button onClick="{{closeManage}}" style="height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: #E9E4DA; font: 600 14px Inter, sans-serif; color: #1B1A17">Done</button></div>
-      <span style="font-size: 13px; line-height: 1.4; color: #4A463F">These won't be suggested again. Unhide one to bring it back. Saved on this device.</span>
-      <div class="gw-scroll" style="flex: 0 1 auto; max-height: 420px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4DED3">
-        <sc-for list="{{hiddenRows}}" as="h" hint-placeholder-count="3">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #EFEAE1"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{h.name}}</span><span style="font-size: 12px; color: #5F5B53">{{h.sub}}</span></span><button onClick="{{h.unhide}}" style="height: 34px; padding: 0 12px; border: 1px solid #0E5A57; border-radius: 9px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #0E5A57">Unhide</button></div>
+    <div role="dialog" aria-modal="true" aria-label="{{sheetTitle}}" onKeyDown="{{escSheet}}" class="gw-rise" style="display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 24px; border-radius: 24px 24px 0 0; background: #F6F3EE">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">{{sheetTitle}}</span><button onClick="{{closeSheet}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #E9E4DA; font: 600 14px Inter, sans-serif; color: #1B1A17">Cancel</button></div>
+      <sc-if value="{{hasSheetNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; line-height: 1.4; color: #4A463F">{{sheetNote}}</span></sc-if>
+      <div style="display: flex; flex-direction: column; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <sc-for list="{{sheetOpts}}" as="o" hint-placeholder-count="4">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 16px; border: 0; border-bottom: 1px solid #E4DED3; background: transparent; text-align: left; font: {{o.weight}} 15px Inter, sans-serif; color: #1B1A17"><span>{{o.label}}</span><span aria-hidden="true" style="color: #0E5A57; font-weight: 700">{{o.tick}}</span></button>
         </sc-for>
       </div>
-      <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ true }}"><button onClick="{{unhideAll}}" style="height: 40px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #8A1C0C">Unhide all</button></sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{manageOpen}}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(27,26,23,0.45)">
+    <div role="dialog" aria-modal="true" aria-label="Hidden places" onKeyDown="{{escManage}}" class="gw-rise" style="display: flex; flex-direction: column; gap: 10px; max-height: 600px; padding: 20px 20px 24px; border-radius: 24px 24px 0 0; background: #F6F3EE">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700">Hidden places</span><button onClick="{{closeManage}}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: #E9E4DA; font: 600 14px Inter, sans-serif; color: #1B1A17">Done</button></div>
+      <span style="font-size: 13px; line-height: 1.4; color: #4A463F">These won't be suggested again. Unhide one to bring it back. Saved on this device.</span>
+      <div class="gw-scroll" style="flex: 0 1 auto; max-height: 420px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4DED3">
+        <sc-for list="{{hiddenRows}}" as="h" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #E4DED3"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{h.name}}</span><span style="font-size: 12px; color: #5F5B53">{{h.sub}}</span></span><button onClick="{{h.unhide}}" style="min-height: 44px; padding: 0 12px; border: 1px solid #0E5A57; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #0E5A57">Unhide</button></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{hasHidden}}" hint-placeholder-val="{{ true }}"><button onClick="{{unhideAll}}" style="min-height: 44px; border: 0; background: transparent; font: 600 14px Inter, sans-serif; color: #8A1C0C">{{unhideAllLabel}}</button></sc-if>
     </div>
   </div>
 </sc-if>
@@ -437,7 +545,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     let hidden = {}; try { hidden = JSON.parse(localStorage.getItem('gw-hidden') || '{}') || {}; } catch (e) { hidden = {}; }
-    this.state = { hidden, multi: null, expandOpen: false, page: 1, pageKey: '', lastHidden: null, manageOpen: false, screen: 'home', origin: 'HYD', inputMode: 'quick', prompt: '', parsedNote: '', prefsOpen: false, travellers: [{ p: 'IN', re: true }, { p: 'IN', re: true }, { p: 'GB', re: true }, { p: 'SG', re: true }], depart: '2027-03-06', ret: '2027-03-11', cur: 'INR', budget: 50000, basis: 'each', minRating: 4.0, minClass: 0, bag: true, mood: 'any', mode: 'search', surpriseIdx: 0, sel: null, showFeedback: false, thanked: false };
+    this.state = { hidden, multi: null, expandOpen: false, page: 1, pageKey: '', lastHidden: null, manageOpen: false, screen: 'home', step: 'from', seen: {}, origin: 'HYD', inputMode: 'quick', prompt: '', parsedNote: '', prefsOpen: false, travellers: [{ p: 'IN', re: null }, { p: 'IN', re: null }, { p: 'GB', re: null }, { p: 'SG', re: null }], depart: '2027-03-06', ret: '2027-03-11', cur: 'INR', budget: 50000, basis: 'each', minRating: 4.0, minClass: 0, bag: true, mood: 'any', mode: 'search', surpriseIdx: 0, sel: null, showFeedback: false, thanked: false };
     this.timer = null;
   }
   componentWillUnmount() { clearTimeout(this.timer); }
@@ -445,9 +553,14 @@ class Component extends DCLogic {
     try { localStorage.setItem('gw-hidden', JSON.stringify(h)); } catch (e) { /* storage can be unavailable; state still works */ }
     this.setState(Object.assign({ hidden: h }, extra || {}));
   }
+  // Runs a state change as a shared-element transition where the host offers one (the preview does); otherwise just applies it.
+  morph(f) {
+    const vt = typeof document !== 'undefined' && document.startViewTransition && this.flush && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (vt) { const t = document.startViewTransition(() => { f(); this.flush(); }); t.ready.catch(() => {}); t.finished.catch(() => {}); } else f();
+  }
   go(next) {
     clearTimeout(this.timer);
-    this.setState({ screen: 'thinking', mode: next, sel: null, page: 1, lastHidden: null });
+    this.setState({ screen: 'thinking', mode: next, sel: null, page: 1, lastHidden: null, sheet: null, updated: false });
     this.timer = setTimeout(() => this.setState({ screen: 'results' }), 1400);
   }
   parsePrompt() {
@@ -461,12 +574,13 @@ class Component extends DCLogic {
     if (/total|altogether|in all/i.test(s)) { up.basis = 'total'; } else if (/each|per person|per head|pp\b/i.test(s)) { up.basis = 'each'; }
     const me = s.match(/\b(me|i)\s+(and|\+|with)\s+(\d+)/i);
     m = me ? [null, String(Number(me[3]) + 1)] : s.match(/(\d+)\s*(of us|people|persons|friends|travellers|travelers|pax)/i);
-    if (m) { const n = Math.max(1, Math.min(5, Number(m[1]))); const L = S.travellers.slice(0, n); while (L.length < n) L.push({ p: 'IN', re: true }); up.travellers = L; got.push('group of ' + n); }
+    if (m) { const n = Math.max(1, Math.min(5, Number(m[1]))); const L = S.travellers.slice(0, n); while (L.length < n) L.push({ p: 'IN', re: null }); up.travellers = L; got.push('group of ' + n); }
     const MO = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
     m = s.match(/(\d{1,2})\s*(?:[a-z]{3,9})?\s*[–\-to]+\s*(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/i);
-    if (m) { const mi = MO.indexOf(m[3].toLowerCase()); const now = new Date(); const y = mi < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear(); const f = d => y + '-' + String(mi + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); up.depart = f(m[1]); up.ret = f(m[2]); got.push('dates'); }
+    if (m) { const mi = MO.indexOf(m[3].toLowerCase()); const now = new Date(); now.setHours(0, 0, 0, 0); const y = new Date(now.getFullYear(), mi, Number(m[1])) <= now ? now.getFullYear() + 1 : now.getFullYear(); const f = d => y + '-' + String(mi + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); up.depart = f(m[1]); up.ret = f(m[2]); got.push('dates'); }
     for (const k of ['beach', 'city', 'mountains', 'food', 'culture']) { if (new RegExp(k.replace(/s$/, ''), 'i').test(s)) { up.mood = k; got.push(k + ' mood'); break; } }
     up.inputMode = 'quick';
+    up.step = (up.travellers || S.travellers).some(t => t.p !== 'IN' && t.re !== true && t.re !== false) ? 'who' : (['from', 'when', 'budget', 'who', 'prefs'].find(k => !(S.seen || {})[k]) || null);
     up.parsedNote = got.length ? 'Filled in ' + got.join(', ') + '. Check every field before searching.' : 'Couldn\'t read that. Fill in the fields below.';
     this.setState(up);
   }
@@ -493,8 +607,9 @@ class Component extends DCLogic {
     const fmt = n => S.cur === 'USD' ? '$' + Math.round(n / RATE).toLocaleString('en-US') : '₹' + Math.round(n).toLocaleString('en-IN');
     const short = n => S.cur === 'USD' ? Math.round(n / RATE).toLocaleString('en-US') : Math.round(n).toLocaleString('en-IN');
     const PNAME = {"AD": "Andorra", "AE": "United Arab Emirates", "AF": "Afghanistan", "AG": "Antigua and Barbuda", "AL": "Albania", "AM": "Armenia", "AO": "Angola", "AR": "Argentina", "AT": "Austria", "AU": "Australia", "AZ": "Azerbaijan", "BA": "Bosnia and Herzegovina", "BB": "Barbados", "BD": "Bangladesh", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain", "BI": "Burundi", "BJ": "Benin", "BN": "Brunei", "BO": "Bolivia", "BR": "Brazil", "BS": "Bahamas", "BT": "Bhutan", "BW": "Botswana", "BY": "Belarus", "BZ": "Belize", "CA": "Canada", "CD": "DR Congo", "CF": "Central African Republic", "CG": "Congo", "CH": "Switzerland", "CI": "Côte d'Ivoire", "CL": "Chile", "CM": "Cameroon", "CN": "China", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba", "CV": "Cabo Verde", "CY": "Cyprus", "CZ": "Czechia", "DE": "Germany", "DJ": "Djibouti", "DK": "Denmark", "DM": "Dominica", "DO": "Dominican Republic", "DZ": "Algeria", "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "ER": "Eritrea", "ES": "Spain", "ET": "Ethiopia", "FI": "Finland", "FJ": "Fiji", "FM": "Micronesia", "FR": "France", "GA": "Gabon", "GB": "United Kingdom", "GD": "Grenada", "GE": "Georgia", "GH": "Ghana", "GM": "Gambia", "GN": "Guinea", "GQ": "Equatorial Guinea", "GR": "Greece", "GT": "Guatemala", "GW": "Guinea-Bissau", "GY": "Guyana", "HN": "Honduras", "HR": "Croatia", "HT": "Haiti", "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel", "IN": "India", "IQ": "Iraq", "IR": "Iran", "IS": "Iceland", "IT": "Italy", "JM": "Jamaica", "JO": "Jordan", "JP": "Japan", "KE": "Kenya", "KG": "Kyrgyzstan", "KH": "Cambodia", "KI": "Kiribati", "KM": "Comoros", "KN": "Saint Kitts and Nevis", "KP": "North Korea", "KR": "South Korea", "KW": "Kuwait", "KZ": "Kazakhstan", "LA": "Laos", "LB": "Lebanon", "LC": "Saint Lucia", "LI": "Liechtenstein", "LK": "Sri Lanka", "LR": "Liberia", "LS": "Lesotho", "LT": "Lithuania", "LU": "Luxembourg", "LV": "Latvia", "LY": "Libya", "MA": "Morocco", "MC": "Monaco", "MD": "Moldova", "ME": "Montenegro", "MG": "Madagascar", "MH": "Marshall Islands", "MK": "North Macedonia", "ML": "Mali", "MM": "Myanmar", "MN": "Mongolia", "MR": "Mauritania", "MT": "Malta", "MU": "Mauritius", "MV": "Maldives", "MW": "Malawi", "MX": "Mexico", "MY": "Malaysia", "MZ": "Mozambique", "NA": "Namibia", "NE": "Niger", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway", "NP": "Nepal", "NR": "Nauru", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama", "PE": "Peru", "PG": "Papua New Guinea", "PH": "Philippines", "PK": "Pakistan", "PL": "Poland", "PS": "Palestine, State of", "PT": "Portugal", "PW": "Palau", "PY": "Paraguay", "QA": "Qatar", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "RW": "Rwanda", "SA": "Saudi Arabia", "SB": "Solomon Islands", "SC": "Seychelles", "SD": "Sudan", "SE": "Sweden", "SG": "Singapore", "SI": "Slovenia", "SK": "Slovakia", "SL": "Sierra Leone", "SM": "San Marino", "SN": "Senegal", "SO": "Somalia", "SR": "Suriname", "SS": "South Sudan", "ST": "Sao Tome and Principe", "SV": "El Salvador", "SY": "Syria", "SZ": "Eswatini", "TD": "Chad", "TG": "Togo", "TH": "Thailand", "TJ": "Tajikistan", "TL": "Timor-Leste", "TM": "Turkmenistan", "TN": "Tunisia", "TO": "Tonga", "TR": "Türkiye", "TT": "Trinidad and Tobago", "TV": "Tuvalu", "TW": "Taiwan", "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "US": "United States", "UY": "Uruguay", "UZ": "Uzbekistan", "VA": "Vatican City", "VC": "Saint Vincent and the Grenadines", "VE": "Venezuela", "VN": "Vietnam", "VU": "Vanuatu", "WS": "Samoa", "YE": "Yemen", "ZA": "South Africa", "ZM": "Zambia", "ZW": "Zimbabwe", "XK": "Kosovo"};
-    const VISA = { free: ['#DDF0E4', '#14532D'], arrival: ['#DCEBFA', '#1E3A8A'], evisa: ['#FCEFD6', '#7A4A00'] };
-    const SEASON = { peak: 'Peak season', shoulder: 'Shoulder', low: 'Low season', unrated: 'Season not rated' };
+    const VISA = { free: ['#DDF0E4', '#14532D'], arrival: ['#F2F8F7', '#0E5A57'], evisa: ['#FCEFD6', '#7A4A00'] };
+    const SEASON = { peak: 'Peak season', shoulder: 'Shoulder season', low: 'Low season', unrated: 'Season not rated' };
+    const SEASON_NOTE = { peak: 'Best weather, busiest and priciest.', shoulder: 'Good weather with fewer crowds.', low: 'More rain or heat, quieter and cheaper.', unrated: '' };
     const MOODS = ['beach', 'city', 'mountains', 'food', 'culture'];
     const cap = s => s[0].toUpperCase() + s.slice(1);
 
@@ -538,7 +653,7 @@ class Component extends DCLogic {
         const a = GW.AP[route.airport] || GW.AP[airports.find(x => GW.AP[x])];
         dist = km(GW.AP[OCODE], a);
         fare = Math.round((5200 + 6.2 * dist) * (1 + ((hash(id + OCODE) % 15) - 7) / 100) / 100) * 100;
-        flight = 'Direct · ' + fmtDur(dist / 13.3 + 35);
+        flight = 'Direct, ' + fmtDur(dist / 13.3 + 35);
         bagFee = dist > 4500 ? 0 : 2400 + (h % 5) * 200;
       }
       const base = tr.room * (0.9 + (h % 7) / 20);
@@ -548,7 +663,7 @@ class Component extends DCLogic {
       return {
         id, name, cc, country: GW.CN[cc] || cc, airports, moods, scene: SCENE(moods), route, dist, fare, flight, bagFee,
         season: hand.season || 'unrated', transfers: hand.transfers || tr.transfers, ins: dist > 5000 ? 1200 : 600, daily, fx: Math.round(daily * 0.07 / 50) * 50, ht,
-        reason: hand.reason || moods.map(cap).join(' and ') + ' · direct from ' + ONAME + '.', weather: hand.weather || 'Season data not added for this place yet.',
+        reason: hand.reason || moods.map(cap).join(' and ') + ', direct from ' + ONAME + '.', weather: hand.weather || 'Season data not added for this place yet.',
         days: hand.days || SKETCH[moods[0]], hand: !!hand.ht
       };
     });
@@ -556,16 +671,16 @@ class Component extends DCLogic {
     // Sample entry rules: country -> passport -> [type, fee INR, label, note, working days to issue]. Missing pair = not verified yet.
     const myIN = dep >= pd('2027-01-01') ? ['required', 0, 'Full visa needed', 'Visa-free entry for Indian passports ended on 31 Dec 2026.', 0] : ['free', 0, 'Visa-free, up to 30 days', 'Free entry runs until 31 Dec 2026.', 0];
     const R = {
-      VN: { IN: ['evisa', 2100, 'e-Visa', 'We allow the embassy\'s upper figure of 30 working days plus 2 days\' buffer.', 32], GB: ['free', 0, 'Visa-free, up to 45 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0] },
+      VN: { IN: ['evisa', 2100, 'e-Visa', 'We allow the embassy\'s upper figure of 30 working days plus 2 days\' buffer.', 32], GB: ['free', 0, 'Visa-free, up to 45 days', '', 0], SG: ['free', 0, 'Visa-free, up to 30 days', '', 0] },
       TH: { IN: ['free', 0, 'Visa-free', 'Bring a return ticket.', 0], GB: ['free', 0, 'Visa-free', 'Bring a return ticket.', 0], SG: ['free', 0, 'Visa-free', 'Bring a return ticket.', 0] },
-      ID: { IN: ['arrival', 2700, 'Visa on arrival · about ₹2,700', 'Pay at the airport or online before you fly.', 0], GB: ['arrival', 2700, 'Visa on arrival · about ₹2,700', 'Pay at the airport or online before you fly.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0] },
-      NP: { IN: ['free', 0, 'No visa needed', 'Carry your passport or voter ID.', 0], GB: ['arrival', 2500, 'Visa on arrival · about ₹2,500', 'Pay on arrival at the airport.', 0], SG: ['arrival', 2500, 'Visa on arrival · about ₹2,500', 'Pay on arrival at the airport.', 0] },
-      LK: { IN: ['evisa', 1700, 'ETA', 'Online travel authorisation; we allow 3 working days.', 3], GB: ['evisa', 4200, 'ETA', 'Online travel authorisation; we allow 3 working days.', 3], SG: ['evisa', 4200, 'ETA', 'Online travel authorisation; we allow 3 working days.', 3] },
-      MY: { IN: myIN, GB: ['free', 0, 'Visa-free, up to 90 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0] },
-      AE: { IN: ['evisa', 7400, 'e-Visa', 'We allow 4 working days for approval.', 4], GB: ['free', 0, 'Visa-free on arrival, 30 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free on arrival, 30 days', 'Rule checked for your entry date.', 0] },
-      SG: { IN: ['evisa', 2700, 'e-Visa via an agent', 'We allow 4 working days for approval.', 4], GB: ['free', 0, 'Visa-free, up to 30 days', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Home country', 'Citizens enter freely.', 0] },
+      ID: { IN: ['arrival', 2700, 'Visa on arrival', 'Pay at the airport or online before you fly.', 0], GB: ['arrival', 2700, 'Visa on arrival', 'Pay at the airport or online before you fly.', 0], SG: ['free', 0, 'Visa-free, up to 30 days', '', 0] },
+      NP: { IN: ['free', 0, 'No visa needed', 'Carry your passport or voter ID.', 0], GB: ['arrival', 2500, 'Visa on arrival', 'Pay on arrival at the airport.', 0], SG: ['arrival', 2500, 'Visa on arrival', 'Pay on arrival at the airport.', 0] },
+      LK: { IN: ['evisa', 1700, 'ETA (online travel pass)', 'We allow 3 working days for approval.', 3], GB: ['evisa', 4200, 'ETA (online travel pass)', 'We allow 3 working days for approval.', 3], SG: ['evisa', 4200, 'ETA (online travel pass)', 'We allow 3 working days for approval.', 3] },
+      MY: { IN: myIN, GB: ['free', 0, 'Visa-free, up to 90 days', '', 0], SG: ['free', 0, 'Visa-free, up to 30 days', '', 0] },
+      AE: { IN: ['evisa', 7400, 'e-Visa', 'We allow 4 working days for approval.', 4], GB: ['free', 0, 'Visa-free on arrival, 30 days', '', 0], SG: ['free', 0, 'Visa-free on arrival, 30 days', '', 0] },
+      SG: { IN: ['evisa', 2700, 'e-Visa via an agent', 'We allow 4 working days for approval.', 4], GB: ['free', 0, 'Visa-free, up to 30 days', '', 0], SG: ['free', 0, 'Home country', 'Citizens enter freely.', 0] },
       MV: { IN: ['arrival', 0, 'Free visa on arrival', 'Show your hotel booking at immigration.', 0], GB: ['arrival', 0, 'Free visa on arrival', 'Show your hotel booking at immigration.', 0], SG: ['arrival', 0, 'Free visa on arrival', 'Show your hotel booking at immigration.', 0] },
-      MU: { IN: ['free', 0, 'Visa-free, up to 60 days', 'Rule checked for your entry date.', 0], GB: ['free', 0, 'Visa-free', 'Rule checked for your entry date.', 0], SG: ['free', 0, 'Visa-free', 'Rule checked for your entry date.', 0] }
+      MU: { IN: ['free', 0, 'Visa-free, up to 60 days', '', 0], GB: ['free', 0, 'Visa-free', '', 0], SG: ['free', 0, 'Visa-free', '', 0] }
     };
     const RANK = { free: 0, arrival: 1, evisa: 2 };
     const gv = d => {
@@ -583,10 +698,12 @@ class Component extends DCLogic {
       const fees = keys.map(k => v[k][1]);
       const word = worst === 'free' ? 'Visa-free' : worst === 'evisa' ? (d.cc === 'LK' ? 'ETA' : 'e-Visa') : (fees.every(f => f === 0) ? 'Free visa on arrival' : 'On arrival');
       const label = worst === 'free' ? (keys.length > 1 ? 'Visa-free for all' : 'Visa-free') : word + (n === P ? ' for all' : ' for ' + n + ' of ' + P) + (by ? ' · apply by ' + dshort(by) : '');
-      return { type: worst, label, min: Math.min(...fees), max: Math.max(...fees), rows: keys.map(k => ({ who: PNAME[k] + ' × ' + pax[k], rule: v[k][0] === 'evisa' ? v[k][2] + ' · apply by ' + dl(ab[k]) : v[k][2], note: 'Rule in force on ' + dl(dep) + '. ' + v[k][3] })) };
+      return { type: worst, label, min: Math.min(...fees), max: Math.max(...fees), rows: keys.map(k => ({ who: PNAME[k] + ' × ' + pax[k], rule: v[k][2] + (v[k][1] ? ', about ' + fmt(v[k][1]) : '') + (v[k][0] === 'evisa' ? '. Apply by ' + dl(ab[k]) : ''), note: 'Sample rule for entry on ' + dl(dep) + '.' + (v[k][3] ? ' ' + v[k][3] : '') })) };
     };
 
-    const blocked = [...new Set(S.travellers.filter(t => t.p !== 'IN' && !t.re).map(t => t.p))];
+    // Unknown counts as fail: a passport that hasn't confirmed re-entry blocks the search.
+    const blocked = [...new Set(S.travellers.filter(t => t.p !== 'IN' && t.re !== true).map(t => t.p))];
+    const unanswered = S.travellers.some(t => t.p !== 'IN' && t.re !== true && t.re !== false);
     const budgetInr = S.cur === 'USD' ? S.budget * RATE : S.budget;
     const B = S.basis === 'each' ? budgetInr : budgetInr / P;
     const rooms = Math.ceil(P / 2);
@@ -595,11 +712,12 @@ class Component extends DCLogic {
     const ratingLabel = S.minRating.toFixed(1) + '+';
     const classLabel = S.minClass ? S.minClass + '★+' : 'any';
     const MIN_CITY_HINT = 3;
-    const SPEN = { peak: 0, shoulder: 0.05, low: 0.12, unrated: 0.06 };
+    const SPEN = { peak: 0, shoulder: 0.05, low: 0.12 };
     const check = d => {
       if (!d.route.ok) return { d, g: {}, st: 'route' };
       const g = gv(d);
       if (g.fail) return { d, g, st: 'entry' };
+      if (!SPEN.hasOwnProperty(d.season)) return { d, g, st: 'season' };
       const q = quals(d);
       if (q.length < 3) return { d, g, st: 'hotels', n: q.length };
       const base = d.fare + (S.bag ? d.bagFee : 0) + d.transfers + d.ins + d.daily / 5 * N;
@@ -632,7 +750,7 @@ class Component extends DCLogic {
     const page = S.pageKey === qkey ? S.page : 1;
     const shown = ranked.slice(0, 3 * page);
     const remaining = ranked.length - shown.length;
-    const moodFor = d => d.moods.map(cap).join(' · ');
+    const moodFor = d => d.moods.map(cap).join(', ');
     const why = x => {
       if (x.st === 'close') return 'Fits only at the middle estimate. Check prices before deciding.';
       const room = B - x.hi; const pct = Math.round(x.hi / B * 100);
@@ -642,12 +760,12 @@ class Component extends DCLogic {
     const hide = (d, kind) => { const h = Object.assign({}, S.hidden, { [d.id]: kind }); this.setHidden(h, { lastHidden: { id: d.id, name: d.name, kind }, page: page, pageKey: qkey }); };
     const sceneFlags = s => ({ isCoast: s === 'coast', isHills: s === 'hills', isTemple: s === 'temple', isCity: s === 'city' });
     const cards = blocked.length ? [] : shown.map((x, i) => Object.assign({
-      name: x.d.name, country: x.d.country, moodLabel: moodFor(x.d), lo: fmt(x.lo), hiShort: short(x.hi), fare: fmt(x.d.fare),
-      rank: x.st === 'close' ? 'CLOSE TO BUDGET' : i === 0 ? '✦ BEST FIT' : 'OPTION ' + String(i + 1).padStart(2, '0'), rankInk: x.st === 'close' ? '#7A4A00' : '#0E5A57',
+      name: x.d.name, country: x.d.country, moodLabel: moodFor(x.d), lo: fmt(x.lo), hi: fmt(x.hi), hiShort: short(x.hi), fare: fmt(x.d.fare),
+      rank: x.st === 'close' ? 'Close to budget' : i === 0 ? 'Best fit' : '', hasRank: x.st === 'close' || i === 0, rankInk: x.st === 'close' ? '#7A4A00' : '#0E5A57',
       bg: i === 0 && x.st === 'in' ? '#F2F8F7' : '#FFFFFF', border: i === 0 && x.st === 'in' ? '#B9D3CE' : '#E4DED3',
       visaLabel: x.g.label, visaBg: VISA[x.g.type][0], visaInk: VISA[x.g.type][1], seasonLabel: SEASON[x.d.season],
-      meta: pl(N, 'night', 'nights') + ' · ' + x.d.flight + ' · sample fare' + (N >= 2 * MIN_CITY_HINT && D.some(p => p.cc === x.d.cc && p.id !== x.d.id && !S.hidden[p.id]) ? ' · room for a 2nd city' : ''), why: why(x), aria: 'Open ' + x.d.name + ' trip details',
-      open: () => this.setState({ screen: 'detail', sel: x.d.id, showFeedback: false, thanked: false, expandOpen: false, multi: S.multi && S.multi.base === x.d.id ? S.multi : null }),
+      meta: pl(N, 'night', 'nights') + ' · ' + x.d.flight + (N >= 2 * MIN_CITY_HINT && D.some(p => p.cc === x.d.cc && p.id !== x.d.id && !S.hidden[p.id]) ? '. Room for a second city.' : ''), why: why(x), aria: 'Open ' + x.d.name + ' trip details',
+      open: () => this.morph(() => this.setState({ screen: 'detail', sel: x.d.id, showFeedback: false, thanked: false, expandOpen: false, multi: S.multi && S.multi.base === x.d.id ? S.multi : null })), vt: 'trip-' + x.d.id, delay: (i % 3) * 80 + 'ms',
       been: () => hide(x.d, 'been'), skip: () => hide(x.d, 'skip')
     }, sceneFlags(x.d.scene)));
 
@@ -661,6 +779,7 @@ class Component extends DCLogic {
     const unknownL = by(x => x.st === 'entry' && x.g.fail === 'unknown');
     const reqL = by(x => x.st === 'entry' && x.g.fail === 'required');
     const lateL = by(x => x.st === 'entry' && x.g.fail === 'late');
+    const seasonL = by(x => x.st === 'season');
     const hotelL = by(x => x.st === 'hotels');
     const overL = by(x => x.st === 'out');
     const unknownKeys = [...new Set(unknownL.flatMap(x => x.g.who))]; const unknownWho = unknownKeys.length === Object.keys(pax).length ? '' : ' for ' + unknownKeys.map(k => PNAME[k]).join(' and ') + ' passports';
@@ -671,6 +790,7 @@ class Component extends DCLogic {
       unknownL.length && { n: unknownL.length, text: 'No verified entry rule yet' + unknownWho + ': ' + names(unknownL) + '. These pairs go to the top of our verification queue.' },
       reqL.length && { n: reqL.length, text: 'Needs a full visa for someone in the group: ' + names(reqL) + '. ' + reqL[0].g.note },
       lateL.length && { n: lateL.length, text: 'Visa can\'t arrive before ' + dshort(dep) + ': ' + names(lateL) + '.' },
+      seasonL.length && { n: seasonL.length, text: 'No season data yet, so we can\'t say whether your dates are a good time to go: ' + names(seasonL) + '.' },
       hotelL.length && { n: hotelL.length, text: 'Fewer than 3 hotels rated ' + ratingLabel + (S.minClass ? ', ' + classLabel + ' class' : '') + ' with 50+ reviews free on your dates: ' + names(hotelL) + '.' },
       overL.length && { n: overL.length, text: 'Over budget at the upper estimate: ' + names(overL) + '.' },
       hiddenHere.length && { n: hiddenHere.length, text: 'Hidden by you (been there or not for you): ' + hiddenHere.map(x => x.d.name).slice(0, 6).join(', ') + (hiddenHere.length > 6 ? ' and more' : '') + '.' }
@@ -685,11 +805,13 @@ class Component extends DCLogic {
     const fitAt = priced.filter(x => x.hi <= suggestInr).length;
     const routeOnly = !priced.length && pool.length > 0 && pool.every(x => x.st === 'route');
     const entryOnly = !priced.length && pool.length > 0 && !routeOnly && pool.every(x => x.st === 'entry' || x.st === 'route');
+    const seasonOnly = !priced.length && pool.length > 0 && !routeOnly && !entryOnly && pool.every(x => x.st === 'season' || x.st === 'entry' || x.st === 'route');
     const useHotelFix = strict && (hotelL.length > 0 || !priced.length);
     const allHidden = !blocked.length && !ranked.length && hiddenFits.length > 0;
-    const noneText = allHidden ? 'Every place that fits is one you\'ve hidden (' + hiddenFits.map(x => x.d.name).slice(0, 4).join(', ') + (hiddenFits.length > 4 ? '…' : '') + '). Unhide one, or change the dates, budget or airport.' : blocked.length ? blocked.map(k => PNAME[k]).join(' and ') + ' passport holders may not be able to re-enter India after the trip, so no trip from Hyderabad works for the whole group. A multiple-entry Indian visa or OCI card fixes this.'
+    const noneText = allHidden ? 'Every place that fits is one you\'ve hidden (' + hiddenFits.map(x => x.d.name).slice(0, 4).join(', ') + (hiddenFits.length > 4 ? '…' : '') + '). Unhide one, or change the dates, budget or airport.' : blocked.length ? blocked.map(k => PNAME[k]).join(' and ') + ' passport holders may not be able to re-enter India after the trip, so no trip from ' + ONAME + ' works for the whole group. A multiple-entry Indian visa or OCI card fixes this.'
       : routeOnly ? 'Nothing ' + (S.mood !== 'any' && S.mode === 'search' ? 'with a ' + S.mood + ' mood ' : '') + 'has a direct flight from ' + ONAME + ' on these dates. Another airport may have more.'
       : entryOnly ? 'None of these places has an entry rule we can confirm for everyone in the group on these dates. We won\'t guess.'
+      : seasonOnly ? 'The places with a direct flight and a confirmed entry rule don\'t have season data yet, so we can\'t say if your dates are a good time to go. We won\'t guess.'
       : useHotelFix ? 'With hotels rated ' + ratingLabel + (S.minClass ? ' and ' + classLabel + ' class' : '') + ', no place has 3 qualifying hotels free on these dates within budget.'
       : 'At ' + money(S.budget) + (S.basis === 'each' ? ' each' : ' total') + ', every trip goes over once the bag, hotel and local costs are added. We won\'t show trips you can\'t afford.';
     const FX = (title, sub, act, main) => ({ title, sub, act, border: main ? '#0E5A57' : '#E4DED3' });
@@ -698,7 +820,7 @@ class Component extends DCLogic {
       !blocked.length && routeOnly ? FX('Fly from Delhi or Mumbai', 'They have the most direct international flights', () => this.setState({ origin: OCODE === 'DEL' ? 'BOM' : 'DEL' }), true) : null,
       blocked.length || entryOnly ? FX('Edit who\'s going', blocked.length ? 'Change the travellers or confirm re-entry' : 'Different passports or dates may work', () => this.setState({ screen: 'home' }), true) : null,
       !blocked.length && useHotelFix ? FX('Hotels 4.0+, any class', 'Loosen the hotel filters; budget stays the same', () => this.setState({ minRating: 4.0, minClass: 0 }), true) : null,
-      !blocked.length && !useHotelFix && priced.length ? FX('Budget ' + money(suggestB) + ' each', pl(fitAt, 'trip fits', 'trips fit') + ' at that budget', () => this.setState({ basis: 'each', budget: suggestB }), true) : null,
+      !blocked.length && !useHotelFix && !seasonOnly && priced.length ? FX('Budget ' + money(suggestB) + ' each', pl(fitAt, 'trip fits', 'trips fit') + ' at that budget', () => this.setState({ basis: 'each', budget: suggestB }), true) : null,
       !blocked.length && S.bag && priced.length ? FX('Try without a checked bag', 'Saves the bag fee on every flight', () => this.setState({ bag: false }), false) : null,
       S.mode === 'search' && S.mood !== 'any' ? FX('Any mood', 'Look beyond ' + S.mood, () => this.setState({ mood: 'any' }), false) : null,
       FX('Change the dates', 'Some direct routes start later; visas need time too', () => this.setState({ screen: 'home' }), false)
@@ -710,14 +832,14 @@ class Component extends DCLogic {
     const rows = [
       { label: 'Return flight', sub: 'Direct · sample fare', val: fmt(dt.fare) },
       { label: 'Checked bag, 15 kg', sub: S.bag ? (dt.bagFee ? 'Estimate for this airline' : 'Included in fare') : 'Not added', val: S.bag ? fmt(dt.bagFee) : fmt(0) },
-      { label: 'Hotel share, ' + pl(N, 'night', 'nights'), sub: pl(rooms, 'room', 'rooms') + ', 2 per room · live prices', val: dq.length ? fmt(share(dq[0][0])) + '–' + short(share(dq.at(Math.min(4, dq.length - 1))[0])) : '—' },
-      { label: 'Daily spend', sub: pl(N, 'day', 'days') + ' · your setting', val: fmt(dt.daily / 5 * N) },
+      { label: 'Hotel share, ' + pl(N, 'night', 'nights'), sub: pl(rooms, 'room', 'rooms') + ', 2 per room · sample prices', val: dq.length ? fmt(share(dq[0][0])) + '–' + short(share(dq.at(Math.min(4, dq.length - 1))[0])) : 'Not available' },
+      { label: 'Daily spend', sub: pl(N, 'day', 'days') + ' · sample estimate', val: fmt(dt.daily / 5 * N) },
       { label: 'Visa fee', sub: sg.max ? (sg.min === sg.max ? 'Official fee' : 'Depends on passport') : 'None', val: sg.min === sg.max ? fmt(sg.max) : fmt(sg.min) + '–' + short(sg.max) },
       { label: 'Airport transfers', sub: 'Estimate', val: fmt(dt.transfers) },
       { label: 'Travel insurance', sub: 'Optional · estimate', val: fmt(dt.ins) },
       { label: 'Card forex markup', sub: fmt(0) + ' with a zero-markup card', val: fmt(0) + '–' + short(dt.fx) }
     ];
-    const hotels = dq.slice(0, 5).map((h, i) => ({ name: 'Hotel ' + 'ABCDE'.charAt(i) + ' · ' + h[4], meta: h[1].toFixed(1) + ' ★ · ' + h[2].toLocaleString('en-IN') + ' reviews · ' + h[3] + '★ class', price: fmt(h[0] * N / 5) }));
+    const hotels = dq.slice(0, 5).map((h, i) => ({ name: 'Hotel ' + 'ABCDE'.charAt(i) + ', ' + h[4], meta: h[1].toFixed(1) + ' rating from ' + h[2].toLocaleString('en-IN') + ' reviews · ' + h[3] + '★ class', price: fmt(h[0] * N / 5) }));
     // ---- Multi-city in one country. A city needs at least MIN_CITY nights; moving between cities costs about half a day.
     const MIN_CITY = 3;
     const maxCities = Math.min(3, Math.floor(N / MIN_CITY));
@@ -763,18 +885,18 @@ class Component extends DCLogic {
       const homeNote = pp.openJaw ? 'Fly home direct from ' + (p.airports.some(a => dt.airports.includes(a)) ? 'the same airport (' + p.route.airport + ')' : p.name + ' (' + p.route.airport + ')') : 'No direct flight home from ' + p.name + ': back to ' + dt.name + ' first';
       const fitsB = pp.hi <= B;
       return {
-        name: p.name, sub: l.label + ' · ~' + l.time + ' · ' + fmt(l.cost) + ' each. ' + homeNote + '.',
+        name: p.name, sub: l.label + ', about ' + l.time + ', ' + fmt(l.cost) + ' each. ' + homeNote + '.',
         extra: (pp.hi - cur.hi >= 0 ? '+' : '−') + fmt(Math.abs(pp.hi - cur.hi)) + ' each', fits: fitsB ? 'Still within budget' : 'Over budget by ' + fmt(pp.hi - B), fitsInk: fitsB ? '#14532D' : '#8A1C0C',
         disabled: false, opacity: 1, border: '#E4DED3', pick: () => this.setState({ multi: { base: dt.id, extra: (multiOn ? S.multi.extra : []).concat([p.id]) }, expandOpen: false })
       };
     }) : [];
     const canExpand = expandOptions.some(o => !o.disabled);
     const mrows = multiOn && cur.ok ? [
-      { label: 'Flights from ' + ONAME, sub: cur.openJaw ? 'Into ' + dt.name + ', home from ' + chain.at(-1).name + ' · direct both ways' : 'Return to ' + dt.name + ' · direct', val: fmt(cur.flights) },
-      { label: 'Getting between cities', sub: cur.legs.map((l, i) => chain[i].name + ' → ' + chain[i + 1].name + ' (' + (l.mode === 'flight' ? 'flight' : 'road/rail') + ')').concat(cur.back ? [chain.at(-1).name + ' → ' + dt.name + ' to fly home'] : []).join(' · '), val: fmt(cur.inside) },
+      { label: 'Flights from ' + ONAME, sub: cur.openJaw ? 'Into ' + dt.name + ', home from ' + chain.at(-1).name + ', direct both ways' : 'Return to ' + dt.name + ', direct', val: fmt(cur.flights) },
+      { label: 'Getting between cities', sub: cur.legs.map((l, i) => chain[i].name + ' → ' + chain[i + 1].name + ' (' + (l.mode === 'flight' ? 'flight' : 'road/rail') + ')').concat(cur.back ? [chain.at(-1).name + ' → ' + dt.name + ' to fly home'] : []).join(', '), val: fmt(cur.inside) },
       { label: 'Checked bag, 15 kg', sub: S.bag ? 'International flights; domestic bags counted above' : 'Not added', val: fmt(cur.bag) },
       { label: 'Hotel share, ' + pl(N, 'night', 'nights'), sub: chain.map((p, i) => p.name + ' ' + cur.nights[i]).join(' + ') + ' · ' + pl(rooms, 'room', 'rooms'), val: fmt(cur.hotelLo) + '–' + short(cur.hotelHi) },
-      { label: 'Daily spend', sub: pl(N, 'day', 'days') + ' · your setting', val: fmt(cur.daily) },
+      { label: 'Daily spend', sub: pl(N, 'day', 'days') + ' · sample estimate', val: fmt(cur.daily) },
       { label: 'Visa fee', sub: 'One country, one entry', val: sg.min === sg.max ? fmt(sg.max) : fmt(sg.min) + '–' + short(sg.max) },
       { label: 'Airport and station transfers', sub: pl(chain.length, 'city', 'cities') + ' · estimate', val: fmt(cur.transfers) },
       { label: 'Travel insurance', sub: 'Optional · estimate', val: fmt(dt.ins) },
@@ -782,10 +904,10 @@ class Component extends DCLogic {
     ] : null;
     const itinerary = multiOn && cur.ok ? chain.flatMap((p, i) => {
       const start = cur.nights.slice(0, i).reduce((a, b) => a + b, 0);
-      const stay = { isLeg: false, dot: '10px', dotBg: '#0E5A57', size: '15px', weight: 700, ink: '#1B1A17', title: p.name, sub: pl(cur.nights[i], 'night', 'nights') + ' · days ' + (start + 1) + '–' + (start + cur.nights[i]) + ' · ' + p.moods.map(cap).join(', ') };
-      const out = i < chain.length - 1 ? [{ isLeg: true, dot: '6px', dotBg: '#B9CFCB', size: '13px', weight: 600, ink: '#4A463F', title: '→ ' + chain[i + 1].name, sub: cur.legs[i].label + ' · ~' + cur.legs[i].time + ' · ' + fmt(cur.legs[i].cost) + ' each' }] : [];
+      const stay = { isLeg: false, dot: '10px', dotBg: '#0E5A57', size: '15px', weight: 700, ink: '#1B1A17', title: p.name, sub: pl(cur.nights[i], 'night', 'nights') + ', days ' + (start + 1) + '–' + (start + cur.nights[i]) + ' · ' + p.moods.map(cap).join(', ') };
+      const out = i < chain.length - 1 ? [{ isLeg: true, dot: '6px', dotBg: '#B9D3CE', size: '13px', weight: 600, ink: '#4A463F', title: '→ ' + chain[i + 1].name, sub: cur.legs[i].label + ', about ' + cur.legs[i].time + ' · ' + fmt(cur.legs[i].cost) + ' each' }] : [];
       return [stay].concat(out);
-    }).concat([{ isLeg: true, dot: '6px', dotBg: '#B9CFCB', size: '13px', weight: 600, ink: '#0E5A57', title: cur.openJaw ? '✈ Home direct from ' + chain.at(-1).name + ' (' + chain.at(-1).route.airport + ')' : '→ ' + dt.name + ', then home', sub: cur.openJaw ? 'Direct to ' + ONAME + ' · no backtracking' : cur.back.label + ' · ~' + cur.back.time + ' · ' + fmt(cur.back.cost) + ' each, then direct to ' + ONAME }]) : [];
+    }).concat([{ isLeg: true, dot: '6px', dotBg: '#B9D3CE', size: '13px', weight: 600, ink: '#0E5A57', title: cur.openJaw ? '✈ Home direct from ' + chain.at(-1).name + ' (' + chain.at(-1).route.airport + ')' : '→ ' + dt.name + ', then home', sub: cur.openJaw ? 'Direct to ' + ONAME + ', no backtracking' : cur.back.label + ', about ' + cur.back.time + ' · ' + fmt(cur.back.cost) + ' each, then direct to ' + ONAME }]) : [];
     const mDays = multiOn && cur.ok ? chain.flatMap((p, i) => {
       const lastCity = i === chain.length - 1;
       let ds = p.days.filter(t => lastCity || !/fly out/i.test(t)).slice(0, Math.max(1, cur.nights[i] - (i ? 1 : 0)));
@@ -795,7 +917,7 @@ class Component extends DCLogic {
     const mo = multiOn && cur.ok ? {
       name: chain.map(p => p.name).join(' + '), rows: mrows, lo: fmt(cur.lo), hiShort: short(cur.hi), hi: fmt(cur.hi), groupLo: fmt(cur.lo * P), groupHi: short(cur.hi * P),
       fitNote: cur.hi <= B ? 'Within budget even at the upper estimate.' : 'Over budget by ' + fmt(cur.hi - B) + ' each at the upper estimate. Your call.', fitInk: cur.hi <= B ? '#14532D' : '#8A1C0C',
-      hotels: chain.flatMap((p, i) => cur.qs[i].slice(0, 2).map((h, j) => ({ name: p.name + ' · Hotel ' + 'AB'.charAt(j) + ' · ' + h[4], meta: h[1].toFixed(1) + ' ★ · ' + h[2].toLocaleString('en-IN') + ' reviews · ' + h[3] + '★ class', price: fmt(h[0] * cur.nights[i] / 5) }))),
+      hotels: chain.flatMap((p, i) => cur.qs[i].slice(0, 2).map((h, j) => ({ name: p.name + ': Hotel ' + 'AB'.charAt(j) + ', ' + h[4], meta: h[1].toFixed(1) + ' rating from ' + h[2].toLocaleString('en-IN') + ' reviews · ' + h[3] + '★ class', price: fmt(h[0] * cur.nights[i] / 5) }))),
       hotelsNote: 'Two hotels per city that pass your filters, priced per room for your nights there.',
       days: mDays.map((text, i, a) => ({ n: i === a.length - 1 ? 'Last' : 'D' + (i + 1), text })),
       flight: 'Direct into ' + dt.name + (cur.openJaw ? ', direct home from ' + chain.at(-1).name : ' and home from ' + dt.name),
@@ -810,6 +932,73 @@ class Component extends DCLogic {
     const budgetLong = money(S.budget) + (S.basis === 'each' ? ' each' : ' total');
     const step = S.cur === 'USD' ? 10 : 1000;
     const listing = S.screen === 'results';
+    const active = S.activeKey === qkey ? (S.active || 0) : 0;
+    // A changed filter reruns the search (the same checking step as Find) and announces the new count.
+    const rerun = up => { this.setState(Object.assign({ sheet: null }, up)); this.go(up.mode || S.mode); this.setState({ updated: true }); };
+    const opt = (label, on, up) => ({ label, on, tick: on ? '✓' : '', weight: on ? 700 : 500, pick: () => on ? this.setState({ sheet: null }) : rerun(up) });
+    const budgetList = (S.basis === 'each' ? BUDGETS : BUDGETS.map(b => b * P));
+    const budgetOpts = (budgetList.includes(S.budget) ? budgetList : budgetList.concat([S.budget]).sort((a, b) => a - b));
+    const SHEETS = {
+      origin: { title: 'Fly from', opts: ORIGINS.map(([c, n]) => opt(n + ' (' + c + ')', c === OCODE, { origin: c })) },
+      budget: { title: 'Budget, ' + (S.basis === 'each' ? 'each' : 'total'), note: 'Use Edit trip to type an exact amount or switch between each and total.', opts: budgetOpts.map(b => opt(money(b) + (S.basis === 'each' ? ' each' : ' total'), b === S.budget, { budget: b })) },
+      mood: { title: 'Mood', note: S.mode === 'surprise' ? 'Picking a mood ends the surprise and searches that mood.' : '', opts: ['any'].concat(MOODS).map(m => opt(m === 'any' ? 'Any mood' : cap(m), S.mode === 'search' && S.mood === m, { mood: m, mode: 'search' })) },
+      rating: { title: 'Hotel rating', opts: [4.0, 4.5].map(r => opt(r.toFixed(1) + ' and up', S.minRating === r, { minRating: r })) },
+      hotelClass: { title: 'Hotel class', opts: [0, 3, 4].map(c => opt(c ? c + '★ and up' : 'Any class', S.minClass === c, { minClass: c })) },
+      bag: { title: 'Checked bag', opts: [opt('15 kg checked bag', S.bag, { bag: true }), opt('Cabin bag only', !S.bag, { bag: false })] }
+    };
+    const sheet = S.sheet ? SHEETS[S.sheet] : null;
+    const openSheet = k => () => this.setState({ sheet: k });
+    const chips = [
+      { label: 'From ' + ONAME, aria: 'Change airport, now ' + ONAME, open: openSheet('origin') },
+      { label: budgetLong, aria: 'Change budget, now ' + budgetLong, open: openSheet('budget') },
+      { label: S.mode === 'surprise' ? 'Mood: ' + cap(surpriseMood) : S.mood === 'any' ? 'Any mood' : cap(S.mood), aria: 'Change mood', open: openSheet('mood') },
+      { label: 'Hotels ' + ratingLabel, aria: 'Change hotel rating, now ' + ratingLabel, open: openSheet('rating') },
+      { label: 'Class ' + classLabel, aria: 'Change hotel class, now ' + classLabel, open: openSheet('hotelClass') },
+      { label: S.bag ? '15 kg bag' : 'No checked bag', aria: 'Change checked bag', open: openSheet('bag') }
+    ];
+    const ready = datesOk && S.budget > 0 && !unanswered;
+    // Home steps: one open at a time. Answered steps fold into chips; the rest show as suggestions until you confirm them.
+    const STEPS = ['from', 'when', 'budget', 'who', 'prefs'];
+    const LABEL = { from: 'Flying from', when: 'Dates', budget: 'Budget', who: 'Who\'s going', prefs: 'Travel preferences' };
+    const ASK = { from: 'Where are you flying from?', when: 'When can you go?', budget: 'How much can you spend?', who: 'Who\'s going?', prefs: 'What kind of trip?' };
+    const HELP = { from: 'Direct flights only, from these four airports for now.', when: 'Trips of up to 14 nights.', budget: 'Covers flights, hotels and daily costs, at the upper estimate.', who: 'Up to 5 people. Each picks their own passport.', prefs: 'Optional. You can change these on the results too.' };
+    const NEXT = { from: 'airport', when: 'dates', budget: 'budget', who: 'who\'s going', prefs: 'preferences' };
+    const seen = S.seen || {};
+    const stepOk = { from: true, when: datesOk, budget: S.budget > 0, who: !unanswered, prefs: true };
+    const stepSum = {
+      from: ONAME + ' (' + OCODE + ')',
+      when: datesOk ? range + ', ' + pl(N, 'night', 'nights') : (nights < 1 ? 'Return must be after departure' : dep <= today ? 'Departure must be after today' : 'Keep trips to 14 nights or fewer'),
+      budget: S.budget > 0 ? budgetLong : 'Add a budget',
+      who: pl(P, 'person', 'people') + (unanswered ? ', re-entry to confirm' : ''),
+      prefs: (S.mood === 'any' ? 'Any mood' : cap(S.mood)) + ', hotels ' + ratingLabel + (S.bag ? ', 15 kg bag' : ', no checked bag')
+    };
+    const allSeen = STEPS.every(k => seen[k]);
+    const isReview = S.inputMode === 'quick' && allSeen && !S.step;
+    const nextUnseen = from => STEPS.find(k => k !== from && !seen[k]) || null;
+    const confirm = k => this.setState({ seen: Object.assign({}, seen, { [k]: true }), step: nextUnseen(k), parsedNote: '' });
+    const st = {};
+    STEPS.forEach((k, i) => {
+      const open = S.step === k, ok = stepOk[k], warn = k === 'who' && unanswered, shown = !(seen[k] && !open) && !isReview;
+      st[k] = {
+        open: open ? 'true' : 'false', expanded: open, inert: !open, shown: shown ? 'true' : 'false', gone: !shown,
+        toggle: () => this.setState({ step: open ? null : k }),
+        title: open ? ASK[k] : LABEL[k], tFont: open ? "'Bricolage Grotesque', sans-serif" : 'Inter, sans-serif', tSize: open ? '21px' : '15px', tTrack: open ? '-0.02em' : '0',
+        badge: seen[k] && ok && !open ? '✓' : String(i + 1),
+        badgeBg: open ? '#0E5A57' : !ok ? '#FCEFD6' : seen[k] ? '#F2F8F7' : '#F1EDE5', badgeInk: open ? '#FFFFFF' : !ok ? '#7A4A00' : seen[k] ? '#0E5A57' : '#5F5B53',
+        border: open ? '#B9D3CE' : '#E4DED3', shadow: open ? '0 10px 24px rgba(14,90,87,0.10)' : 'none',
+        summary: open ? HELP[k] : !ok ? stepSum[k] : seen[k] ? stepSum[k] : k === 'prefs' ? 'Optional. ' + stepSum[k] : k === 'who' ? stepSum[k] : 'Suggested: ' + stepSum[k],
+        sumInk: open || ok ? '#5F5B53' : warn ? '#7A4A00' : '#8A1C0C', sumWrap: open ? '' : 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis'
+      };
+    });
+    const doneChips = STEPS.filter(k => seen[k] && S.step !== k).map(k => ({ label: stepSum[k], aria: 'Change ' + LABEL[k].toLowerCase() + ', now ' + stepSum[k], open: () => this.setState({ step: k }) }));
+    const reviewRows = STEPS.map(k => ({ label: LABEL[k], value: stepSum[k], aria: 'Change ' + LABEL[k].toLowerCase() + ', now ' + stepSum[k], open: () => this.setState({ step: k }) }));
+    const needStep = !datesOk ? 'when' : S.budget <= 0 ? 'budget' : unanswered ? 'who' : null;
+    // Footer: while a step is open the main button moves you on; at the review it finds trips.
+    const curStep = S.inputMode === 'quick' ? S.step : null;
+    const curOk = curStep ? stepOk[curStep] : true;
+    const stepBlock = curStep === 'when' && !datesOk ? 'Fix the dates' : curStep === 'budget' && S.budget <= 0 ? 'Add a budget' : curStep === 'who' && unanswered ? 'Confirm re-entry first' : '';
+    const nxt = curStep ? nextUnseen(curStep) : null;
+    const stepMode = S.inputMode === 'quick' && !isReview;
     return {
       isHome: S.screen === 'home', isThinking: S.screen === 'thinking', isList: listing, isResults: listing && cards.length > 0, isNone: listing && cards.length === 0, isDetail: S.screen === 'detail',
       isQuick: S.inputMode === 'quick', isWords: S.inputMode === 'words', quickBg: S.inputMode === 'quick' ? '#FFFFFF' : 'transparent', wordsBg: S.inputMode === 'words' ? '#FFFFFF' : 'transparent',
@@ -817,35 +1006,37 @@ class Component extends DCLogic {
       prompt: S.prompt, setPrompt: e => this.setState({ prompt: e.target.value }), parse: () => this.parsePrompt(),
       hasParsedNote: !!S.parsedNote, parsedNote: S.parsedNote,
       isSurprise: S.mode === 'surprise', surpriseMood: surpriseMood ? cap(surpriseMood) : '',
-      thinkingEyebrow: S.mode === 'surprise' ? 'FINDING A SURPRISE' : 'FINDING YOUR NEXT POSSIBILITY', thinkingTitle: 'Checking ' + D.length + ' places…',
-      originName: ONAME, origins: ORIGINS.map(([c, n]) => ({ code: c, label: n, on: c === OCODE, bg: c === OCODE ? '#FFFFFF' : 'transparent', weight: c === OCODE ? 700 : 500, pick: () => this.setState({ origin: c }) })),
+      thinkingTitle: (S.mode === 'surprise' ? 'Finding a surprise in ' : 'Checking ') + D.length + ' places…',
+      originName: ONAME, origins: ORIGINS.map(([c, n]) => ({ code: c, label: n, on: c === OCODE, bg: c === OCODE ? '#F2F8F7' : '#FFFFFF', border: c === OCODE ? '#0E5A57' : '#E4DED3', ring: c === OCODE ? 'inset 0 0 0 1px #0E5A57' : 'none', weight: c === OCODE ? 700 : 500, pick: () => this.setState({ origin: c }) })),
       people: P, peopleLabel: pl(P, 'person', 'people'),
       budgetLong, budgetChip: budgetLong,
       isEach: S.basis === 'each', isTotal: S.basis === 'total',
       eachBg: S.basis === 'each' ? '#FFFFFF' : 'transparent', totalBg: S.basis === 'total' ? '#FFFFFF' : 'transparent',
       prefsOpen: S.prefsOpen, prefsAction: S.prefsOpen ? 'Hide' : 'Edit',
-      prefsSummary: (S.mood === 'any' ? 'Any mood' : cap(S.mood)) + ' · Hotels ' + ratingLabel + (S.minClass ? ', ' + classLabel : '') + (S.bag ? ' · 15 kg bag' : ' · No bag'),
+      prefsSummary: (S.mood === 'any' ? 'Any mood' : cap(S.mood)) + ', hotels ' + ratingLabel + (S.minClass ? ' ' + classLabel : '') + (S.bag ? ', 15 kg bag' : ', no checked bag'),
       moods, ratings, classes, ratingLabel, classLabel, bag: S.bag, bagChip: S.bag ? 'Bag ✓' : 'No bag',
       moodChip: S.mode === 'surprise' ? 'Mood: ' + cap(surpriseMood) : S.mood === 'any' ? 'Any mood' : cap(S.mood),
-      summaryLine: 'From ' + ONAME + ' · ' + range + ' · ' + pl(N, 'night', 'nights') + ' · ' + pl(P, 'person', 'people') + ' · ' + budgetLong,
-      resultsTitle: S.mode === 'surprise' ? (cards.length ? 'Somewhere you didn\'t expect' : 'No surprise fits yet') : cards.length === 0 ? 'No matches yet' : shown.every(x => x.st === 'in') && cards.length >= 3 ? pl(cards.length, 'trip', 'trips') + ' you can take' : pl(cards.length, 'trip', 'trips') + ' to consider',
-      cards, outRows, checkedTitle, noneText, fixes,
-      d: Object.assign({ name: dt.name, country: dt.country, reason: dt.reason, rank: selIdx === 0 && sel.st === 'in' ? '✦ BEST FIT' : sel.st === 'close' ? 'CLOSE TO BUDGET' : 'A TRIP WORTH EXPLORING',
+      summaryLine: range + ' (' + pl(N, 'night', 'nights') + '), ' + pl(P, 'person', 'people') + ' from ' + ONAME,
+      resultsTitle: S.mode === 'surprise' && !cards.length ? 'No surprise fits yet' : cards.length === 0 ? 'No trips fit yet' : shown.every(x => x.st === 'in') && cards.length >= 3 ? pl(cards.length, 'trip', 'trips') + ' you can take' : pl(cards.length, 'trip', 'trips') + ' to consider',
+      dots: Array.from({ length: cards.length + (remaining > 0 ? 1 : 0) }, (_, i) => ({ i })), dotX: active * 14 + 'px',
+      onCarousel: e => { const i = Math.round(e.target.scrollLeft / 302); if (i !== active) this.setState({ active: i, activeKey: qkey }); },
+      cards, outRows, checkedTitle, noneText, fixes, outTitle: outRows.length ? 'Why the other places are out' : 'Nothing else was left out',
+      d: Object.assign({ vt: 'trip-' + dt.id, name: dt.name, country: dt.country, reason: dt.reason, rank: selIdx === 0 && sel.st === 'in' ? 'Best fit' : sel.st === 'close' ? 'Close to budget' : '', hasRank: (selIdx === 0 && sel.st === 'in') || sel.st === 'close',
         visaLabel: sg.label, visaBg: (VISA[sg.type] || VISA.free)[0], visaInk: (VISA[sg.type] || VISA.free)[1], seasonLabel: SEASON[dt.season],
-        visaRows: sg.rows, hasForeign: Object.keys(pax).some(k => k !== 'IN'), reentry: Object.keys(pax).filter(k => k !== 'IN').map(k => PNAME[k]).join(', ') + ' passport holders said they can re-enter India (multiple-entry visa or OCI).',
-        flight: dt.flight || 'No direct flight', route: dt.route.ok ? 'Direct from ' + ONAME + ' to ' + dt.route.airport + ' · ' + dt.route.airlines : 'No direct flight from ' + ONAME, weather: dt.weather, rows, lo: fmt(dlo), hiShort: short(dhi), hi: fmt(dhi), groupLo: fmt(dlo * P), groupHi: short(dhi * P),
+        visaRows: sg.rows, hasForeign: Object.keys(pax).some(k => k !== 'IN'), reentry: 'You confirmed that ' + Object.keys(pax).filter(k => k !== 'IN').map(k => PNAME[k]).join(' and ') + ' passport holders can re-enter India (multiple-entry visa or OCI).',
+        flight: dt.flight || 'No direct flight', route: dt.route.ok ? 'Direct from ' + ONAME + ' to ' + dt.route.airport + ' on ' + dt.route.airlines : 'No direct flight from ' + ONAME, weather: dt.weather.replace(/ · /g, ', ') + '. ' + SEASON_NOTE[dt.season], rows, lo: fmt(dlo), hiShort: short(dhi), hi: fmt(dhi), groupLo: fmt(dlo * P), groupHi: short(dhi * P),
         fitNote: dhi <= B ? 'Within budget even at the upper estimate.' : 'Over budget at the upper estimate.', fitInk: dhi <= B ? '#14532D' : '#8A1C0C',
-        hotels, hotelsNote: dq.length + ' hotels pass your filters (' + ratingLabel + (S.minClass ? ', ' + classLabel : '') + ', 50+ reviews) and are free on these dates · checked 2 h ago',
-        findHotels: 'Find hotels for ' + P + ' · ' + range, fare: fmt(dt.fare),
+        hotels, hotelsNote: dq.length + ' hotels pass your filters (' + ratingLabel + (S.minClass ? ', ' + classLabel : '') + ', 50+ reviews). Sample prices and availability, not checked live yet.',
+        findHotels: 'Search hotels in ' + dt.name, hotelsUrl: 'https://www.google.com/travel/search?q=' + encodeURIComponent('hotels in ' + dt.name + ', ' + dt.country), fare: fmt(dt.fare),
         days: dt.days.slice(0, Math.max(1, Math.min(dt.days.length, usable + 1))).map((text, i, a) => ({ n: i === a.length - 1 ? 'Last' : 'D' + (i + 1), text })) }, sceneFlags(dt.scene), mo),
       hasMore: remaining > 0 && cards.length > 0, moreLabel: remaining >= 3 ? 'Show 3 more' : 'Show the last ' + remaining, moreSub: pl(remaining, 'more trip fits', 'more trips fit') + ' these settings',
       allShown: remaining === 0 && cards.length > 3, loadMore: () => this.setState({ page: page + 1, pageKey: qkey }),
       hasUndo: !!(S.lastHidden && S.hidden[S.lastHidden.id]), undoText: S.lastHidden ? (S.lastHidden.kind === 'been' ? 'Marked ' + S.lastHidden.name + ' as been there' : 'Won\'t suggest ' + S.lastHidden.name + ' again') : '',
       undo: () => { const h = Object.assign({}, S.hidden); delete h[S.lastHidden.id]; this.setHidden(h, { lastHidden: null, page: page, pageKey: qkey }); },
       hiddenCount: Object.keys(S.hidden).length, hasHidden: Object.keys(S.hidden).length > 0, hiddenLabel: 'Hidden places (' + Object.keys(S.hidden).length + ')',
-      manageOpen: S.manageOpen, openManage: () => this.setState({ manageOpen: true }), closeManage: () => this.setState({ manageOpen: false }),
+      manageOpen: S.manageOpen, openManage: () => this.setState({ manageOpen: true }), closeManage: () => this.setState({ manageOpen: false, confirmUnhide: false }), escManage: e => { if (e.key === 'Escape') this.setState({ manageOpen: false, confirmUnhide: false }); },
       hiddenRows: Object.keys(S.hidden).map(id => { const d = D.find(z => z.id === id); return { name: d ? d.name : id, sub: (d ? d.country + ' · ' : '') + (S.hidden[id] === 'been' ? 'Been there' : 'Not for me'), unhide: () => { const h = Object.assign({}, S.hidden); delete h[id]; this.setHidden(h, { lastHidden: null }); } }; }),
-      unhideAll: () => this.setHidden({}, { lastHidden: null }),
+      unhideAllLabel: S.confirmUnhide ? 'Tap again to unhide all ' + Object.keys(S.hidden).length : 'Unhide all', unhideAll: () => S.confirmUnhide ? this.setHidden({}, { lastHidden: null, confirmUnhide: false }) : this.setState({ confirmUnhide: true }),
       dBeen: () => { hide(dt, 'been'); this.setState({ screen: 'results' }); }, dSkip: () => { hide(dt, 'skip'); this.setState({ screen: 'results' }); },
       dHidden: !!S.hidden[dt.id],
       isMulti: multiOn && !!(cur && cur.ok), itinerary, cityCount: pl(chain.length, 'city', 'cities'),
@@ -854,14 +1045,20 @@ class Component extends DCLogic {
       expandTitle: chain.length === 1 ? pl(N, 'night', 'nights') + ' is enough for two cities' : 'Room for a third city', expandSub: 'Add another city in ' + dt.country + '. We keep at least ' + MIN_CITY + ' nights in each and show what it adds.',
       expandAction: S.expandOpen ? 'Hide' : 'See options',
       expandHint: !canExpand && chain.length === 1 && !!sel.hi && N < 2 * MIN_CITY && candidates.length > 0, expandHintText: 'Stay ' + (2 * MIN_CITY) + '+ nights to add a second city in ' + dt.country + '.',
-      showFeedback: S.showFeedback, thanked: S.thanked,
-      cycleBudget: () => { const L = S.basis === 'each' ? BUDGETS : BUDGETS.map(b => b * P); const i = L.indexOf(S.budget); this.setState({ budget: L.at((i + 1) % L.length) }); },
-      cycleOrigin: () => { const L = ORIGINS.map(o => o[0]); this.setState({ origin: L.at((L.indexOf(OCODE) + 1) % L.length) }); },
-      cycleMood: () => { if (S.mode === 'surprise') { this.setState({ surpriseIdx: S.surpriseIdx + 1 }); return; } const L = ['any'].concat(MOODS); this.setState({ mood: L.at((L.indexOf(S.mood) + 1) % L.length) }); },
+      showFeedback: S.showFeedback, thanked: !!S.thanked, thanksText: S.thanked === 'no' ? 'Thanks. We\'ll flag this fare estimate for a re-check.' : 'Thanks. Good to know the estimate held.',
+      st, doneChips, hasDoneChips: doneChips.length > 0 && !isReview, isReview, reviewRows,
+      primaryLabel: !stepMode ? (!datesOk ? 'Fix the dates' : S.budget <= 0 ? 'Add a budget' : unanswered ? 'Confirm re-entry first' : 'Find my trips') : curStep ? (stepBlock || (nxt ? 'Next: ' + NEXT[nxt] : 'Review')) : 'Continue',
+      primaryDisabled: stepMode ? !curOk : !ready,
+      primaryBg: (stepMode ? curOk : ready) ? '#0E5A57' : '#C9C3B8', primaryInk: (stepMode ? curOk : ready) ? '#FFFFFF' : '#2E2C28',
+      primary: () => { if (!stepMode) { if (ready) this.go('search'); else this.setState({ step: needStep, inputMode: 'quick' }); return; } if (!curStep) { this.setState({ step: nextUnseen(null) }); return; } if (curOk) confirm(curStep); },
+      secondaryLabel: stepMode ? 'Find my trips' : 'Surprise me',
+      secondary: () => { const mode = stepMode ? 'search' : 'surprise'; if (ready) this.go(mode); else this.setState({ step: needStep, inputMode: 'quick' }); },
+      chips, sheetOpen: !!sheet, sheetTitle: sheet ? sheet.title : '', sheetOpts: sheet ? sheet.opts : [], hasSheetNote: !!(sheet && sheet.note), sheetNote: sheet && sheet.note || '', closeSheet: () => this.setState({ sheet: null }), escSheet: e => { if (e.key === 'Escape') this.setState({ sheet: null }); },
+      hasUpdate: !!S.updated && listing, updateLine: S.updated ? 'Updated: ' + (cards.length ? pl(ranked.length, 'trip fits', 'trips fit') : 'no trips fit') + ' with these settings.' : '',
       depart: S.depart, ret: S.ret,
       setDepart: e => this.setState({ depart: e.target.value, parsedNote: '' }), setRet: e => this.setState({ ret: e.target.value, parsedNote: '' }),
-      lengthLine: datesOk ? pl(N, 'night', 'nights') + ' · ~' + pl(usable, 'day', 'days') + ' to explore' : nights < 1 ? 'Return must be after departure' : dep <= today ? 'Departure must be after today' : 'Keep trips to 14 nights or fewer',
-      lengthInk: datesOk ? '#4A463F' : '#A3271A',
+      lengthLine: datesOk ? pl(N, 'night', 'nights') + ', about ' + pl(usable, 'day', 'days') + ' to explore' : nights < 1 ? 'Return must be after departure' : dep <= today ? 'Departure must be after today' : 'Keep trips to 14 nights or fewer',
+      lengthInk: datesOk ? '#4A463F' : '#8A1C0C',
       tripLine: dl(dep) + ' – ' + dl(ret) + ' · ' + pl(P, 'person', 'people'),
       nightsLabel: pl(N, 'night', 'nights'),
       ppLine: 'Passports valid until at least ' + dl(ppUntil),
@@ -870,23 +1067,22 @@ class Component extends DCLogic {
       isINR: S.cur === 'INR', isUSD: S.cur === 'USD', inrBg: S.cur === 'INR' ? '#FFFFFF' : 'transparent', usdBg: S.cur === 'USD' ? '#FFFFFF' : 'transparent',
       setINR: () => { if (S.cur !== 'INR') this.setState({ cur: 'INR', budget: Math.round(S.budget * RATE / 1000) * 1000 }); },
       setUSD: () => { if (S.cur !== 'USD') this.setState({ cur: 'USD', budget: Math.round(S.budget / RATE / 10) * 10 }); },
-      fxLine: 'Prices in ' + S.cur + ' · $1 = ₹' + RATE + ' (sample rate, ' + FX_AS_OF + ')',
-      findDisabled: !datesOk || S.budget <= 0, findBg: datesOk && S.budget > 0 ? '#0E5A57' : '#C9C3B8', findInk: datesOk && S.budget > 0 ? '#FFFFFF' : '#2E2C28', findLabel: !datesOk ? 'Fix the dates' : S.budget <= 0 ? 'Add a budget' : 'Find my trips →',
-      travRows: S.travellers.map((t, i) => ({ n: i + 1, p: t.p, selLabel: 'Passport of traveller ' + (i + 1), rmLabel: 'Remove traveller ' + (i + 1), setP: e => { const L = S.travellers.slice(); L[i] = { p: e.target.value, re: true }; this.setState({ travellers: L }); }, remove: () => { if (P > 1) this.setState({ travellers: S.travellers.filter((_, j) => j !== i) }); }, askRe: t.p !== 'IN', reOn: !!t.re, reText: t.re ? 'Can re-enter India after the trip' : 'Can\'t re-enter India yet · trips blocked', reInk: t.re ? '#4A463F' : '#8A1C0C', toggleRe: () => { const L = S.travellers.slice(); L[i] = { p: t.p, re: !t.re }; this.setState({ travellers: L }); } })),
-      canAdd: P < 5, addTraveller: () => { if (P < 5) this.setState({ travellers: S.travellers.concat([{ p: 'IN', re: true }]) }); },
+      fxLine: 'Prices in ' + S.cur + '. $1 = ₹' + RATE + ' (sample rate, ' + FX_AS_OF + ')',
+      findDisabled: !ready, surpriseInk: ready ? '#0E5A57' : '#5F5B53', surpriseOpacity: ready ? 1 : 0.6, findBg: ready ? '#0E5A57' : '#C9C3B8', findInk: ready ? '#FFFFFF' : '#2E2C28', findLabel: !datesOk ? 'Fix the dates' : S.budget <= 0 ? 'Add a budget' : unanswered ? 'Confirm re-entry first' : 'Find my trips',
+      travRows: S.travellers.map((t, i) => ({ n: i + 1, p: t.p, selLabel: 'Passport of traveller ' + (i + 1), canRemove: P > 1, rmLabel: 'Remove traveller ' + (i + 1), setP: e => { const L = S.travellers.slice(); L[i] = { p: e.target.value, re: null }; this.setState({ travellers: L }); }, remove: () => { if (P > 1) this.setState({ travellers: S.travellers.filter((_, j) => j !== i) }); }, askRe: t.p !== 'IN', reText: t.re === false ? 'Can\'t re-enter India yet, so every trip is blocked' : 'Can they re-enter India after the trip?', reInk: t.re === false ? '#8A1C0C' : '#4A463F', reGroupLabel: 'Can traveller ' + (i + 1) + ' re-enter India after the trip?', yesOn: t.re === true, noOn: t.re === false, yesBg: t.re === true ? '#FFFFFF' : 'transparent', noBg: t.re === false ? '#FFFFFF' : 'transparent', reYes: () => { const L = S.travellers.slice(); L[i] = { p: t.p, re: true }; this.setState({ travellers: L }); }, reNo: () => { const L = S.travellers.slice(); L[i] = { p: t.p, re: false }; this.setState({ travellers: L }); } })),
+      canAdd: P < 5, addTraveller: () => { if (P < 5) this.setState({ travellers: S.travellers.concat([{ p: 'IN', re: null }]) }); },
       setEach: () => this.setState({ basis: 'each', budget: S.basis === 'each' ? S.budget : Math.round(S.budget / P / step) * step }),
       setTotal: () => this.setState({ basis: 'total', budget: S.basis === 'total' ? S.budget : S.budget * P }),
       togglePrefs: () => this.setState({ prefsOpen: !S.prefsOpen }),
       toggleBag: () => this.setState({ bag: !S.bag }),
-      cycleRating: () => this.setState({ minRating: S.minRating === 4.0 ? 4.5 : 4.0 }),
-      cycleClass: () => this.setState({ minClass: S.minClass === 0 ? 3 : S.minClass === 3 ? 4 : 0 }),
-      find: () => { if (datesOk && S.budget > 0) this.go('search'); },
-      surprise: () => { if (datesOk && S.budget > 0) this.go('surprise'); },
+      find: () => { if (ready) this.go('search'); else this.setState({ step: needStep }); },
+      surprise: () => { if (ready) this.go('surprise'); else this.setState({ step: needStep }); },
       reroll: () => this.setState({ surpriseIdx: S.surpriseIdx + 1 }),
       goHome: () => this.setState({ screen: 'home' }),
-      backToResults: () => this.setState({ screen: 'results' }),
+      backToResults: () => this.morph(() => this.setState({ screen: 'results' })),
       checkLive: () => this.setState({ showFeedback: true, thanked: false }),
-      answer: () => this.setState({ showFeedback: false, thanked: true })
+      answerYes: () => this.setState({ showFeedback: false, thanked: 'yes' }),
+      answerNo: () => this.setState({ showFeedback: false, thanked: 'no' })
     };
   }
 }
