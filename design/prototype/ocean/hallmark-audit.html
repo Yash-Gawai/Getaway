@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hallmark audit of the Getaway Ocean v7 prototype, the new theme switch, and motion samples we could add.">
+<title>Getaway v7: Hallmark audit and motion samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark audit · target design/prototype/ocean/Getaway_Ocean_v7.html · theme: Ocean Explorer (project tokens, by request) · scope: report page */
+/* critique: a working document for one reader (Yash); findings first, then samples he can press */
+:root{
+  --background:#F8F9F6;--foreground:#102E42;--card:#FFFFFF;--primary:#0A5F76;--on-primary:#FFFFFF;
+  --secondary:#E9F3F5;--muted:#F1F7F7;--muted-foreground:#536977;--accent:#E89A70;--border:#D6E4E4;--destructive:#A13F40;
+  --warn-bg:#FFF1DE;--warn-fg:#925F12;--ok:#1E6A5B;--shadow:rgba(16,46,66,.10);
+  --display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.21,.85,.21,1);--r-sm:8px;--r-md:12px;--r-lg:16px;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --background:#091B24;--foreground:#F5F7F4;--card:#142D39;--primary:#84D2C5;--on-primary:#091B24;
+  --secondary:#203D49;--muted:#193744;--muted-foreground:#C4D2D8;--accent:#FFAD7B;--border:#355260;--destructive:#FFAAA3;
+  --warn-bg:#4A3D2D;--warn-fg:#F1C17D;--ok:#86D6AC;--shadow:rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0}
+body{background:var(--background);color:var(--foreground);font:16px/1.55 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:5;background:var(--background);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:600;display:flex;gap:8px;align-items:center}
+.brand small{font-weight:400;color:var(--muted-foreground);font-size:14px}
+nav.jump{display:flex;gap:16px;font-size:14px}
+nav.jump a{color:var(--muted-foreground);text-decoration:none}
+nav.jump a:hover{color:var(--primary)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px;transition:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;overflow-wrap:break-word;min-width:0;text-wrap:balance;margin:0}
+h1{font-size:44px;margin:48px 0 12px}
+h2{font-size:30px;margin:72px 0 8px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--muted-foreground)}
+.muted{color:var(--muted-foreground)}.small{font-size:14px}
+code{font-size:14px;background:var(--muted);padding:1px 6px;border-radius:6px}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.read div{border-top:2px solid var(--primary);padding-top:12px}
+.read b{display:block;margin-bottom:4px}
+.tally{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0 8px}
+.tally div{font-size:14px;color:var(--muted-foreground)}
+.tally strong{display:block;font-family:var(--display);font-size:36px;color:var(--foreground);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--muted-foreground);padding:8px 12px 8px 0;border-bottom:1px solid var(--border)}
+td{padding:12px 12px 12px 0;vertical-align:top;border-bottom:1px solid var(--border)}
+td:first-child{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:var(--r-sm)}
+.t-fail{background:var(--destructive);color:var(--on-primary)}
+:root[data-theme=dark] .t-fail{color:var(--background)}
+.t-reflex{background:var(--warn-bg);color:var(--warn-fg)}
+.t-warn{background:var(--secondary);color:var(--foreground)}
+.t-noise{background:var(--muted);color:var(--muted-foreground)}
+.verdict{font-size:14px;font-weight:600}
+.v-real{color:var(--destructive)}.v-noise{color:var(--muted-foreground)}.v-fixed{color:var(--ok)}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--primary);font-weight:500}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.frames figure{margin:0}
+.frames img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:62% 0;border-radius:var(--r-md);border:1px solid var(--border);display:block}
+.frames figcaption{font-size:14px;color:var(--muted-foreground);margin-top:6px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.sample{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:12px}
+.sample .src{font-size:14px;color:var(--muted-foreground)}
+.sample .src b{color:var(--foreground);font-weight:600}
+.stage{background:var(--muted);border-radius:var(--r-md);padding:20px;min-height:168px;display:grid;place-items:center;position:relative;overflow:clip}
+.where{font-size:14px;border-left:2px solid var(--accent);padding-left:10px}
+.btn{font:500 15px var(--body);border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--r-sm);padding:8px 14px;cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn[aria-pressed=true]{background:var(--secondary);border-color:var(--primary);color:var(--primary)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* theme switch, same as the prototype */
+.theme-switch{position:relative;flex:none;width:60px;height:32px;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--border);cursor:pointer;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.theme-switch::before{content:"";position:absolute;inset:-6px}
+.theme-switch .ts-thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:var(--card);box-shadow:0 1px 3px var(--shadow);transition:transform .34s var(--ease)}
+.theme-switch .ts-icon{position:absolute;inset:0;display:grid;place-items:center;color:var(--primary);transition:opacity .3s var(--ease),transform .34s var(--ease)}
+.theme-switch .ts-icon svg{width:14px;height:14px}
+.theme-switch[aria-checked=true]{background:var(--primary);border-color:var(--primary)}
+.theme-switch[aria-checked=true] .ts-thumb{transform:translateX(28px)}
+.theme-switch[aria-checked=true] .ts-sun,.theme-switch[aria-checked=false] .ts-moon{opacity:0;transform:rotate(-90deg) scale(.6)}
+.theme-switch:hover{border-color:var(--primary)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.big-switch{transform:scale(1.6)}
+/* B: card to detail morph */
+.trip{width:100%;max-width:300px;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.trip .ph{width:56px;height:56px;border-radius:var(--r-sm);background:linear-gradient(160deg,var(--primary),var(--accent));view-transition-name:trip-photo;flex:none}
+.trip b{display:block;font-family:var(--display);view-transition-name:trip-title}
+.trip-detail{width:100%;max-width:300px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);overflow:clip;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.trip-detail .ph{height:110px;background:linear-gradient(160deg,var(--primary),var(--accent));view-transition-name:trip-photo}
+.trip-detail div{padding:12px}
+.trip-detail b{font-family:var(--display);font-size:20px;view-transition-name:trip-title;display:block}
+::view-transition-group(trip-photo),::view-transition-group(trip-title){animation-duration:.42s;animation-timing-function:var(--ease)}
+/* C: price tween */
+.price{font-family:var(--display);font-size:40px;font-variant-numeric:tabular-nums;color:var(--primary)}
+.price small{font-family:var(--body);font-size:15px;color:var(--muted-foreground)}
+/* D: checking beat */
+.checks{list-style:none;margin:0;padding:0;width:100%;max-width:300px}
+.checks li{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:15px;color:var(--muted-foreground)}
+.checks .tick{width:20px;height:20px;border-radius:10px;border:1.5px solid var(--border);display:grid;place-items:center;flex:none;transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.checks .tick svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:opacity .2s var(--ease),transform .26s var(--ease);color:var(--on-primary)}
+.checks li.done{color:var(--foreground)}
+.checks li.done .tick{background:var(--primary);border-color:var(--primary)}
+.checks li.done .tick svg{opacity:1;transform:none}
+.beat{font-weight:600;color:var(--ok);opacity:0;transform:translateY(6px);transition:opacity .3s var(--ease),transform .3s var(--ease);margin-top:6px}
+.beat.on{opacity:1;transform:none}
+/* E: press */
+.press{font:600 16px var(--body);background:var(--primary);color:var(--on-primary);border:0;border-radius:var(--r-md);padding:14px 28px;cursor:pointer;transition:transform .14s var(--ease)}
+.press:active{transform:scale(.96)}
+.press.flat:active{transform:none}
+/* F: sheet */
+.phone{width:200px;height:160px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--border);position:relative;overflow:clip}
+.phone .scrim{position:absolute;inset:0;background:var(--foreground);opacity:0;transition:opacity .28s var(--ease);pointer-events:none}
+.phone .sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--card);border-top:1px solid var(--border);border-radius:var(--r-md) var(--r-md) 0 0;transform:translateY(102%);transition:transform .32s var(--ease);padding:10px 12px;font-size:13px}
+.phone .sheet i{display:block;width:32px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 8px;font-style:normal}
+.phone.open .scrim{opacity:.28}.phone.open .sheet{transform:none}
+.phone .lines{padding:12px}.phone .lines span{display:block;height:8px;border-radius:4px;background:var(--muted);margin-bottom:8px}
+footer{margin:96px 0 48px;padding-top:24px;border-top:1px solid var(--border);font-size:14px;color:var(--muted-foreground)}
+@media (max-width:760px){.read,.samples,.frames{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}nav.jump{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Getaway v7 <small>Hallmark audit, 20 Dec 2026</small></div>
+  <nav class="jump" aria-label="Sections"><a href="#audit">Audit</a><a href="#switch">Theme switch</a><a href="#samples">Motion samples</a></nav>
+  <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode" id="page-switch"><span class="ts-thumb" aria-hidden="true"><span class="ts-icon ts-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span><span class="ts-icon ts-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span></span></button>
+</div></header>
+
+<main class="wrap">
+<h1>What Hallmark found in v7</h1>
+<p class="lead">An audit report, not a redesign. Nothing below changes the prototype except the theme switch, which you asked for.</p>
+
+<section id="audit" aria-labelledby="audit-h">
+<h2 id="audit-h">The read</h2>
+<div class="read">
+  <div><b>What it is for</b>A group planner checks whether a trip clears dates, budget and every passport, then shares it. The job is "find my trips".</div>
+  <div><b>What works and stays</b>The Ocean palette in both modes, Fraunces over DM Sans, the ticket animation, the card stack with its flight path, the honest sample-data labels.</div>
+  <div><b>What reads as generated</b>Middle-dot meta strings, an eyebrow over the Home heading, one italic word in the Home heading, ↗ glued to "Review", a card inside a card on Results.</div>
+  <div><b>What is broken</b>The scan progress bar animates <code>width</code>. Disabled fields rely on opacity alone. Old v5 base CSS (lines 3 to 6) still ships colours and Bricolage outside the tokens.</div>
+</div>
+
+<div class="tally" aria-label="Linter totals">
+  <div><strong>57</strong>Floor FAIL</div>
+  <div><strong>76</strong>Reflex</div>
+  <div><strong>12</strong>Warn</div>
+  <div><strong>~9</strong>real, after triage</div>
+</div>
+<p class="small muted">From <code>sloplint.mjs --scope app</code>. Its screenshot tier didn't run because Puppeteer isn't installed, so I judged the visual gates from browser screenshots. Most of the 57 FAILs come from one rule (48): it reads the Ocean token block itself as "literals outside tokens".</p>
+
+<h3 style="margin-top:32px">Findings worth acting on</h3>
+<table>
+<thead><tr><th>Gate</th><th>Where</th><th>What</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-fail">Floor 10a</span></td><td><code>:6</code> <code>:60</code></td><td><code>.scan-progress span</code> transitions <code>width</code>; <code>startScan()</code> sets <code>style.width</code>. Use <code>transform: scaleX()</code>.</td><td class="verdict v-real">Real</td></tr>
+<tr><td><span class="tag t-fail">Floor 3</span></td><td><code>:120</code></td><td><code>Where to &lt;em&gt;next?&lt;/em&gt;</code>: one emphasised word inside a roman heading. Its colour alone carries the accent, so the &lt;em&gt; can become a span.</td><td class="verdict v-real">Real</td></tr>
+<tr><td><span class="tag t-fail">Floor 9</span></td><td>Home</td><td>"Direct flights from 4 Indian cities" sits as an eyebrow above the H1. Fold it into the subline.</td><td class="verdict v-real">Real (judged)</td></tr>
+<tr><td><span class="tag t-fail">Floor 10</span></td><td>Results, Home</td><td>Middle-dot strings: "20–25 Jan 2027 · 5 nights", "HYD → BKK nonstop · 4h 25m", "2 · Indian passports". Also "Review ↗" glued.</td><td class="verdict v-real">Real (judged)</td></tr>
+<tr><td><span class="tag t-fail">Floor 11</span></td><td>Results</td><td>Summary card and stack card sit inside a card surface.</td><td class="verdict v-real">Real (judged)</td></tr>
+<tr><td><span class="tag t-fail">39a</span></td><td><code>:5</code></td><td><code>.input:disabled</code> dims by opacity only. Add a muted fill, muted ink and <code>cursor: not-allowed</code>.</td><td class="verdict v-real">Real</td></tr>
+<tr><td><span class="tag t-fail">7a + 48</span></td><td><code>:3</code> to <code>:6</code></td><td>v5-era base CSS: <code>#e9e7e2</code>, <code>#253b48</code>, pure white, Bricolage font stacks. Mostly overridden later, but it's dead weight and a trap. Delete it or move it into tokens.</td><td class="verdict v-real">Real, low risk</td></tr>
+<tr><td><span class="tag t-reflex">Reflex 24b</span></td><td><code>:4</code> <code>:5</code></td><td>Utility classes are built on a 4.8px step (<code>.gap4</code> 4.8px, <code>.pad4</code> 19.2px). That one root cause makes up 70 of the 76 Reflex findings. Rebase the scale on 4px.</td><td class="verdict v-real">Real, systemic</td></tr>
+<tr><td><span class="tag t-warn">Warn 76</span></td><td><code>:15</code></td><td>City photos hotlink <code>images.unsplash.com</code>. Fine for a prototype; the Android build needs licensed or self-hosted photos.</td><td class="verdict v-real">Note for ship</td></tr>
+</tbody>
+</table>
+
+<details class="more"><summary>Findings I dismissed, and why</summary>
+<table>
+<tbody>
+<tr><td><span class="tag t-noise">48 ×28</span></td><td><code>:3</code> <code>:140</code></td><td>The Ocean token blocks under <code>:root,[data-palette=ocean]</code>. They are the tokens; the linter only trusts a bare <code>:root</code>.</td><td class="verdict v-noise">Noise</td></tr>
+<tr><td><span class="tag t-noise">20</span></td><td><code>:1</code></td><td>No Hallmark stamp. v7 wasn't built by Hallmark; stamping it would claim a run that didn't happen.</td><td class="verdict v-noise">Waived</td></tr>
+<tr><td><span class="tag t-noise">34</span></td><td><code>:142</code></td><td>The flagged <code>overflow-x: hidden</code> is on the phone's scroll container, not on html or body.</td><td class="verdict v-noise">Noise</td></tr>
+<tr><td><span class="tag t-noise">62</span></td><td><code>:146</code></td><td><code>.stack-card.away</code> starts hidden. The whole prototype is rendered by script, so "visible with scripting off" doesn't apply here.</td><td class="verdict v-noise">N/A for a JS prototype</td></tr>
+<tr><td><span class="tag t-noise">40</span></td><td><code>:4</code> <code>:5</code></td><td>Contrast of 1.15:1 on body. The linter resolved the v5 base colours, not the Ocean tokens that override them. The live text measures fine; light secondary text at 10–12px (4.25:1, from the critique) stays a real follow-up.</td><td class="verdict v-noise">Mostly noise</td></tr>
+<tr><td><span class="tag t-fail">Old theme control</span></td><td>Home, header</td><td>A cycling icon button and a popover menu.</td><td class="verdict v-fixed">Fixed: now a switch</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="switch" aria-labelledby="switch-h">
+<h2 id="switch-h">The theme switch</h2>
+<p>Both theme controls in v7 are now one switch (<code>role="switch"</code>). The thumb slides first, then the new theme spreads out as a circle from the switch's centre until it covers the screen. It uses the View Transitions API. With reduced motion on, or in a browser without the API, the theme changes instantly. Try the one in this page's header: it runs the same code.</p>
+<div class="frames">
+  <figure><img src="audit-assets/1-light.jpg" alt="Trip results in light mode, switch off"><figcaption>Before: light, switch off</figcaption></figure>
+  <figure><img src="audit-assets/2-reveal.jpg" alt="Dark circle spreading from the switch in the top right corner"><figcaption>350ms in: the circle spreading from the switch</figcaption></figure>
+  <figure><img src="audit-assets/3-dark.jpg" alt="Trip results fully in dark mode"><figcaption>After: dark, switch on</figcaption></figure>
+</div>
+<p class="small muted" style="margin-top:12px">One design call: the switch has two states. v7's "Use device setting" option is still the first-run default, until someone flips the switch.</p>
+</section>
+
+<section id="samples" aria-labelledby="samples-h">
+<h2 id="samples-h">Motion we could add</h2>
+<p>Five candidates, each motivated by a job in Getaway. Every one uses only transform and opacity (or View Transitions) and turns off under reduced motion.</p>
+<div class="samples">
+
+  <article class="sample">
+    <h3>Card grows into its trip</h3>
+    <div class="stage" id="morph-stage">
+      <button type="button" class="trip" id="morph" aria-expanded="false"><span class="ph"></span><span><b>Bangkok, Thailand</b><span class="small muted">₹49,200 per person</span></span></button>
+    </div>
+    <div class="row"><button type="button" class="btn" id="morph-btn">Open and close</button></div>
+    <p class="src"><b>Source:</b> Apple HIG, Motion ("spatial continuity"), built with the View Transitions API</p>
+    <p class="where">Where: the Results card photo becomes the Trip details hero, so people see where the trip went.</p>
+  </article>
+
+  <article class="sample">
+    <h3>Price counts to its new value</h3>
+    <div class="stage"><div style="text-align:center"><div class="price" id="price" aria-live="polite">₹49,200</div><small class="muted small">per person</small></div></div>
+    <div class="row" role="group" aria-label="Hotel class">
+      <button type="button" class="btn" data-price="47400" aria-pressed="false">3-star</button>
+      <button type="button" class="btn" data-price="49200" aria-pressed="true">4-star</button>
+    </div>
+    <p class="src"><b>Source:</b> taste skill and Emil Kowalski's "a changed number tweens"</p>
+    <p class="where">Where: the hotel-class adjustment in Trip details, which already changes ₹49,200 to ₹47,400.</p>
+  </article>
+
+  <article class="sample">
+    <h3>Checks land, then a finish beat</h3>
+    <div class="stage">
+      <div style="width:100%;max-width:300px">
+        <ul class="checks" id="checks">
+          <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>Direct route</li>
+          <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>Entry rules for every passport</li>
+          <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>Season</li>
+          <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>Fares and hotels</li>
+          <li><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span>Budget</li>
+        </ul>
+        <div class="beat" id="beat" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="row"><button type="button" class="btn" id="checks-btn">Run checks</button></div>
+    <p class="src"><b>Source:</b> UI UX Pro Max rules: 150–300ms, motion conveys meaning, announce state</p>
+    <p class="where">Where: the Checking screen. It fixes the P2 from the critique: no completion beat and no aria-live.</p>
+  </article>
+
+  <article class="sample">
+    <h3>Press gives way under the finger</h3>
+    <div class="stage"><div class="row"><button type="button" class="press">Find my trips</button><button type="button" class="press flat">Without</button></div></div>
+    <p class="src"><b>Source:</b> Apple HIG direct manipulation, Emil Kowalski's scale(.96) on :active</p>
+    <p class="where">Where: the primary actions (Find my trips, Share with group). Hold each one to compare.</p>
+  </article>
+
+  <article class="sample">
+    <h3>Editors rise as a sheet</h3>
+    <div class="stage"><div class="phone" id="phone"><div class="lines"><span></span><span style="width:70%"></span><span style="width:85%"></span></div><div class="scrim"></div><div class="sheet" aria-hidden="true"><i></i><b>Dates</b><div class="muted">20 Jan to 25 Jan</div></div></div></div>
+    <div class="row"><button type="button" class="btn" id="sheet-btn" aria-expanded="false">Edit dates</button></div>
+    <p class="src"><b>Source:</b> Apple HIG sheets; the 21st.dev drawer pattern</p>
+    <p class="where">Where: the Home inline editors (Dates, Budget, Travellers, From) on a phone.</p>
+  </article>
+
+  <article class="sample">
+    <h3>What the other sources offer</h3>
+    <p class="small"><b>Astryx</b> is Meta's open-source React design system: components with prebuilt CSS, no motion layer. Nothing to borrow for animation. Its toggle-button state model matches the switch we built.</p>
+    <p class="small"><b>21st.dev</b> is where the circular reveal comes from. GooseUI Theme Toggle and the Animated Theme Toggler both use View Transitions. The 21st MCP isn't connected in this session, so I read the listings instead of installing them. The switch is hand-built and has no dependency.</p>
+    <p class="small"><b>UI UX Pro Max</b> isn't installed. Its public rule set (150–300ms, motion conveys meaning, no width or height animation, honour reduced motion) is the bar every sample here meets.</p>
+  </article>
+
+</div>
+</section>
+
+<footer>Audit of <code>Getaway_Ocean_v7.html</code>. Sample data only; prices shown are the prototype's sample values. Sources: <a href="https://raw.githubusercontent.com/facebook/astryx/main/README.md">Astryx README</a>, <a href="https://21st.dev/@goosen-x/components/gooseui-theme-toggle.md">GooseUI Theme Toggle</a>, <a href="https://21st.dev/@arunachalam/components/animated-theme-toggler.md">Animated Theme Toggler</a>, <a href="https://smithery.ai/skills/nextlevelbuilder/ui-ux-pro-max">UI UX Pro Max</a>.</footer>
+</main>
+
+<script>
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const sw=document.getElementById('page-switch');
+const saved=localStorage.getItem('gw-audit-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+root.dataset.theme=saved;sw.setAttribute('aria-checked',String(saved==='dark'));
+sw.addEventListener('click',()=>{
+  const next=root.dataset.theme==='dark'?'light':'dark';
+  sw.setAttribute('aria-checked',String(next==='dark'));
+  const apply=()=>{root.dataset.theme=next;localStorage.setItem('gw-audit-theme',next)};
+  if(!document.startViewTransition||reduce()){apply();return}
+  const r=sw.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  setTimeout(()=>{const t=document.startViewTransition(apply);t.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:620,easing:'cubic-bezier(.21,.85,.21,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})},180);
+});
+// B morph
+const stage=document.getElementById('morph-stage');let open=false;
+function toggleMorph(){const swap=()=>{open=!open;stage.innerHTML=open?'<button type="button" class="trip-detail" id="morph" aria-expanded="true"><div class="ph"></div><div><b>Bangkok, Thailand</b><span class="small muted">20–25 Jan, 5 nights, ₹49,200 per person</span></div></button>':'<button type="button" class="trip" id="morph" aria-expanded="false"><span class="ph"></span><span><b>Bangkok, Thailand</b><span class="small muted">₹49,200 per person</span></span></button>'};
+  if(!document.startViewTransition||reduce())swap();else document.startViewTransition(swap)}
+document.getElementById('morph-btn').onclick=toggleMorph;stage.addEventListener('click',e=>{if(e.target.closest('#morph'))toggleMorph()});
+// C price
+const priceEl=document.getElementById('price');let cur=49200,raf;
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+document.querySelectorAll('[data-price]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-price]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+  const to=+b.dataset.price,from=cur;cur=to;cancelAnimationFrame(raf);
+  if(reduce()){priceEl.textContent=fmt(to);return}
+  const t0=performance.now(),d=420;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);priceEl.textContent=fmt(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+});
+// D checks
+const lis=[...document.querySelectorAll('#checks li')],beat=document.getElementById('beat');let ts=[];
+document.getElementById('checks-btn').onclick=()=>{ts.forEach(clearTimeout);ts=[];lis.forEach(l=>l.classList.remove('done'));beat.classList.remove('on');beat.textContent='';
+  const gap=reduce()?0:220;lis.forEach((l,i)=>ts.push(setTimeout(()=>l.classList.add('done'),gap*(i+1))));
+  ts.push(setTimeout(()=>{beat.textContent='3 trips cleared every check';beat.classList.add('on')},gap*6+120))};
+// F sheet
+const phone=document.getElementById('phone'),sb=document.getElementById('sheet-btn');
+sb.onclick=()=>{const o=phone.classList.toggle('open');sb.setAttribute('aria-expanded',String(o));sb.textContent=o?'Done':'Edit dates';phone.querySelector('.sheet').setAttribute('aria-hidden',String(!o))};
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ Getaway answers one question: **where can this group actually go?** It returns u
 - **Unknown counts as fail.** A trip is shown only if every check passes on verified data. Missing, stale (over 90 days since last verified), seasonal or unsourced data excludes the trip, with a reason.
 - **Never pad.** Fewer than 3 results is a valid answer. "Show 3 more" pages through trips that pass every check; a short last page stays short.
 - **Check order, cheapest first:** hidden by user → direct route (table) → entry rule per passport → passport validity → season → fares (paid search) → hotels (paid search) → budget. Each excluded place gets one primary reason, so the counts can be shown.
-- **MVP is direct flights only,** from BLR, BOM, HYD or DEL. Connections come later, through verified hubs.
+- **MVP is direct flights only,** from BLR, BOM, HYD, DEL, MAA or CCU (Chennai and Kolkata added 20 Dec 2026; their routes are not collected yet). Connections come later, through verified hubs.
 - **Hotels only.** At least 3 hotels must be rated 4.0+ (or 4.5+), have 50+ reviews, meet the class filter and be free on the dates. Two people per room.
 - **Budget uses the upper estimate.** "Close to budget" means the midpoint fits; those trips show only after every within-budget trip.
 - **Groups of up to 5, any of the 197 passports.** Non-Indian passports must confirm they can re-enter India. Visa badges show the worst case in the group.

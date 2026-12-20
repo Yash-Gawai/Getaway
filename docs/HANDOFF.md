@@ -35,7 +35,7 @@ LLM (later): parses free text into the request and explains results. It never de
 - **Hotels only in v1:** 4.0+ by default (4.5+ optional), class any/3★+/4★+, 50+ reviews, at least 3 qualifying and free on the dates. Two people per room; each person's share = total × rooms ÷ people.
 - **Group of up to 5, any of the 197 passports.** Non-Indian passports confirm they can re-enter India, or every trip is blocked with an explanation.
 - **Budget in INR or USD,** per person or total. The engine works in INR; responses carry the fx rate and its date.
-- **MVP origins are BLR, BOM, HYD and DEL, with direct flights only.** Connections come later through verified hubs (the hub logic is still in `checks.py` but unused).
+- **MVP origins are BLR, BOM, HYD, DEL, MAA (Chennai) and CCU (Kolkata), with direct flights only (Yash, 20 Dec 2026: Chennai and Kolkata added to v1).** Connections come later through verified hubs (the hub logic is still in `checks.py` but unused). The v7 prototype has all six; the backend route table, `build_places.py` and the live PRD still list four, so MAA and CCU routes need collecting with sources and dates.
 - **The direct-route check runs first,** because it's free and it's the most common reason a place drops out.
 - **Ranking is by best use of the budget** (upper estimate ÷ budget) plus a season penalty, with one place per country before repeats. The open question is whether to lead with the cheapest instead; it's a one-line change.
 - **Been there / Not for me.** Hiding is per place, not per country, and stored on the device in v1 (no accounts). The ids are sent with each search and skipped before any check.
@@ -47,6 +47,8 @@ LLM (later): parses free text into the request and explains results. It never de
 - **Design direction: Ocean Explorer (Yash, 20 Dec).** Keep v7's Home page as it is, including the ticket animation and the inline editors. Keep the results card stack and its flight animation. The teal/paper palette and v5's five-step home are retired.
 - **Travellers on Home:** the counter defaults to 2 and passports are entered inline (same for all, or per traveller). Saved profiles are imported only when the user taps "Use profiles from passport wallet".
 - **Free adjustments:** only the hotel class is free, because it reuses cached hotel results. Fewer nights or no checked bag change the fare and need a recheck.
+- **Local tips and etiquette move into v1 (Yash, 20 Dec 2026).** The PRD listed food, souvenirs and etiquette as a non-goal; Trip details and Trip essentials now end with a short tips card per place. Prototype copy is sample and unverified; the real feature needs sourced, dated tips like any other data. Update the live PRD.
+- **Add passport:** the US, UK, Japan and Schengen visa records apply to Indian passports only. Other passports see a "Returning to India" confirmation instead, matching the re-entry rule.
 - **Domestic India trips:** the places (Goa, Leh, Port Blair) are in the catalog, but no domestic routes were collected, so they never show. Ask Yash whether the MVP should include them.
 
 ## Backlog, in priority order
