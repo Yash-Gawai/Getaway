@@ -490,3 +490,13 @@ def test_hand_checked_rules_on_real_data():
     assert [status(c) for c in ("TH", "MV", "NP", "HK")] == ["pass"] * 4
     assert status("LK") == "unknown"  # ETA processing time not on the official site yet
     assert status("SG") == "unknown"  # not hand-checked
+
+
+def test_prepared_season_rows_are_sourced_and_complete():
+    from app import data_loader
+    seasons = data_loader.load().seasons
+    prepared = {k: v for k, v in seasons.items() if "_source" in v}
+    assert len(prepared) >= 21
+    for pid, row in prepared.items():
+        assert row["_checked"] and row["_source_type"], pid
+        assert all(row[str(m)]["season"] in ("peak", "shoulder", "low") for m in range(1, 13)), pid

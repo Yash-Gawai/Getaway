@@ -1,5 +1,5 @@
 {
-  "_note": "SAMPLE values for layout. Replace with the prepared monthly table. hard_warning removes the destination for that month.",
+  "_note": "Monthly season per place: peak, shoulder or low; hard_warning removes the place for that month. Rows with _source were prepared on 21 Dec 2026 (see _source_type: official where a government page said so, otherwise secondary). Rows without _source (da-nang-vn, bali-id, pokhara-np) are old SAMPLE values and must be replaced before launch.",
   "seasons": {
     "da-nang-vn": {
       "1": {
@@ -17,11 +17,41 @@
       }
     },
     "phuket-th": {
+      "_source": "https://www.tmd.go.th/media/climate/climate-monthly/june_2024_rev1-0.pdf ; https://blog.wego.com/thailand-monsoon-season/",
+      "_source_type": "official TMD monsoon summary plus travel guide for month boundaries (rainy season from mid-May; Andaman coast May-Oct)",
+      "_checked": "2026-12-21",
       "1": {
+        "season": "peak"
+      },
+      "2": {
         "season": "peak"
       },
       "3": {
         "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "shoulder"
       },
       "12": {
         "season": "peak"
@@ -39,11 +69,41 @@
       }
     },
     "langkawi-my": {
+      "_source": "https://blog.wego.com/malaysia-monsoon-season/ ; https://www.intrepidtravel.com/en/malaysia/weather-in-malaysia",
+      "_source_type": "secondary, travel guides citing METMalaysia (Langkawi best Dec-Mar; Sep-Oct wettest)",
+      "_checked": "2026-12-21",
       "1": {
+        "season": "peak"
+      },
+      "2": {
         "season": "peak"
       },
       "3": {
         "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "shoulder"
       },
       "12": {
         "season": "peak"
@@ -59,6 +119,792 @@
       "7": {
         "season": "low",
         "hard_warning": "Peak monsoon"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "bangkok-th": {
+      "_source": "https://www.tmd.go.th/media/climate/climate-monthly/june_2024_rev1-0.pdf ; https://blog.wego.com/thailand-monsoon-season/",
+      "_source_type": "official TMD monsoon summary plus travel guide for month boundaries (rainy season from mid-May; Andaman coast May-Oct)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "shoulder"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "shoulder"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "krabi-th": {
+      "_source": "https://www.tmd.go.th/media/climate/climate-monthly/june_2024_rev1-0.pdf ; https://blog.wego.com/thailand-monsoon-season/",
+      "_source_type": "official TMD monsoon summary plus travel guide for month boundaries (rainy season from mid-May; Andaman coast May-Oct)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "shoulder"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "hanoi-vn": {
+      "_source": "https://www.vietnam.travel/things-to-do/weather-and-climate-vietnam/",
+      "_source_type": "official, Viet Nam National Authority of Tourism (best Apr-Jun and Sep-Dec; Jun-Aug hot, humid, rainy; Dec-Mar cold)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "shoulder"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "peak"
+      },
+      "6": {
+        "season": "shoulder"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "peak"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "ho-chi-minh-city-vn": {
+      "_source": "https://www.vietnam.travel/things-to-do/weather-and-climate-vietnam/",
+      "_source_type": "official, Viet Nam National Authority of Tourism (dry Dec-Apr; wet May-Nov)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "low"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "hong-kong-hk": {
+      "_source": "https://www.hko.gov.hk/en/education/friends_hko/e-newsletter/vol91/rainstorm_tc_2023.html ; https://www.news.gov.hk/eng/2024/12/20241203/20241203_150347_761.html",
+      "_source_type": "official, Hong Kong Observatory and government news on typhoons and rainstorms (typhoon season into November); month labels are our reading",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "shoulder"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "shoulder"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "lantau-hk": {
+      "_source": "https://www.hko.gov.hk/en/education/friends_hko/e-newsletter/vol91/rainstorm_tc_2023.html ; https://www.news.gov.hk/eng/2024/12/20241203/20241203_150347_761.html",
+      "_source_type": "official, Hong Kong Observatory and government news on typhoons and rainstorms (typhoon season into November); month labels are our reading",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "shoulder"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "shoulder"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "kathmandu-np": {
+      "_source": "https://ntb.gov.np/en/plan-your-trip/about-nepal/climate",
+      "_source_type": "official, Nepal Tourism Board (best spring and autumn, clearest Oct-Nov; monsoon Jun-Sep brings 80% of rain)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "shoulder"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low",
+        "hard_warning": "Peak monsoon"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "paro-bt": {
+      "_source": "https://www.lonelyplanet.com/articles/best-time-to-visit-bhutan ; https://www.responsibletravel.com/holidays/bhutan/travel-guide/best-time-to-visit-bhutan",
+      "_source_type": "secondary, travel guides (spring Mar-May and autumn Sep-Nov best; monsoon Jun-Aug); bhutan.travel has no season page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "peak"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "peak"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "thimphu-bt": {
+      "_source": "https://www.lonelyplanet.com/articles/best-time-to-visit-bhutan ; https://www.responsibletravel.com/holidays/bhutan/travel-guide/best-time-to-visit-bhutan",
+      "_source_type": "secondary, travel guides (spring Mar-May and autumn Sep-Nov best; monsoon Jun-Aug); bhutan.travel has no season page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "peak"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "peak"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "punakha-bt": {
+      "_source": "https://www.lonelyplanet.com/articles/best-time-to-visit-bhutan ; https://www.responsibletravel.com/holidays/bhutan/travel-guide/best-time-to-visit-bhutan",
+      "_source_type": "secondary, travel guides (spring Mar-May and autumn Sep-Nov best; monsoon Jun-Aug); bhutan.travel has no season page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "peak"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "peak"
+      },
+      "10": {
+        "season": "peak"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "almaty-kz": {
+      "_source": "https://lonelyplanet.com/articles/best-time-to-visit-kazakhstan ; https://eurasia.travel/kazakhstan/almaty/when-visit/",
+      "_source_type": "secondary, travel guides (late spring and Sep best; ski season Dec-Mar); kazakhstan.travel has no season page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "low"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "peak"
+      },
+      "6": {
+        "season": "peak"
+      },
+      "7": {
+        "season": "peak"
+      },
+      "8": {
+        "season": "peak"
+      },
+      "9": {
+        "season": "peak"
+      },
+      "10": {
+        "season": "shoulder"
+      },
+      "11": {
+        "season": "low"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "male-mv": {
+      "_source": "https://atolltimes.mv/post/news/10917 ; https://maldivesindependent.com/environment/maldives-navigates-shifting-monsoons-and-weather-extremes-c92e",
+      "_source_type": "secondary, news citing the Maldives Meteorological Service (northeast monsoon Jan-Mar; southwest monsoon May-Nov, strong winds; Apr and Dec transition)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "low"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "maafushi-mv": {
+      "_source": "https://atolltimes.mv/post/news/10917 ; https://maldivesindependent.com/environment/maldives-navigates-shifting-monsoons-and-weather-extremes-c92e",
+      "_source_type": "secondary, news citing the Maldives Meteorological Service (northeast monsoon Jan-Mar; southwest monsoon May-Nov, strong winds; Apr and Dec transition)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "low"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "colombo-lk": {
+      "_source": "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/ ; https://www.onthegotours.com/Sri-Lanka/Guides/Best-Time-to-Visit",
+      "_source_type": "secondary, travel guides (southwest monsoon May-Sep on the west and south coasts; best Dec-Mar); meteo.gov.lk had no climate page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "shoulder"
+      },
+      "11": {
+        "season": "shoulder"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "galle-lk": {
+      "_source": "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/ ; https://www.onthegotours.com/Sri-Lanka/Guides/Best-Time-to-Visit",
+      "_source_type": "secondary, travel guides (southwest monsoon May-Sep on the west and south coasts; best Dec-Mar); meteo.gov.lk had no climate page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low"
+      },
+      "7": {
+        "season": "low"
+      },
+      "8": {
+        "season": "low"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "shoulder"
+      },
+      "11": {
+        "season": "shoulder"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "kandy-lk": {
+      "_source": "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/ ; https://www.onthegotours.com/Sri-Lanka/Guides/Best-Time-to-Visit",
+      "_source_type": "secondary, travel guides (hill country best Jan-Apr; rains in the inter-monsoon Oct-Nov); meteo.gov.lk had no climate page",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "peak"
+      },
+      "5": {
+        "season": "shoulder"
+      },
+      "6": {
+        "season": "shoulder"
+      },
+      "7": {
+        "season": "shoulder"
+      },
+      "8": {
+        "season": "shoulder"
+      },
+      "9": {
+        "season": "shoulder"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "low"
+      },
+      "12": {
+        "season": "shoulder"
+      }
+    },
+    "muscat-om": {
+      "_source": "https://www.roughguides.com/destinations/middle-east/oman/when-to-go/ ; https://en.wikipedia.org/wiki/Climate_of_Muscat",
+      "_source_type": "secondary, travel guide and Wikipedia climate table (best Oct-Apr; Jun-Aug very hot); met.caa.gov.om climate data failed to load",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low",
+        "hard_warning": "Extreme summer heat"
+      },
+      "7": {
+        "season": "low",
+        "hard_warning": "Extreme summer heat"
+      },
+      "8": {
+        "season": "low",
+        "hard_warning": "Extreme summer heat"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "shoulder"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "nizwa-om": {
+      "_source": "https://www.roughguides.com/destinations/middle-east/oman/when-to-go/ ; https://en.wikipedia.org/wiki/Climate_of_Muscat",
+      "_source_type": "secondary, travel guide and Wikipedia climate table (best Oct-Apr; Jun-Aug very hot); met.caa.gov.om climate data failed to load",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "peak"
+      },
+      "2": {
+        "season": "peak"
+      },
+      "3": {
+        "season": "peak"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "low"
+      },
+      "6": {
+        "season": "low",
+        "hard_warning": "Extreme summer heat"
+      },
+      "7": {
+        "season": "low",
+        "hard_warning": "Extreme summer heat"
+      },
+      "8": {
+        "season": "low",
+        "hard_warning": "Extreme summer heat"
+      },
+      "9": {
+        "season": "low"
+      },
+      "10": {
+        "season": "shoulder"
+      },
+      "11": {
+        "season": "peak"
+      },
+      "12": {
+        "season": "peak"
+      }
+    },
+    "kuala-lumpur-my": {
+      "_source": "https://blog.wego.com/malaysia-monsoon-season/ ; https://www.intrepidtravel.com/en/malaysia/weather-in-malaysia",
+      "_source_type": "secondary, travel guides citing METMalaysia (NE monsoon Nov-Mar, SW monsoon late May-Sep; west coast wettest in the Oct-Nov inter-monsoon)",
+      "_checked": "2026-12-21",
+      "1": {
+        "season": "shoulder"
+      },
+      "2": {
+        "season": "shoulder"
+      },
+      "3": {
+        "season": "shoulder"
+      },
+      "4": {
+        "season": "shoulder"
+      },
+      "5": {
+        "season": "shoulder"
+      },
+      "6": {
+        "season": "peak"
+      },
+      "7": {
+        "season": "peak"
+      },
+      "8": {
+        "season": "peak"
+      },
+      "9": {
+        "season": "shoulder"
+      },
+      "10": {
+        "season": "low"
+      },
+      "11": {
+        "season": "low"
       },
       "12": {
         "season": "shoulder"
