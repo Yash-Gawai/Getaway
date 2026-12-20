@@ -480,3 +480,13 @@ def test_hiding_a_place_lets_the_next_one_in():
     before = [t.destination_id for t in search(req(), d, Fares(), Hotels(), NOW).trips]
     after = [t.destination_id for t in search(req(not_interested=[before[0]]), d, Fares(), Hotels(), NOW).trips]
     assert before[0] not in after and len(after) == 3
+
+
+def test_hand_checked_rules_on_real_data():
+    from app import data_loader
+    from app.engine.checks import check_entry
+    rules, today = data_loader.load().visa_rules, date(2026, 12, 20)
+    status = lambda cc: check_entry(rules, "IN", cc, req(), today).status
+    assert [status(c) for c in ("TH", "MV", "NP", "HK")] == ["pass"] * 4
+    assert status("LK") == "unknown"  # ETA processing time not on the official site yet
+    assert status("SG") == "unknown"  # not hand-checked
