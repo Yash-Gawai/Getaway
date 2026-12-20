@@ -41,6 +41,7 @@ Getaway answers one question: **where can this group actually go?** It returns u
 # backend
 cd backend && pip install -e ".[dev]" && pytest          # all tests must pass; no API key needed
 uvicorn app.main:app --reload                            # POST /v1/search, GET /health
+uvicorn app.main:app --host 0.0.0.0 --env-file .env     # LIVE over Wi-Fi for the v7 APK (Profile > Live search); spends SerpApi searches
 python scripts/build_places.py path/to/ourairports/airports.csv   # rebuild places.json, validating every airport code
 python -m scripts.spike --origin HYD --depart 2027-03-06 --return 2027-03-11   # LIVE: spends SerpApi searches
 

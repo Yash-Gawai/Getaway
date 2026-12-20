@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Fonts and destination photos load from the web. -->
+    <!-- Fonts and photos load from the web; live search calls the backend on your PC over Wi-Fi (plain HTTP). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Getaway v7 (sample)"
+        android:usesCleartextTraffic="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"

@@ -4,6 +4,7 @@ from __future__ import annotations
 from functools import lru_cache
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app import data_loader
 from app.engine.search import search
@@ -11,6 +12,10 @@ from app.models import SearchResponse, TripRequest
 from app.providers.serpapi import SerpApiClient, SerpApiFares, SerpApiHotels
 
 app = FastAPI(title="Getaway API", version="0.1.0")
+# The v7 prototype calls this over Wi-Fi: "null" is the APK WebView (file://), 8765 the local preview server.
+# Narrow on purpose, so other web pages can't spend the search quota.
+app.add_middleware(CORSMiddleware, allow_origins=["null", "http://localhost:8765"],
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 
 @lru_cache

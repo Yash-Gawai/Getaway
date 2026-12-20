@@ -20,3 +20,12 @@ def test_rejects_bad_dates():
     r = client.post("/v1/search", json={"depart": "2027-03-11", "return_date": "2027-03-06", "budget": 50000,
                                         "travellers": [{"passport": "IN", "count": 1}]})
     assert r.status_code == 422
+
+
+def test_cors_allows_the_apk_webview_only():
+    client = TestClient(main.app)
+    pre = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}
+    ok = client.options("/v1/search", headers={"Origin": "null", **pre})
+    other = client.options("/v1/search", headers={"Origin": "https://example.com", **pre})
+    assert ok.headers.get("access-control-allow-origin") == "null"
+    assert "access-control-allow-origin" not in other.headers

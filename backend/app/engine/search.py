@@ -229,7 +229,7 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         reason = f"{c.season.capitalize()} season; {badge[0].lower() + badge[1:]}."
         shown_lines = [CostLine(label=l.label, low=show(l.low), high=show(l.high), source=l.source) for l in lines]
         shown_hotels = [h.model_copy(update={"total": show(h.total)}) for h in picks[:5]]
-        trip = Trip(destination_id=d["id"], name=d["name"], country=d["country_name"], visa_badge=badge, season=c.season, reason=reason,
+        trip = Trip(destination_id=d["id"], name=d["name"], country=d["country_name"], airport=d.get("airport", ""), visa_badge=badge, season=c.season, reason=reason,
                     fare=fare, fare_price=show(fare.price_inr), cost_each_low=show(lo), cost_each_high=show(hi), budget_status=status,
                     cost_lines=shown_lines, hotels=shown_hotels,
                     checks=[ch for _, ch in c.entry] + c.pp + [reentry, c.season_check, c.route, hotel_check])

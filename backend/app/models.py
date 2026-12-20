@@ -133,6 +133,7 @@ class Trip(BaseModel):
     destination_id: str
     name: str
     country: str
+    airport: str = ""
     visa_badge: str
     season: str
     reason: str
