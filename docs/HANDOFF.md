@@ -1,19 +1,20 @@
-# Getaway — handoff (16 Dec 2026)
+# Getaway — handoff (updated 20 Dec 2026)
 
 ## Links
 
 - PRD (live doc, source of `docs/PRD.md`): https://claude.ai/artifact/TuuwRJsMuY8gNprTEh8rsN
 - Design canvas and clickable prototype (press Play on "Clickable prototype"): https://claude.ai/artifact/85B1oUazv29MbTT2FqHvJh. The same file is at `design/prototype/Prototype.dc.html`.
+- **Design reference (v7, Ocean Explorer):** `design/prototype/ocean/Getaway_Ocean_v7.html`. Open it in a browser. Its README lists every screen and what's sample.
 - Repo: https://github.com/Yash-Gawai/Getaway
 
 ## Where things stand
 
 | Part | State |
 | --- | --- |
-| Product and design | PRD v2 is current. The prototype is v5: our palette, 527 places, 4 origins, direct only, INR/USD, groups up to 5 with any passport, hide places, show 3 more, add a second or third city in the same country. |
+| Product and design | PRD v2 is current. **Design moved to Ocean Explorer (v7) on 20 Dec:** 14 screens in light and dark, with the card-stack results, the passport editor, wallet, readiness, trip essentials and leave optimizer. It runs on 6 sample trips and replaces the 17 Dec v5 look (five-step home, carousel). The logic prototype is still v5: 527 places, 4 origins, direct only, INR/USD, groups up to 5 with any passport, hide places, show 3 more, add a second or third city in the same country. |
 | Backend | The engine and API are built; 96 tests pass (P0-1 search budgeting included). It covers 4 origins, direct-only route check, catalog, hidden places, paging (offset/limit ≤3, has_more), INR/USD and groups. Multi-city is **not** in the backend. **Live data has never run:** the spike was blocked by the build sandbox's network, so SerpApi responses are untested. |
 | Data | Catalog: 527 places, airport codes checked against OurAirports. Direct routes: from Wikipedia airline tables (read 7–14 Dec 2026), about 114 places reachable. Hand-verified visa rules: 3 rows (Malaysia before and after 1 Jan 2027, Vietnam e-visa). Seasons and local costs: **sample, 5 places only**. FX: sample 92.86 INR per USD (4 Dec). So live searches will return almost nothing until the data work in P0-3 is done. That's by design. |
-| Android | A Kotlin + Compose app on sample data with editable dates, INR/USD and 5 travellers. **Behind the prototype:** it uses the redesign palette (to revert), the old 7-destination sample with HYD only, and has no origin picker, hidden places, show more or multi-city. The APK workflow is manual only. |
+| Android | A Kotlin + Compose app on sample data with editable dates, INR/USD and 5 travellers. **Behind both prototypes:** it uses an older redesign palette (replace it with Ocean Explorer), the old 7-destination sample with HYD only, and has no origin picker, hidden places, show more or multi-city. The APK workflow is manual only. |
 
 ## Architecture (the PRD's diagram, in words)
 
@@ -43,6 +44,9 @@ LLM (later): parses free text into the request and explains results. It never de
 - **Malaysia:** visa-free for Indian passports until 31 Dec 2026; a visa is required from 1 Jan 2027 (hand-verified rule).
 - **Vietnam e-visa:** we allow the embassy's upper figure, 30 working days plus a 2-day buffer.
 - **Passport validity:** 6 months after the return date by default.
+- **Design direction: Ocean Explorer (Yash, 20 Dec).** Keep v7's Home page as it is, including the ticket animation and the inline editors. Keep the results card stack and its flight animation. The teal/paper palette and v5's five-step home are retired.
+- **Travellers on Home:** the counter defaults to 2 and passports are entered inline (same for all, or per traveller). Saved profiles are imported only when the user taps "Use profiles from passport wallet".
+- **Free adjustments:** only the hotel class is free, because it reuses cached hotel results. Fewer nights or no checked bag change the fare and need a recheck.
 - **Domestic India trips:** the places (Goa, Leh, Port Blair) are in the catalog, but no domestic routes were collected, so they never show. Ask Yash whether the MVP should include them.
 
 ## Backlog, in priority order
@@ -82,12 +86,14 @@ Original brief: today `search.py` prices every place that passes the table check
 - **FX:** a daily USD/INR feed into `fx.json` with source and date; treat it as stale after 2 days.
 - **Done when:** a live search from DEL for the default group returns real, verified trips, or excludes each place with a true reason.
 
-### P1-4 Android catches up with the prototype
+### P1-4 Android matches v7 (design) and v5 (logic)
 
-- Revert to the original palette and fonts (see CLAUDE.md), keeping the redesign's layout ideas as the prototype does: essentials first, preferences tucked away, cards that lead with cost, detail grouped as Before you book / What it may cost / Hotels / A taste of the trip.
-- Add the origin picker; Been there / Not for me with Undo and a Hidden places screen (store in DataStore, send as `been_to` and `not_interested`); Show 3 more (`offset` = `next_offset` while `has_more`); free-text "Describe it" parsing; the "We checked N places" panel.
-- Switch from `SampleData` to `POST /v1/search`, keeping a sample-data mode for demos.
-- **Done when:** the app matches the prototype screen for screen, unit tests pass, and Yash approves an APK build.
+- **Theme:** Ocean Explorer tokens for light and dark (CLAUDE.md lists them), Fraunces for headings, DM Sans for body text. Bundle the fonts.
+- **Screens, matching v7 one for one:** Home (with the ticket animation, the Fill parser and the inline editors for dates, budget, travellers and airport), Trip review, Checking, Results (card stack with the rail and plane animation, Show 3 more, Unlock timeline, Ready / Just out of reach, places that didn't clear), Trip details, Saved, My trips, Profile (with Hidden places), Passport wallet, Add passport, Readiness. Trip essentials and Leave optimizer can ship as screens with sample content.
+- **Behaviour:** Been there / Not for me with Undo, stored in DataStore and sent as `been_to` and `not_interested`. Show 3 more (`offset` = `next_offset` while `has_more`; a page may come back short now that P0-1 prices in batches). Per-person caps where the tightest decides. India re-entry required for non-Indian passports. Origin picker. Respect reduced motion.
+- **Data:** switch from `SampleData` to `POST /v1/search`, keeping a sample-data mode for demos. Show `stopped_by` notes when a search cap cuts pricing short. Close-to-budget trips go after the within-budget ones (a section in the stack or after it; ask Yash which).
+- **Ask Yash before building:** the Add passport fields the engine doesn't use (date of birth, issue date, passport number, Scan).
+- **Done when:** the app matches v7 screen for screen in light and dark, unit tests pass, and Yash approves an APK build.
 
 ### P1-5 Multi-city in the backend (after P0-1)
 
@@ -109,6 +115,7 @@ Original brief: today `search.py` prices every place that passes the table check
 - Hong Kong is in the catalog but not in the visa dataset, so it always fails on entry until a rule is verified.
 - Nauru and Tuvalu have one place each.
 - The prototype's fares, hotels and internal travel are sample estimates: fares by distance, hotels by country cost tier. Only 11 places have hand-written detail.
+- v7's photos are hot-linked from Unsplash and its prices ignore the departure airport. Treat both as placeholders.
 - Android debug builds are signed with a fresh key each time, so an install needs the old version removed first.
 
 ## Checking prototype behaviour

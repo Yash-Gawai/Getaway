@@ -5,8 +5,9 @@ Getaway answers one question: **where can this group actually go?** It returns u
 ## Sources of truth, in order
 
 1. `docs/PRD.md`: product rules and scope (exported from the live PRD doc; see HANDOFF for the link).
-2. `design/prototype/Prototype.dc.html`: the clickable prototype. It is the reference for screens, copy and behaviour (hide places, show 3 more, multi-city, origin picker).
-3. Code. Where the Android app and the prototype disagree, the prototype wins. The app is behind (see HANDOFF).
+2. `design/prototype/ocean/Getaway_Ocean_v7.html`: the **design reference** (Ocean Explorer, chosen by Yash on 20 Dec 2026). It's the reference for screens, layout, copy, motion and light/dark theming. Open it in a browser; it runs as a plain web page.
+3. `design/prototype/Prototype.dc.html`: the **logic reference** (v5): the full catalog, ranking, paging, hide places and multi-city. Its look, including the 17 Dec five-step home and carousel, is superseded by v7.
+4. Code. Where the Android app and the prototypes disagree, v7 wins on design and v5 on logic. If either conflicts with the PRD's product rules, the PRD wins: flag it to Yash, don't copy it.
 
 ## Product rules (never break these)
 
@@ -31,7 +32,8 @@ Getaway answers one question: **where can this group actually go?** It returns u
 | `backend/app/budget.py` | Search budgeting: batch size, per-request cap, monthly counter (`.cache/usage.json`) |
 | `backend/tests/` | Regression suite. Every product rule has a test, and every new rule needs one. |
 | `android/` | Kotlin + Compose app on sample data. It's behind the prototype; see HANDOFF. |
-| `design/prototype/` | Prototype file, a logic-check script and a data generator |
+| `design/prototype/ocean/` | v7 design reference (Ocean Explorer) and its README |
+| `design/prototype/` | v5 logic prototype, a logic-check script and data and preview generators |
 
 ## Commands
 
@@ -55,6 +57,6 @@ cd android && ./gradlew testDebugUnitTest
 - **Paid searches.** The SerpApi free tier is 250 searches a month, and each place priced costs 2. Ask Yash before running the spike or any live search, and never loop a live search over the whole catalog.
 - **APKs.** The `Android APK` workflow runs only when started by hand. Don't run it or re-enable it on push unless Yash asks.
 - **Data provenance.** Every route, visa rule or season row needs a source and a date. Edit the catalog in `places_src.txt` and rebuild; don't hand-edit `places.json`.
-- **Design.** Keep the original palette: teal `#0E5A57`, paper `#F6F3EE`, ink `#1B1A17`, surface `#FFFFFF`, lines `#E4DED3`. Headings use Bricolage Grotesque, body text uses Inter. The Android app currently uses a different "premium redesign" palette, and that needs reverting (see HANDOFF).
+- **Design.** Use the Ocean Explorer theme from v7, light and dark. Light: background `#F8F9F6`, text `#102E42`, card `#FFFFFF`, primary `#0A5F76`, secondary `#E9F3F5`, muted `#F1F7F7`, muted text `#536977`, accent `#E89A70`, border `#D6E4E4`, destructive `#A13F40`. Dark: background `#091B24`, text `#F5F7F4`, card `#142D39`, primary `#84D2C5`, secondary `#203D49`, muted `#193744`, muted text `#C4D2D8`, accent `#FFAD7B`, border `#355260`. Headings use Fraunces, body text uses DM Sans. The exact tokens are in the last `<style>` block of the v7 file. The old teal/paper palette (`#0E5A57`, Bricolage + Inter) is retired.
 - **Copy.** Plain and honest. Amounts are per person unless labelled. Rupees use Indian grouping (₹1,23,456). Never present sample data as live.
 - **Git.** Small, focused commits pushed to `main` (the practice so far). Ask before force-pushing or rewriting history.

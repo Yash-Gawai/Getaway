@@ -1,4 +1,11 @@
-# Clickable prototype
+# Prototypes
+
+There are two:
+
+- `ocean/Getaway_Ocean_v7.html` is the **design reference** (screens, copy, motion, light and dark). See `ocean/README.md`.
+- `Prototype.dc.html` (below) is the **logic reference**: the full catalog, ranking, paging and multi-city. Its look (including the 17 Dec five-step home and carousel) is superseded by v7.
+
+## v5 logic prototype
 
 `Prototype.dc.html` is the "Clickable prototype" artboard from the design canvas: https://claude.ai/artifact/85B1oUazv29MbTT2FqHvJh. Press Play there to use it.
 
