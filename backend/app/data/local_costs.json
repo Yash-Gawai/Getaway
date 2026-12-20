@@ -1,5 +1,5 @@
 {
-  "_note": "SAMPLE per-person estimates for 5 nights. daily_inr is per day.",
+  "_note": "Per-person estimates: daily_inr per day (food and local transport, no hotel), the rest per trip. Rows with _source were prepared on 21 Dec 2026, converted to INR at about USD 92.86, THB 2.86, HKD 11.9, MYR 22.1, VND 0.0035, NPR 0.625, LKR 0.31 and rounded up to the next 100. Rows without _source (da-nang-vn, bali-id, langkawi-my, pokhara-np) are old SAMPLE values. Left out on purpose: Maldives (sources are resort spending), Bhutan (Sustainable Development Fee not sourced), Almaty, Krabi, Galle, Kandy (no data found), Oman (fails entry).",
   "costs": {
     "da-nang-vn": {
       "daily_inr": 2000,
@@ -8,10 +8,18 @@
       "bag_estimate_inr": 3200
     },
     "phuket-th": {
-      "daily_inr": 2400,
-      "transfers_inr": 1500,
+      "daily_inr": 5000,
+      "transfers_inr": 600,
       "insurance_inr": 600,
-      "bag_estimate_inr": 2800
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/thailand/phuket (food USD 42, transport USD 12)",
+        "transfers": "Airport Bus 8411 100 THB each way to Phuket Town, https://phuketbusroutes.com/airport-bus-8411",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides; beaches need a taxi (about 800-1,000 THB), not included",
+      "_checked": "2026-12-21"
     },
     "bali-id": {
       "daily_inr": 2000,
@@ -30,6 +38,118 @@
       "transfers_inr": 900,
       "insurance_inr": 600,
       "bag_estimate_inr": 2400
+    },
+    "bangkok-th": {
+      "daily_inr": 3700,
+      "transfers_inr": 300,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/thailand/bangkok (food USD 34, transport USD 6.19)",
+        "transfers": "Airport Rail Link 45 THB each way, https://bangkokauthority.com/en/articles/airport-rail-link-bangkok",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides",
+      "_checked": "2026-12-21"
+    },
+    "hanoi-vn": {
+      "daily_inr": 2800,
+      "transfers_inr": 400,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/vietnam/hanoi (food USD 23, transport 172,553 VND)",
+        "transfers": "Bus 86, 50,000 VND each way, https://noibaiairport.vn/en/transportation",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides",
+      "_checked": "2026-12-21"
+    },
+    "ho-chi-minh-city-vn": {
+      "daily_inr": 3500,
+      "transfers_inr": 200,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/vietnam/ho-chi-minh-city (food 598,069 VND, transport 381,792 VND)",
+        "transfers": "Bus 109, up to 20,000 VND each way (guide estimate)",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides",
+      "_checked": "2026-12-21"
+    },
+    "hong-kong-hk": {
+      "daily_inr": 6000,
+      "transfers_inr": 2900,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/compare/kuala-lumpur-vs-hong-kong-1735161-1819729 (food USD 56, transport USD 8.70)",
+        "transfers": "Airport Express HK$120 each way to Hong Kong station, https://www.airporttransferportal.com/airport-guides/hkg/cost-to-city",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides",
+      "_checked": "2026-12-21"
+    },
+    "lantau-hk": {
+      "daily_inr": 6000,
+      "transfers_inr": 2900,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/compare/kuala-lumpur-vs-hong-kong-1735161-1819729 (Hong Kong figures)",
+        "transfers": "Hong Kong Airport Express fare used as an upper bound",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides; Hong Kong-wide figures used for Lantau",
+      "_checked": "2026-12-21"
+    },
+    "kathmandu-np": {
+      "daily_inr": 1800,
+      "transfers_inr": 1300,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/nepal/kathmandu (food USD 13, transport USD 6)",
+        "transfers": "Prepaid airport taxi up to NPR 1,000 each way, https://travelstar360.com/kathmandu-airport-transfer-cost/",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides; taxi priced per person, not shared",
+      "_checked": "2026-12-21"
+    },
+    "colombo-lk": {
+      "daily_inr": 2700,
+      "transfers_inr": 5000,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/sri-lanka (country averages: food USD 24, transport LKR 1,515)",
+        "transfers": "Airport taxi counter LKR 8,100 each way to Fort, https://ouratravel.com/colombo-airport-taxi-cost/",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides; taxi priced per person, not shared",
+      "_checked": "2026-12-21"
+    },
+    "kuala-lumpur-my": {
+      "daily_inr": 3500,
+      "transfers_inr": 2500,
+      "insurance_inr": 600,
+      "bag_estimate_inr": 7000,
+      "_source": {
+        "daily": "https://www.budgetyourtrip.com/malaysia/kuala-lumpur (food RM 122, transport RM 30)",
+        "transfers": "KLIA Ekspres RM 55 each way, https://www.kliaekspres.com/products-fares/klia-ekspres/ (fare change from 1 Jan 2027 not read)",
+        "insurance": "https://www.nriol.com/bajaj-general/travel-insurance-premium-chart/ ; https://www.policybazaar.com/insurance-companies/bajaj-general-travel-insurance/travel-asia-plan/",
+        "bag": "https://www.goindigo.in/add-on-services/excess-baggage.html (Lite fare bag INR 3,500 one way; page ~280 days old)"
+      },
+      "_source_type": "secondary: BudgetYourTrip traveller averages (food + local transport, no hotel, no paid sights); transfer fares from operator-quoting guides",
+      "_checked": "2026-12-21"
     }
   },
   "forex_markup_max": 0.04

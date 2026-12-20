@@ -500,3 +500,13 @@ def test_prepared_season_rows_are_sourced_and_complete():
     for pid, row in prepared.items():
         assert row["_checked"] and row["_source_type"], pid
         assert all(row[str(m)]["season"] in ("peak", "shoulder", "low") for m in range(1, 13)), pid
+
+
+def test_prepared_local_costs_are_sourced():
+    from app import data_loader
+    costs = data_loader.load().local_costs["costs"]
+    prepared = {k: v for k, v in costs.items() if "_source" in v}
+    assert len(prepared) >= 9
+    for pid, row in prepared.items():
+        assert row["_checked"] and set(row["_source"]) == {"daily", "transfers", "insurance", "bag"}, pid
+        assert all(row[k] > 0 for k in ("daily_inr", "transfers_inr", "insurance_inr", "bag_estimate_inr")), pid
