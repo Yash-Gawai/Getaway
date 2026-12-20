@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Getaway"
-include(":app")
+include(":app", ":prototype")

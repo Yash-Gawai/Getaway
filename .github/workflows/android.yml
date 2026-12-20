@@ -33,11 +33,15 @@ jobs:
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk getaway-sample.apk
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk getaway-sample.apk
+          cp prototype/build/outputs/apk/debug/prototype-debug.apk getaway-v7-prototype.apk
       - uses: actions/upload-artifact@v4
         with:
           name: getaway-sample-apk
-          path: android/getaway-sample.apk
+          path: |
+            android/getaway-sample.apk
+            android/getaway-v7-prototype.apk
       - name: Publish to the "sample-latest" release
         uses: softprops/action-gh-release@v2
         with:
@@ -46,8 +50,11 @@ jobs:
           prerelease: true
           make_latest: false
           body: |
-            Debug build of the Getaway Android app on sample data. Rebuilt on every push that changes android/.
-            Install: download getaway-sample.apk on an Android 8+ phone and allow installs from your browser.
+            getaway-v7-prototype.apk: the v7 design prototype (visa check, swipeable cards, theme switch) in a WebView. Needs internet for photos and fonts.
+            getaway-sample.apk: the Compose app on sample data, which is behind the prototype.
+            Install: download an APK on an Android 8+ phone and allow installs from your browser.
             Each build is signed with a fresh debug key, so uninstall the old version before installing a new one.
             Commit: ${{ github.sha }}
-          files: android/getaway-sample.apk
+          files: |
+            android/getaway-sample.apk
+            android/getaway-v7-prototype.apk
