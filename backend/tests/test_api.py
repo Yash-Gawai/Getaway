@@ -25,7 +25,7 @@ def test_rejects_bad_dates():
 def test_cors_allows_the_apk_webview_only():
     client = TestClient(main.app)
     pre = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}
-    ok = client.options("/v1/search", headers={"Origin": "null", **pre})
+    ok = client.options("/v1/search", headers={"Origin": "http://appassets.androidplatform.net", **pre})
     other = client.options("/v1/search", headers={"Origin": "https://example.com", **pre})
-    assert ok.headers.get("access-control-allow-origin") == "null"
+    assert ok.headers.get("access-control-allow-origin") == "http://appassets.androidplatform.net"
     assert "access-control-allow-origin" not in other.headers

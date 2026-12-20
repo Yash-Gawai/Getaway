@@ -25,3 +25,7 @@ android {
     // Served straight from the design folder, so the APK always matches the committed prototype.
     sourceSets["main"].assets.srcDirs("../../design/prototype/ocean")
 }
+
+dependencies {
+    implementation("androidx.webkit:webkit:1.12.1")
+}
