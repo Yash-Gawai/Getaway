@@ -8,7 +8,7 @@ from datetime import date, datetime, timezone
 import pytest
 
 from app import data_loader
-from app.budget import PRICE_BATCH, MonthlyCounter, QuotaExhausted, SearchMeter
+from app.budget import PRICE_BATCH, MonthlyCounter, ProviderError, QuotaExhausted, SearchMeter
 from app.cache import FileCache
 from app.engine.search import Candidate, estimate_fare_inr, pre_rank, search
 from app.models import FareOffer
@@ -110,6 +110,22 @@ def test_monthly_limit_stops_pricing_and_says_so():
     assert any("allowance is used up" in n for n in resp.notes)
 
 
+def test_a_failed_search_excludes_only_that_place():
+    d, by_dest = many(20)
+    first = search(req(budget=BIG), d, Fares(by_dest), Hotels(), NOW)
+    broken = first.trips[0].destination_id
+
+    class Flaky(Hotels):
+        def search(self, query, *a, **kw):
+            if query == next(x["hotel_query"] for x in d.destinations if x["id"] == broken):
+                raise ProviderError("RemoteProtocolError")
+            return super().search(query, *a, **kw)
+
+    resp = search(req(budget=BIG), d, Fares(by_dest), Flaky(), NOW)
+    assert broken not in ids(resp) and resp.trips
+    assert any(e.destination_id == broken and "failed" in e.reason for e in resp.exclusions)
+
+
 # ---------- paging reuses prices; ranking is stable ----------
 
 def test_page_two_reuses_page_one_prices():
@@ -206,6 +222,19 @@ def test_client_charges_only_real_fetches(tmp_path):
     c.get(params, meter)  # cache hit: free
     assert c.http.calls == 1 and meter.spent == 1 and c.monthly.used() == 1
     assert "test-key" not in (tmp_path / "usage.json").read_text() + "".join(p.read_text() for p in (tmp_path / "cache").iterdir())
+
+
+def test_client_turns_a_dropped_connection_into_a_provider_error_without_the_key(tmp_path):
+    import httpx
+    c = client(tmp_path)
+
+    class Dropped(StubHttp):
+        def get(self, url, params):
+            raise httpx.RemoteProtocolError(f"Server disconnected: {url}?api_key={params['api_key']}")
+    c.http = Dropped()
+    with pytest.raises(ProviderError) as e:
+        c.get(fare_params("HYD", "HKT", date(2027, 3, 6), date(2027, 3, 11)))
+    assert "test-key" not in str(e.value) and not list((tmp_path / "cache").glob("*.json"))  # not cached: next request retries
 
 
 def test_client_refuses_before_fetching_when_request_cap_is_hit(tmp_path):

@@ -21,6 +21,10 @@ MONTHLY_LIMIT = 250             # SerpApi free tier; override with SERPAPI_MONTH
 Scope = Literal["request", "month"]
 
 
+class ProviderError(Exception):
+    """A paid search failed (network, SerpApi error). Only that place goes unchecked."""
+
+
 class QuotaExhausted(Exception):
     def __init__(self, scope: Scope):
         super().__init__(f"search {scope} limit reached")

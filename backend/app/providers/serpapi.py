@@ -14,7 +14,7 @@ from datetime import date, datetime, timezone
 
 import httpx
 
-from app.budget import MonthlyCounter, SearchMeter
+from app.budget import MonthlyCounter, ProviderError, SearchMeter
 from app.cache import FileCache
 from app.models import FareOffer, HotelOffer
 
@@ -61,9 +61,12 @@ class SerpApiClient:
             self.monthly.charge()
             if meter is not None:
                 meter.charge()
-            r = self.http.get(ENDPOINT, params={**params, "api_key": self.api_key})
-            r.raise_for_status()
-            body = r.json()
+            try:
+                r = self.http.get(ENDPOINT, params={**params, "api_key": self.api_key})
+                r.raise_for_status()
+                body = r.json()
+            except (httpx.HTTPError, ValueError) as e:  # never str(e): an HTTPStatusError repeats the URL, key included
+                raise ProviderError(type(e).__name__) from None
             body["_fetched_at"] = datetime.now(timezone.utc).isoformat()
             return body
         return self.cache.get_or_set(params, fetch)  # the key never includes the API key

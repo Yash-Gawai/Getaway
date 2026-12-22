@@ -18,7 +18,7 @@ import math
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
-from app.budget import PRICE_BATCH, QuotaExhausted, SearchMeter
+from app.budget import PRICE_BATCH, ProviderError, QuotaExhausted, SearchMeter
 from app.data_loader import Data
 from app.engine import checks as C
 from app.models import Check, CostLine, Exclusion, Fx, SearchResponse, Trip, TripRequest
@@ -250,7 +250,10 @@ def search(req: TripRequest, data: Data, fares: FareProvider, hotels: HotelProvi
         results: list[tuple[tuple, Trip]] = []
         try:
             for c in batch:
-                r = price(c)
+                try:
+                    r = price(c)
+                except ProviderError:  # unknown counts as fail, but one dropped search mustn't sink the rest
+                    r = Check(name="fares", status="unknown", reason="The price search failed. Try again in a minute.")
                 if isinstance(r, Check):
                     exclude(c.d, r)  # a real failure on real data: reported even if the batch is cut short
                     settled += 1
